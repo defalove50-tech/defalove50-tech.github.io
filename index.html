@@ -18,6 +18,7 @@
     --danger:#ff5f7e;
   }
   
+  /* BACKGROUND DASAR */
   html, body{ 
     height: 100%; overflow: hidden; font-family: 'Poppins', sans-serif; 
     background: #0b0e20; 
@@ -32,7 +33,7 @@
   ::-webkit-scrollbar-thumb { background: rgba(255, 215, 0, 0.5); border-radius: 10px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
-  /* ===== ANIMASI LIQUID GLASS ===== */
+  /* ===== ANIMASI LIQUID GLASS (LEBIH JERNIH) ===== */
   @keyframes liquidMove {
     0% { transform: translate(0%, 0%) scale(1); }
     50% { transform: translate(20%, 10%) scale(1.2); }
@@ -40,9 +41,12 @@
   }
 
   .glass-panel {
+    /* Latar dibuat sangat transparan agar tembus pandang */
     background: rgba(10, 15, 30, 0.2); 
+    /* Blur sedikit dikurangi agar gambar background terlihat jelas */
     backdrop-filter: blur(12px) saturate(150%);
     -webkit-backdrop-filter: blur(12px) saturate(150%);
+    /* Garis tepi putih tipis transparan sebagai batas kaca */
     border: 1px solid rgba(255, 255, 255, 0.2); 
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.1);
     position: relative;
@@ -50,6 +54,7 @@
     border-radius: 12px;
   }
 
+  /* Efek Cairan Emas di dalam Kaca */
   .glass-panel::before {
     content: '';
     position: absolute;
@@ -77,7 +82,7 @@
     left: 50%; transform: translateX(-50%);
     width: 80vw; height: 90vh; 
     z-index: 5;
-    background: transparent !important; 
+    background: transparent; 
     border: none; 
     box-shadow: none;
     display: flex; align-items: flex-end; justify-content: center;
@@ -88,8 +93,7 @@
     max-width: 100%; max-height: 100%;
     object-fit: contain;
     display: none;
-    /* Efek bayangan dibuat lebih halus agar tidak seperti kotak hitam */
-    filter: drop-shadow(0px 0px 20px rgba(0,0,0,0.8)); 
+    filter: drop-shadow(0px 0px 30px rgba(0,0,0,0.95)); 
   }
 
   /* ===== HEADER ===== */
@@ -163,6 +167,7 @@
   
   .item-card {
     flex: 0 0 110px; 
+    /* KARTU HERO LEBIH JERNIH */
     background: rgba(10, 15, 30, 0.3); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; overflow: hidden;
     cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
@@ -183,7 +188,7 @@
   .add-card-btn:hover { background: rgba(255,215,0,0.15); border-color: var(--gold); }
   .add-card-btn span { font-size: 24px; }
 
-  /* ===== MODALS ===== */
+  /* ===== MODALS (LEBIH JERNIH) ===== */
   .overlay{ position:fixed;inset:0;z-index:100; background:rgba(0,0,0,.6); backdrop-filter:blur(8px); display:none;align-items:center;justify-content:center;padding:18px; }
   .overlay.show{display:flex; animation:fadeIn 0.3s ease;}
   @keyframes fadeIn { from{opacity:0} to{opacity:1} }
@@ -324,8 +329,7 @@
 
 <!-- CENTER IMAGE (GAMBAR BERDIRI) -->
 <div id="center-image-container">
-  <!-- crossorigin ditambahkan agar bisa diedit via canvas -->
-  <img id="centerImage" crossorigin="anonymous" src="" alt="Karakter Tengah" onerror="this.style.display='none';">
+  <img id="centerImage" src="" alt="Karakter Tengah" onerror="this.style.display='none';">
 </div>
 
 <header>
@@ -481,8 +485,8 @@
 const ADMIN_CODE  = 'DVN1357gg';
 
 // BACKGROUND DAN KARAKTER DIPISAH (TIDAK SAMA LAGI)
-const DEFAULT_BG = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop';
-const DEFAULT_CHAR = 'https://res.cloudinary.com/emtzxljo/image/upload/f_auto,q_auto/129938'; 
+const DEFAULT_BG = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop'; // Pemandangan
+const DEFAULT_CHAR = 'https://res.cloudinary.com/emtzxljo/image/upload/f_auto,q_auto/129938'; // Foto Karakter
 
 const DEFAULT_CATEGORIES = [
   { key:'hero',  name:'Hero',    icon:'🦸' },
@@ -659,7 +663,6 @@ bgFileInput.onchange = async (e) => {
 function removeBackground(base64Image, type) {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.crossOrigin = "anonymous"; // Wajib untuk URL online
     img.onload = () => {
       const canvas = document.createElement('canvas');
       canvas.width = img.width;
@@ -676,8 +679,6 @@ function removeBackground(base64Image, type) {
           if (g > 80 && g > r * 1.3 && g > b * 1.3) data[i + 3] = 0; 
         } else if (type === 'white') {
           if (r > 210 && g > 210 && b > 210) data[i + 3] = 0;
-        } else if (type === 'black' || type === 'hitam') {
-          if (r < 50 && g < 50 && b < 50) data[i + 3] = 0; // Deteksi hitam
         }
       }
       ctx.putImageData(imageData, 0, 0);
@@ -694,30 +695,6 @@ changeCharBtn.onclick = () => {
   else {
     const url = prompt("Masukkan Link URL Karakter:");
     if(url) {
-      // Tanya apakah mau hapus background dari Link URL
-      const bgChoice = prompt("Apakah gambar URL ini punya background yang ingin dihapus?\n- Ketik 'putih'\n- Ketik 'hitam'\n- Kosongkan jika tidak (misal gambar sudah transparan)", "");
-      
-      if(bgChoice) {
-        const choice = bgChoice.toLowerCase().trim();
-        if(choice === 'putih' || choice === 'hitam') {
-           const loadingAlert = setTimeout(() => alert("Sedang memproses gambar..."), 500);
-           try {
-             const newBase64 = await removeBackground(url, choice);
-             clearTimeout(loadingAlert);
-             if (!data._settings) data._settings = {};
-             data._settings.centerChar = newBase64;
-             applySettings();
-             const success = await window.saveToCloud(data);
-             if(success) alert("✅ Karakter berhasil dipasang & background dihapus!");
-           } catch(e) {
-             clearTimeout(loadingAlert);
-             alert("Gagal memproses gambar dari URL. Pastikan link langsung ke gambar (berakhiran .jpg/.png).");
-           }
-           return;
-        }
-      }
-
-      // Jika tidak mau hapus background, pasang langsung
       if(!data._settings) data._settings = {};
       data._settings.centerChar = url;
       applySettings();
@@ -740,7 +717,7 @@ charFileInput.onchange = async (e) => {
     reader.onload = async (event) => {
       let base64Result = event.target.result;
       
-      const bgChoice = prompt("Hapus background gambar?\n- Ketik 'putih'\n- Ketik 'hitam'\n- Ketik 'hijau'\n- Kosongkan jika sudah transparan", "");
+      const bgChoice = prompt("Hapus background gambar?\n- Ketik 'putih' (untuk foto Future Princess)\n- Ketik 'hijau' (untuk green screen)\n- Kosongkan jika tidak ingin dihapus", "putih");
       
       if(bgChoice) {
         const choice = bgChoice.toLowerCase().trim();
@@ -750,9 +727,6 @@ charFileInput.onchange = async (e) => {
         } else if(choice === 'hijau') {
           changeCharBtn.textContent = '⏳ Hapus Hijau...';
           base64Result = await removeBackground(base64Result, 'green');
-        } else if(choice === 'hitam') {
-          changeCharBtn.textContent = '⏳ Hapus Hitam...';
-          base64Result = await removeBackground(base64Result, 'black');
         }
       }
 
@@ -1148,6 +1122,7 @@ window.addEventListener('firebaseLoaded', async () => {
       
       if(!data._settings) data._settings = { bgUrl: DEFAULT_BG, centerChar: DEFAULT_CHAR };
       
+      // Paksa pakai URL yang berbeda jika sebelumnya sama
       if(!data._settings.bgUrl || data._settings.bgUrl === DEFAULT_CHAR) {
           data._settings.bgUrl = DEFAULT_BG; 
       }
