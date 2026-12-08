@@ -1,361 +1,1074 @@
+
 <!DOCTYPE html>
-<html lang="id" class="dark scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guardian Tales ID - Ensiklopedia & Portal Heavenhold</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            pixel: ['"Press Start 2P"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #0f172a;
-      color: #e2e8f0;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background-image:
-        radial-gradient(circle at 12% 12%, rgba(245, 158, 11, 0.08) 0%, transparent 38%),
-        radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.08) 0%, transparent 40%);
-    }
-    .rpg-panel {
-      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-      border: 2px solid #334155;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-    .rpg-panel-hover:hover {
-      border-color: rgba(245, 158, 11, 0.6);
-      transform: translateY(-2px);
-    }
-    .rpg-gold-border {
-      border: 2px solid #f59e0b;
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.2);
-    }
-    .pixel-badge {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.05em;
-    }
-    button, select, [role="button"], .clickable-card {
-      cursor: pointer;
-    }
-    .nav-btn.active {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #0f172a;
-      font-weight: 800;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
-    }
-    /* Modal visibility & pointer-events safety */
-    .modal-overlay {
-      display: none;
-      pointer-events: none;
-    }
-    .modal-overlay.active {
-      display: flex;
-      pointer-events: auto;
-    }
-    .decorative-layer {
-      pointer-events: none;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚔️ Guardian Tales · INFO GTDV</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --gold:#ffcc4d;
+    --gold2:#ffd76a;
+    --cyan:#6ee7ff;
+    --card:#1b2144;
+    --card2:#141834;
+    --text:#e8ecff;
+    --muted:#aab2d6;
+    --danger:#ff5f7e;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif;
+    background:
+      radial-gradient(1100px 560px at 8% -10%, #2a1d5e 0%, transparent 60%),
+      radial-gradient(900px 500px at 108% 6%, #10345e 0%, transparent 55%),
+      #0b0e20;
+    background-attachment:fixed;
+    color:var(--text);
+    min-height:100vh;
+    padding-bottom:70px;
+    overflow-x:hidden;
+  }
+
+  /* ===== SCROLLBAR CUSTOM ===== */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+  ::-webkit-scrollbar-thumb { background: rgba(255, 204, 77, 0.4); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255, 204, 77, 0.7); }
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky; top:0; z-index:60;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:13px 20px;
+    background:rgba(11,14,32,.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,204,77,.18);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.4px}
+  .brand span{
+    background:linear-gradient(90deg,var(--gold),#fff1b8,var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-size:20px;
+  }
+  .brand small{display:block;font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:1.5px}
+  .hbtns{display:flex;gap:8px}
+  #adminBtn{
+    border:1px solid rgba(255,204,77,.45);
+    background:rgba(255,204,77,.08);
+    color:var(--gold2);
+    padding:9px 15px;border-radius:11px;cursor:pointer;
+    font-size:13.5px;font-weight:700;transition:.2s;white-space:nowrap;
+    font-family:inherit;
+  }
+  #adminBtn:hover{background:rgba(255,204,77,.2);transform:translateY(-1px)}
+  body.admin #adminBtn{
+    background:var(--danger);border-color:var(--danger);color:#fff;
+  }
+
+  /* ===== SEARCH ===== */
+  .search-wrap{ max-width:1140px;margin:14px auto 0;padding:0 20px; }
+  .search-wrap input{
+    width:100%;padding:12px 16px;border-radius:12px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    color:var(--text);font-size:14px;font-family:inherit;
+    outline:none;transition:.2s;
+  }
+  .search-wrap input::placeholder{color:#7a83ae}
+  .search-wrap input:focus{
+    border-color:var(--gold);
+    background:rgba(255,255,255,.08);
+    box-shadow:0 0 0 3px rgba(255,204,77,.12);
+  }
+
+  /* ===== TABS ===== */
+  nav#tabs{
+    display:flex;gap:8px;padding:16px 20px 6px;
+    overflow-x:auto;max-width:1140px;margin:0 auto;
+    scrollbar-width:none;
+  }
+  nav#tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.08);
+    color:var(--muted);
+    padding:9px 15px;border-radius:999px;cursor:pointer;
+    font-size:13.5px;font-weight:600;transition:.18s;
+    display:flex;align-items:center;gap:7px;font-family:inherit;
+  }
+  .tab:hover{color:#fff;background:rgba(255,255,255,.09)}
+  .tab.active{
+    background:linear-gradient(135deg,rgba(255,204,77,.95),rgba(255,168,54,.95));
+    color:#251a05;border-color:transparent;
+    box-shadow:0 6px 20px rgba(255,180,60,.28);
+  }
+
+  /* ===== CONTENT ===== */
+  main{max-width:1140px;margin:0 auto;padding:16px 20px}
+  .cat-head{
+    display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+    margin:6px 0 16px;
+  }
+  .cat-head h2{font-size:21px;letter-spacing:.3px}
+  .count{
+    font-size:12px;color:var(--muted);
+    background:rgba(255,255,255,.06);
+    padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.07);
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+    gap:16px;
+  }
+  .card{
+    position:relative;
+    background:linear-gradient(160deg,var(--card),var(--card2));
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:16px;overflow:hidden;
+    display:flex;flex-direction:column;
+    transition:transform .2s, border-color .2s, box-shadow .2s;
+    cursor:pointer;
+    animation:fadeInCard 0.4s ease forwards;
+  }
+  @keyframes fadeInCard {
+    from { opacity:0; transform:translateY(15px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(255,204,77,.55);
+    box-shadow:0 14px 34px rgba(0,0,0,.5);
+  }
+  .thumb{
+    aspect-ratio:16/10;
+    background:linear-gradient(135deg,#131a3d,#0d1230);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;font-size:44px;font-weight:900;color:#39447a;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .cbody{padding:14px 16px 18px}
+  .cbody h3{font-size:15.5px;margin-bottom:6px;color:var(--gold2);line-height:1.35}
+  .cbody p{font-size:13.5px;line-height:1.6;color:var(--muted);word-break:break-word;
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;}
+  .mini-badge{
+    display:inline-block;font-size:10.5px;font-weight:700;
+    padding:3px 8px;border-radius:6px;letter-spacing:.2px;
+    background:rgba(110,231,255,.12);
+    color:var(--cyan);
+    border:1px solid rgba(110,231,255,.25);
+    margin-bottom:8px;
+  }
+  .acts{
+    position:absolute;top:8px;right:8px;display:flex;gap:6px;
+    opacity:0;transition:.18s;z-index:5;
+  }
+  .card:hover .acts{opacity:1}
+  .acts button{
+    width:31px;height:31px;border-radius:9px;cursor:pointer;
+    background:rgba(10,12,28,.82);
+    border:1px solid rgba(255,255,255,.16);
+    color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;
+    transition:.15s;font-family:inherit;
+  }
+  .acts button:hover{background:rgba(255,204,77,.9);color:#241a05;border-color:transparent}
+  .empty{color:var(--muted);font-size:14px;padding:30px 0;text-align:center}
+
+  .add-card{
+    border:2px dashed rgba(255,204,77,.4);
+    background:rgba(255,204,77,.04);
+    border-radius:16px;min-height:180px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    color:var(--gold2);font-family:inherit;transition:.2s;
+  }
+  .add-card span{font-size:34px;line-height:1;font-weight:300}
+  .add-card small{font-size:13px;font-weight:700}
+  .add-card:hover{background:rgba(255,204,77,.12);border-color:var(--gold);transform:translateY(-4px)}
+
+  /* ===== OVERLAY / MODAL ===== */
+  .overlay{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(4,6,18,.72);
+    backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;padding:18px;
+  }
+  .overlay.show{display:flex; animation:fadeIn 0.25s ease;}
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  
+  .modal{
+    width:100%;max-width:520px;max-height:92vh;overflow-y:auto;
+    background:linear-gradient(165deg,#1d2449,#12162f);
+    border:1px solid rgba(255,204,77,.28);
+    border-radius:18px;padding:22px;
+    box-shadow:0 24px 60px rgba(0,0,0,.6);
+    animation:popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes popIn {
+    from { transform:translateY(30px) scale(0.95); opacity:0; }
+    to { transform:translateY(0) scale(1); opacity:1; }
+  }
+  
+  .modal.small{max-width:380px}
+  .modal h3{font-size:17px;margin-bottom:14px;color:var(--gold2)}
+  .modal label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 6px;letter-spacing:.4px}
+  .modal input[type=text],.modal input[type=password],.modal textarea, .modal select{
+    width:100%;padding:11px 13px;border-radius:11px;
+    background:rgba(0,0,0,.32);
+    border:1px solid rgba(255,255,255,.12);
+    color:var(--text);font-size:14px;font-family:inherit;outline:none;
+    transition:.15s;resize:vertical;
+  }
+  .modal input:focus,.modal textarea:focus, .modal select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,204,77,.14)}
+  .hint{font-size:13px;color:var(--muted);line-height:1.5}
+  .imgrow{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  .preview{
+    width:150px;height:100px;border-radius:11px;overflow:hidden;
+    background:rgba(0,0,0,.35);
+    border:1px dashed rgba(255,255,255,.18);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11.5px;color:#6b74a0;text-align:center;padding:6px;flex:0 0 auto;
+  }
+  .preview img{width:100%;height:100%;object-fit:cover}
+  .imgbtns{display:flex;flex-direction:column;gap:7px;flex:1;min-width:150px}
+  .imgbtns button{
+    padding:9px 12px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+    color:var(--text);font-family:inherit;transition:.15s;text-align:left;
+  }
+  .imgbtns button:hover{background:rgba(255,255,255,.15)}
+  .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+  .modal-actions button{
+    padding:11px 20px;border-radius:11px;cursor:pointer;font-size:14px;font-weight:700;
+    font-family:inherit;border:none;transition:.18s;
+  }
+  .primary{background:linear-gradient(135deg,var(--gold),#ffa836);color:#241a05}
+  .primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  .ghost{background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.14)!important}
+  .ghost:hover{background:rgba(255,255,255,.16)}
+
+  /* ===== DETAIL MODAL (KOTAK NGAMBANG) ===== */
+  .detail-modal{
+    max-width:560px;padding:0;
+    display:flex;             /* Gunakan flexbox */
+    flex-direction:column;    /* Susun atas-bawah */
+    overflow:hidden;          /* Agar sudut tetap melengkung */
+    position:relative;
+    max-height: 90vh;         /* Batas tinggi maksimal */
+    animation:detailPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes detailPopIn {
+    0% { transform:translateY(50px) scale(0.9); opacity:0; }
+    100% { transform:translateY(0) scale(1); opacity:1; }
+  }
+
+  .detail-img{
+    aspect-ratio:16/10;
+    flex-shrink: 0;           /* Jangan mengecilkan gambar */
+    background:linear-gradient(135deg,#131a3d,#0d1230);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;font-size:64px;font-weight:900;color:#39447a;
+    position:relative;
+  }
+  .detail-img img{width:100%;height:100%;object-fit:cover;display:block}
+  
+  .detail-close{
+    position:absolute;top:12px;right:12px;
+    width:34px;height:34px;border-radius:50%;
+    background:rgba(10,12,28,.78);
+    border:1px solid rgba(255,255,255,.18);
+    color:#fff;font-size:15px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:.15s;z-index:2;font-family:inherit;
+  }
+  .detail-close:hover{background:rgba(255,95,126,.9);border-color:transparent}
+
+  /* Area teks yang bisa di-scroll */
+  .detail-body{
+    padding:20px 22px 26px;
+    overflow-y:auto;          /* Memungkinkan scroll ke bawah */
+    flex: 1;                  /* Mengisi sisa ruang yang ada */
+  }
+  
+  .detail-tags{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .cat-badge{
+    display:inline-block;font-size:11.5px;font-weight:700;
+    padding:4px 11px;border-radius:999px;letter-spacing:.3px;
+    background:rgba(255,204,77,.15);color:var(--gold2);
+    border:1px solid rgba(255,204,77,.3);
+  }
+  .elem-badge{
+    display:inline-block;font-size:11.5px;font-weight:700;
+    padding:4px 11px;border-radius:999px;letter-spacing:.3px;
+    color:#fff; border:1px solid transparent;
+  }
+  /* Warna Elemen */
+  .elem-Light { background:rgba(255,204,77,.2); color:#ffcc4d; border-color:rgba(255,204,77,.4); }
+  .elem-Dark { background:rgba(165,85,255,.2); color:#c99aff; border-color:rgba(165,85,255,.4); }
+  .elem-Fire { background:rgba(255,85,85,.2); color:#ff8888; border-color:rgba(255,85,85,.4); }
+  .elem-Water { background:rgba(85,170,255,.2); color:#88ccff; border-color:rgba(85,170,255,.4); }
+  .elem-Earth { background:rgba(85,204,85,.2); color:#88ee88; border-color:rgba(85,204,85,.4); }
+  .elem-Basic { background:rgba(170,170,170,.2); color:#cccccc; border-color:rgba(170,170,170,.4); }
+
+  .detail-body h3{font-size:22px;margin-bottom:16px;color:var(--gold2);line-height:1.35; border-bottom:1px solid rgba(255,255,255,.1); padding-bottom:12px;}
+  
+  /* Section Divider */
+  .detail-section { margin-bottom:16px; }
+  .detail-section h4 { 
+    font-size:13px; font-weight:800; color:var(--cyan); 
+    margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px; 
+    display:flex; align-items:center; gap:6px;
+  }
+  .detail-section p { 
+    font-size:14px; line-height:1.6; color:var(--muted); white-space:pre-wrap; 
+    background:rgba(0,0,0,.2); padding:10px 14px; border-radius:10px; border-left:3px solid rgba(110,231,255,.4);
+  }
+
+  .adminbar{
+    display:none;max-width:1140px;margin:10px auto 0;padding:10px 20px;
+  }
+  body.admin .adminbar{display:block}
+  .adminbar div{
+    background:rgba(255,95,126,.1);
+    border:1px solid rgba(255,95,126,.4);
+    color:#ffb3c1;font-size:12.5px;font-weight:600;
+    padding:10px 14px;border-radius:11px;
+    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;
+  }
+  .adminbar button{
+    background:rgba(255,95,126,.2);border:1px solid rgba(255,95,126,.5);
+    color:#ffd0d9;padding:6px 12px;border-radius:8px;cursor:pointer;
+    font-size:12px;font-weight:700;font-family:inherit;
+  }
+  @media (hover:none){ .acts{opacity:1} }
+  @media (max-width:480px){
+    .brand{font-size:16px}
+    .brand span{font-size:17px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+    .detail-body { padding: 16px; }
+    .detail-body h3 { font-size: 19px; }
+    .detail-img { aspect-ratio: 4/3; } /* Gambar lebih tinggi di HP agar proporsional */
+  }
+</style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-slate-950">
+<body>
 
-  <!-- Toast Notification -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+<header>
+  <div class="brand">
+    <span>⚔️ Guardian Tales</span>
+    <div><span>INFO GTDV</span><small>HERO · WEAPON · EVENT · ART</small></div>
+  </div>
+  <div class="hbtns">
+    <button id="adminBtn">🔒 Admin</button>
+  </div>
+</header>
 
-  <!-- Header & Navigation -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/90 border-b border-slate-800 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand -->
-        <div id="brand-logo" class="flex items-center gap-3 clickable-card">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 shadow-lg shadow-amber-500/20 shrink-0">
-            <div class="w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center">
-              <svg class="w-6 h-6 text-amber-400 decorative-layer" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M14.5 2L22 9.5L19.5 12L17 9.5L11.5 15L14 17.5L12.5 19L9 15.5L5.5 19L4 17.5L7.5 14L4 10.5L5.5 9L8 11.5L13.5 6L11 3.5L14.5 2Z"/>
-              </svg>
-            </div>
-          </div>
-          <div>
-            <h1 class="font-pixel text-xs sm:text-sm text-amber-400 tracking-wider">GUARDIAN TALES ID</h1>
-            <p class="text-xs text-slate-400 font-medium">Ensiklopedia & Portal Heavenhold</p>
-          </div>
-        </div>
+<div class="adminbar">
+  <div>
+    <span>🛠️ Mode Admin aktif — kamu bisa menambah, mengedit, dan menghapus item + foto.</span>
+    <button id="logoutBtn">Keluar Admin</button>
+  </div>
+</div>
 
-        <!-- Admin Controls -->
-        <div class="flex items-center gap-2">
-          <button type="button" id="btn-admin-login" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 transition flex items-center gap-1.5">
-            <span>🔒</span> Login Admin
-          </button>
-          <div id="admin-active-controls" class="hidden items-center gap-2">
-            <span class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-              🛡️ ADMIN AKTIF
-            </span>
-            <button type="button" id="btn-admin-logout" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 transition">
-              Logout
-            </button>
-          </div>
-        </div>
+<div class="search-wrap">
+  <input id="searchInput" type="text" placeholder="🔍 Cari hero, weapon, event, info...">
+</div>
+
+<nav id="tabs"></nav>
+<main id="content"></main>
+
+<!-- ===== MODAL DETAIL (KOTAK NGAMBANG) ===== -->
+<div class="overlay" id="detailOverlay">
+  <div class="modal detail-modal">
+    <button class="detail-close" id="detailClose">✕</button>
+    
+    <!-- Gambar tetap di atas -->
+    <div class="detail-img" id="detailImg"></div>
+    
+    <!-- Bagian ini yang akan di-scroll -->
+    <div class="detail-body">
+      <div class="detail-tags">
+        <span class="cat-badge" id="detailCat"></span>
+        <span class="elem-badge" id="detailElem" style="display:none;"></span>
       </div>
-
-      <!-- Navigation Bar (7 Built-in + Dynamic Custom Slots + Add Slot Button for Admin) -->
-      <nav id="main-nav" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar"></nav>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- Admin Toolbar -->
-    <div id="admin-toolbar" class="hidden rpg-panel rpg-gold-border rounded-2xl p-4 flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <span class="text-xl">🛠️</span>
-        <div>
-          <h3 class="text-sm font-bold text-amber-400">Panel Kontrol Admin</h3>
-          <p class="text-xs text-slate-400">Mendukung upload foto/video (IndexedDB) & penambahan Slot Info dinamis.</p>
-        </div>
+      <h3 id="detailTitle"></h3>
+      
+      <div class="detail-section" id="secDesc">
+        <h4>📝 Deskripsi Hero</h4>
+        <p id="detailDesc"></p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" id="btn-admin-add" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow-lg shadow-amber-500/20">
-          + Tambah Data (<span id="current-tab-label">Hero</span>)
-        </button>
-        <button type="button" id="btn-add-slot-toolbar" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition">
-          ➕ Tambah Slot Info
-        </button>
-        <button type="button" id="btn-export-json" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 transition">
-          📤 Export JSON
-        </button>
-        <label class="px-3 py-2 rounded-xl text-xs font-bold bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 transition cursor-pointer">
-          📥 Import JSON
-          <input type="file" id="import-json-input" accept=".json" class="hidden" />
-        </label>
-        <button type="button" id="btn-reset-default" class="px-3 py-2 rounded-xl text-xs font-bold bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 transition">
-          🔄 Reset Default
-        </button>
+      <div class="detail-section" id="secTeam" style="display:none;">
+        <h4>🤝 Rekomendasi Kelompok</h4>
+        <p id="detailTeam"></p>
       </div>
-    </div>
-
-    <!-- 1. TAB HERO -->
-    <section id="tab-hero" class="tab-section space-y-5">
-      <div class="rpg-panel rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
-          <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">DATABASE HERO</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Daftar Hero Guardian Tales</h2>
-          <p class="text-sm text-slate-400 mt-1">Klik kartu hero untuk melihat detail statistik, skill, Exwp, lore, media, dan rekomendasi tim.</p>
-        </div>
-        <div class="bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2 text-center self-start lg:self-auto">
-          <div class="text-amber-400 font-bold text-lg" id="hero-count-display">0</div>
-          <div class="text-xs text-slate-400">Hero Ditampilkan</div>
-        </div>
+      <div class="detail-section" id="secStory" style="display:none;">
+        <h4>📖 Cerita Hero</h4>
+        <p id="detailStory"></p>
       </div>
-
-      <!-- Filter Hero -->
-      <div class="rpg-panel rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1">Cari Nama Hero</label>
-          <input type="text" id="hero-search" placeholder="Kamael, Eunha, Knight..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1">Elemen</label>
-          <select id="hero-element" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
-            <option value="ALL">Semua Elemen</option>
-            <option value="Api">🔥 Api</option>
-            <option value="Air">💧 Air</option>
-            <option value="Tanah">🌿 Tanah</option>
-            <option value="Cahaya">✨ Cahaya</option>
-            <option value="Gelap">🌙 Gelap</option>
-            <option value="Dasar">🛡️ Dasar</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1">Role</label>
-          <select id="hero-role" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
-            <option value="ALL">Semua Role</option>
-            <option value="Tanker">Tanker</option>
-            <option value="Warrior">Warrior</option>
-            <option value="Range">Range</option>
-            <option value="Support">Support</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1">Tier Meta</label>
-          <select id="hero-tier" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
-            <option value="ALL">Semua Tier</option>
-            <option value="S+">Tier S+</option>
-            <option value="S">Tier S</option>
-            <option value="A">Tier A</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="hero-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
-    </section>
-
-    <!-- 2. TAB EXWP -->
-    <section id="tab-exwp" class="tab-section hidden space-y-5">
-      <div class="rpg-panel rounded-2xl p-5 sm:p-6">
-        <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">EXCLUSIVE WEAPON</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Senjata Eksklusif (Exwp)</h2>
-        <p class="text-sm text-slate-400 mt-1">Senjata khusus yang membuka efek pasif unik dan Weapon Skill khas saat dipakai oleh hero pemiliknya.</p>
-      </div>
-
-      <div class="rpg-panel rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1">Cari Senjata / Pemilik</label>
-          <input type="text" id="exwp-search" placeholder="Equinox, Libera, Eunha..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1">Tipe Senjata</label>
-          <select id="exwp-type" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
-            <option value="ALL">Semua Tipe</option>
-            <option value="Staff">Staff</option>
-            <option value="One-handed Sword">One-handed Sword</option>
-            <option value="Two-handed Sword">Two-handed Sword</option>
-            <option value="Bow">Bow</option>
-            <option value="Basket">Basket</option>
-            <option value="Gauntlet">Gauntlet</option>
-            <option value="Claw">Claw</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1">Elemen</label>
-          <select id="exwp-element" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
-            <option value="ALL">Semua Elemen</option>
-            <option value="Api">🔥 Api</option>
-            <option value="Air">💧 Air</option>
-            <option value="Tanah">🌿 Tanah</option>
-            <option value="Cahaya">✨ Cahaya</option>
-            <option value="Gelap">🌙 Gelap</option>
-            <option value="Dasar">🛡️ Dasar</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="exwp-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- 3. TAB RAID -->
-    <section id="tab-raid" class="tab-section hidden space-y-5">
-      <div class="rpg-panel rounded-2xl p-5 sm:p-6">
-        <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">GUILD RAID</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Panduan Bos & Tim Guild Raid</h2>
-        <p class="text-sm text-slate-400 mt-1">Daftar bos Guild Raid, kelemahan elemen, komposisi tim terbaik per elemen (termasuk tim Dasar), serta tips rotasi skill.</p>
-      </div>
-
-      <div>
-        <h3 class="text-lg font-bold text-white mb-3">👹 Daftar Bos Raid & Kelemahan</h3>
-        <div id="raid-boss-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-      </div>
-
-      <div>
-        <h3 class="text-lg font-bold text-white mb-3">🛡️ Rekomendasi Komposisi Tim per Elemen</h3>
-        <div id="raid-team-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      </div>
-    </section>
-
-    <!-- 4. TAB GUILD -->
-    <section id="tab-guild" class="tab-section hidden space-y-5">
-      <div class="rpg-panel rounded-2xl p-5 sm:p-6">
-        <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">FITUR GUILD</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Panduan Guild & Rekrutmen</h2>
-        <p class="text-sm text-slate-400 mt-1">Informasi lengkap Guild Raid, Meteor Excavation, Guild Conquest, Guild Castle, serta tips memilih guild.</p>
-      </div>
-      <div id="guild-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- 5. TAB EVENT -->
-    <section id="tab-event" class="tab-section hidden space-y-5">
-      <div class="rpg-panel rounded-2xl p-5 sm:p-6">
-        <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">KALENDER EVENT</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Jadwal & Tipe Event Guardian Tales</h2>
-        <p class="text-sm text-slate-400 mt-1">Pantau rotasi event Roadmap, Giant Gachapon, Bingo Board, Guardian Pass, Event Rift, dan Co-op Expedition.</p>
-      </div>
-      <div id="event-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- 6. TAB ART GT -->
-    <section id="tab-art" class="tab-section hidden space-y-5">
-      <div class="rpg-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">GALERI PIKSEL & LORE</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Art GT: Galeri Ilustrasi & Video</h2>
-          <p class="text-sm text-slate-400 mt-1">Klik karya untuk membuka preview lightbox besar beserta deskripsi artist.</p>
-        </div>
-        <div id="art-filters" class="flex flex-wrap gap-1.5">
-          <button type="button" data-artcat="ALL" class="art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">Semua</button>
-          <button type="button" data-artcat="Hero Illustration" class="art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Hero Illustration</button>
-          <button type="button" data-artcat="Pixel Sprite" class="art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Pixel Sprite</button>
-          <button type="button" data-artcat="Heavenhold & Lore Art" class="art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Heavenhold & Lore</button>
-        </div>
-      </div>
-      <div id="art-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </section>
-
-    <!-- 7. TAB INFO GT -->
-    <section id="tab-info" class="tab-section hidden space-y-5">
-      <div class="rpg-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">PANDUAN & TIPS</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Info GT: Panduan Pemula & Veteran</h2>
-          <p class="text-sm text-slate-400 mt-1">Ringkasan Tier List, manajemen Diamond & Mileage, Kode Redeem, Evolution Stone, dan tips harian.</p>
-        </div>
-        <button type="button" id="btn-info-add-slot" class="hidden px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shrink-0">
-          ➕ Tambah Slot Info
-        </button>
-      </div>
-      <div id="info-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- 8. DYNAMIC CUSTOM SLOT SECTION -->
-    <section id="tab-custom-slot" class="tab-section hidden space-y-5">
-      <div class="rpg-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="pixel-badge text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-md">SLOT INFO KUSTOM</span>
-          <h2 id="custom-slot-title" class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Slot Info</h2>
-          <p id="custom-slot-desc" class="text-sm text-slate-400 mt-1">Deskripsi slot kustom.</p>
-        </div>
-        <div id="custom-slot-admin-actions" class="hidden items-center gap-2 shrink-0">
-          <button type="button" id="btn-edit-slot-meta" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 transition">
-            ✏️ Edit Slot
-          </button>
-          <button type="button" id="btn-delete-slot-meta" class="px-3 py-2 rounded-xl text-xs font-bold bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 transition">
-            🗑️ Hapus Slot
-          </button>
-        </div>
-      </div>
-      <div id="custom-slot-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-slate-800 bg-slate-950/80 py-5 mt-8">
-    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
-      Guardian Tales ID • Ensiklopedia & Portal Heavenhold • Dibuat untuk Komunitas Guardian Indonesia
-    </div>
-  </footer>
-
-  <!-- MODAL DETAIL HERO -->
-  <div id="hero-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
-    <div class="rpg-panel rpg-gold-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 relative">
-      <button type="button" data-close-modal="hero-modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
-      <div id="hero-modal-content"></div>
     </div>
   </div>
+</div>
 
-  <!-- LIGHTBOX ART GT -->
-  <div id="art-modal" class="modal-overlay fixed 
+<!-- ===== MODAL EDITOR ===== -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3 id="modalTitle">Edit Item</h3>
+
+    <label>Judul</label>
+    <input id="fTitle" type="text" placeholder="Nama hero / item / event...">
+
+    <!-- KHUSUS HERO -->
+    <div id="heroFields" style="display:none;">
+      <label>Elemen Hero</label>
+      <select id="fElement">
+        <option value="">-- Pilih Elemen --</option>
+        <option value="Basic">Basic</option>
+        <option value="Fire">Fire (Api)</option>
+        <option value="Water">Water (Air)</option>
+        <option value="Earth">Earth (Tanah)</option>
+        <option value="Light">Light (Cahaya)</option>
+        <option value="Dark">Dark (Kegelapan)</option>
+      </select>
+
+      <label>Rekomendasi Kelompok (Tim)</label>
+      <textarea id="fTeam" rows="2" placeholder="Contoh: Cocok dengan Beth dan Eugene..."></textarea>
+      
+      <label>Cerita Hero (Lore)</label>
+      <textarea id="fStory" rows="3" placeholder="Cerita latar belakang hero..."></textarea>
+    </div>
+
+    <label>Deskripsi Singkat</label>
+    <textarea id="fDesc" rows="3" placeholder="Penjelasan singkat..."></textarea>
+
+    <label>Foto</label>
+    <div class="imgrow">
+      <div class="preview" id="preview">Belum ada foto</div>
+      <div class="imgbtns">
+        <input id="fFile" type="file" accept="image/*" hidden>
+        <button id="btnUpload" type="button">📁 Pilih dari Galeri</button>
+        <button id="btnUrl" type="button">🔗 Ambil dari URL</button>
+        <button id="btnRemoveImg" type="button">✖ Hapus Foto</button>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="ghost" id="btnCancel">Batal</button>
+      <button class="primary" id="btnSave">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL LOGIN ADMIN ===== -->
+<div class="overlay" id="authOverlay">
+  <div class="modal small">
+    <h3>🔐 Akses Admin</h3>
+    <p class="hint">Masukkan kode akses untuk mengedit konten, teks, dan foto.</p>
+    <input id="authCode" type="password" placeholder="Kode akses" style="margin-top:14px">
+    <div class="modal-actions">
+      <button class="ghost" id="authCancel">Batal</button>
+      <button class="primary" id="authOk">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   KONFIGURASI
+   ========================================================= */
+const ADMIN_CODE  = 'DVN1357gg';
+const STORAGE_KEY = 'gt_info_data_v2';
+
+const CATS = [
+  { key:'hero',  name:'Hero',    icon:'🦸' },
+  { key:'exwp',  name:'Exwp',    icon:'🗡️' },
+  { key:'road',  name:'Road',    icon:'🗺️' },
+  { key:'guild', name:'Guild',   icon:'🏰' },
+  { key:'event', name:'Event',   icon:'🎉' },
+  { key:'art',   name:'Art GT',  icon:'🎨' },
+  { key:'info',  name:'Info GT', icon:'📖' }
+];
+
+const DEFAULT_DATA = {
+  hero: [
+    { 
+      title:'Future Princess', 
+      element:'Light',
+      desc:'Hero legendaris dengan damage besar dan survivability tinggi. Sangat kuat di Arena maupun PvE.', 
+      team:'Sangat cocok dipadukan dengan hero support seperti Gabriel atau Miya. Bisa juga menjadi tank utama di tim PvP.',
+      story:'Putri dari masa depan yang kembali untuk menyelamatkan dunia. Kehilangan banyak hal di masa depannya, ia berjuang keras untuk mencegah tragedi terjadi lagi.',
+      img:'' 
+    },
+    { 
+      title:'Eunha', 
+      element:'Water',
+      desc:'Hero sniper dengan serangan jarak jauh dan kemampuan mengontrol area. Sangat berguna di PvP maupun PvE.', 
+      team:'Cocok dengan tim yang berfokus pada jarak jauh (Ranged). Gunakan tank seperti Craig untuk melindunginya.',
+      story:'Seorang penembak jitu dari dunia lain yang mencari adiknya. Eunha memiliki kepribadian yang tegas dan tidak ragu mengambil tindakan.',
+      img:'' 
+    },
+    { 
+      title:'Beth', 
+      element:'Dark',
+      desc:'Hero tipe Warrior dengan burst damage besar. Andalan untuk menerobos barisan musuh.', 
+      team:'Rekomendasi: Pasangkan dengan Future Princess (Lead) dan Nari.',
+      story:'Salah satu dari tiga pahlawan legendaris. Beth memiliki tekad baja dan pedang besar yang mampu membelah apa saja.',
+      img:'' 
+    }
+  ],
+  exwp: [
+    { title:'Libera Type.B',  desc:'Exclusive Weapon untuk Knight. Memberikan bonus besar saat memakai skill.', img:'' },
+    { title:'Prominence',     desc:'Exclusive Weapon milik Beth. Meningkatkan damage skill secara signifikan.', img:'' },
+    { title:'Liberator',      desc:'Exclusive Weapon milik Future Princess. Wajib dimiliki untuk performa maksimal.', img:'' }
+  ],
+  road: [
+    { title:'World 1 — Kanterbury Forest', desc:'Area awal petualangan. Tempat belajar mekanik dasar dan mengenal karakter.', img:'' },
+    { title:'World 2 — Teatan Kingdom',    desc:'Perkenalan dengan puzzle, teka-teki, dan mekanik lingkungan.', img:'' }
+  ],
+  guild: [
+    { title:'Cara Join Guild', desc:'Buka menu Guild, cari guild aktif, lalu kirim permintaan bergabung. Guild aktif memberi banyak hadiah.', img:'' },
+    { title:'Guild Raid',      desc:'Kerjakan raid bersama anggota guild untuk mendapatkan reward eksklusif setiap periode.', img:'' }
+  ],
+  event: [
+    { title:'Event Mingguan',     desc:'Event rutin dengan hadiah gem, stamina, dan resource. Selalu cek menu Event.', img:'' },
+    { title:'Event Kolaborasi',   desc:'Event kolaborasi menghadirkan hero dan skin spesial dalam waktu terbatas.', img:'' }
+  ],
+  art: [
+    { title:'Official Art', desc:'Kumpulan artwork resmi karakter dan dunia Guardian Tales.', img:'' },
+    { title:'Fan Art',      desc:'Karya seni dari komunitas pemain di seluruh dunia.', img:'' }
+  ],
+  info: [
+    { title:'Tentang Guardian Tales', desc:'Guardian Tales adalah Action RPG pixel-art dengan cerita seru, puzzle, dan mode PvP.', img:'' },
+    { title:'Tips Pemula',            desc:'Prioritaskan menyelesaikan story, simpan gem untuk hero penting, dan join guild aktif.', img:'' }
+  ]
+};
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let data        = loadData();
+let isAdmin     = sessionStorage.getItem('gtAdmin') === '1';
+let activeCat   = 'hero';
+let searchQuery = '';
+let editIndex   = null;
+let editCat     = 'hero';
+let tempImg     = '';
+
+/* =========================================================
+   ELEMEN
+   ========================================================= */
+const tabsEl        = document.getElementById('tabs');
+const contentEl     = document.getElementById('content');
+const adminBtn      = document.getElementById('adminBtn');
+const logoutBtn     = document.getElementById('logoutBtn');
+const searchInput   = document.getElementById('searchInput');
+
+const overlay       = document.getElementById('overlay');
+const modalTitle    = document.getElementById('modalTitle');
+const fTitle        = document.getElementById('fTitle');
+const fDesc         = document.getElementById('fDesc');
+const preview       = document.getElementById('preview');
+const fFile         = document.getElementById('fFile');
+const btnUpload     = document.getElementById('btnUpload');
+const btnUrl        = document.getElementById('btnUrl');
+const btnRemoveImg  = document.getElementById('btnRemoveImg');
+const btnCancel     = document.getElementById('btnCancel');
+const btnSave       = document.getElementById('btnSave');
+
+// Form Hero Fields
+const heroFields    = document.getElementById('heroFields');
+const fElement      = document.getElementById('fElement');
+const fTeam         = document.getElementById('fTeam');
+const fStory        = document.getElementById('fStory');
+
+const authOverlay   = document.getElementById('authOverlay');
+const authCode      = document.getElementById('authCode');
+const authOk        = document.getElementById('authOk');
+const authCancel    = document.getElementById('authCancel');
+
+const detailOverlay = document.getElementById('detailOverlay');
+const detailImg     = document.getElementById('detailImg');
+const detailCat     = document.getElementById('detailCat');
+const detailElem    = document.getElementById('detailElem');
+const detailTitle   = document.getElementById('detailTitle');
+const detailDesc    = document.getElementById('detailDesc');
+const secDesc       = document.getElementById('secDesc');
+const secTeam       = document.getElementById('secTeam');
+const detailTeam    = document.getElementById('detailTeam');
+const secStory      = document.getElementById('secStory');
+const detailStory   = document.getElementById('detailStory');
+const detailClose   = document.getElementById('detailClose');
+
+/* =========================================================
+   STORAGE & UTILS
+   ========================================================= */
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      const out = {};
+      CATS.forEach(c => { out[c.key] = Array.isArray(parsed[c.key]) ? parsed[c.key] : []; });
+      return out;
+    }
+  }catch(e){ console.warn('Gagal load data', e); }
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }catch(e){
+    alert('⚠️ Gagal menyimpan. Penyimpanan browser penuh — coba kurangi foto atau pakai URL gambar.');
+  }
+}
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => (
+    { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]
+  ));
+}
+
+function compressImage(file, maxSize = 900, quality = 0.75){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = ev => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        const scale = Math.min(1, maxSize / Math.max(w, h));
+        w = Math.round(w * scale);
+        h = Math.round(h * scale);
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(cv.toDataURL('image/jpeg', quality));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* =========================================================
+   DETAIL (KOTAK NGAMBANG)
+   ========================================================= */
+function openDetail(item, category){
+  detailCat.textContent = category.icon + '  ' + category.name;
+  detailTitle.textContent = item.title || 'Tanpa judul';
+  detailDesc.textContent  = item.desc  || 'Belum ada deskripsi.';
+
+  // Atur Elemen
+  if(item.element) {
+    detailElem.textContent = item.element;
+    detailElem.className = 'elem-badge elem-' + item.element;
+    detailElem.style.display = 'inline-block';
+  } else {
+    detailElem.style.display = 'none';
+  }
+
+  // Atur Tim & Cerita
+  if(item.team) {
+    secTeam.style.display = 'block';
+    detailTeam.textContent = item.team;
+  } else {
+    secTeam.style.display = 'none';
+  }
+
+  if(item.story) {
+    secStory.style.display = 'block';
+    detailStory.textContent = item.story;
+  } else {
+    secStory.style.display = 'none';
+  }
+
+  // Gambar
+  detailImg.innerHTML = '';
+  if(item.img){
+    const im = document.createElement('img');
+    im.src = item.img;
+    im.alt = item.title || '';
+    detailImg.appendChild(im);
+  }else{
+    detailImg.textContent = (item.title || '?').trim().charAt(0).toUpperCase() || '?';
+  }
+  
+  // Tampilkan modal
+  detailOverlay.classList.add('show');
+}
+
+function closeDetail(){
+  detailOverlay.classList.remove('show');
+}
+
+detailClose.onclick = closeDetail;
+detailOverlay.onclick = e => { if(e.target === detailOverlay) closeDetail(); };
+
+/* =========================================================
+   RENDER UI
+   ========================================================= */
+function renderTabs(){
+  tabsEl.innerHTML = '';
+  CATS.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    const isActive = (c.key === activeCat) && !searchQuery;
+    b.className = 'tab' + (isActive ? ' active' : '');
+    b.innerHTML = `<span>${c.icon}</span> ${esc(c.name)}`;
+    b.onclick = () => {
+      activeCat = c.key;
+      searchQuery = '';
+      searchInput.value = '';
+      renderTabs();
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    tabsEl.appendChild(b);
+  });
+}
+
+function renderContent(){
+  contentEl.innerHTML = '';
+
+  if(searchQuery) { renderSearchResults(); return; }
+
+  const cat  = CATS.find(c => c.key === activeCat);
+  const list = data[activeCat] || [];
+
+  const head = document.createElement('div');
+  head.className = 'cat-head';
+  head.innerHTML = `<h2>${cat.icon} ${esc(cat.name)}</h2>
+                    <span class="count">${list.length} item</span>`;
+  contentEl.appendChild(head);
+
+  if(list.length === 0 && !isAdmin){
+    const p = document.createElement('div');
+    p.className = 'empty';
+    p.textContent = 'Belum ada item di kategori ini.';
+    contentEl.appendChild(p);
+  }
+
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  list.forEach((item, i) => grid.appendChild(makeCard(item, i, activeCat)));
+
+  if(isAdmin){
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'card add-card';
+    add.innerHTML = '<span>+</span><small>Tambah Item</small>';
+    add.onclick = () => openEditor(null, activeCat);
+    grid.appendChild(add);
+  }
+
+  contentEl.appendChild(grid);
+}
+
+function renderSearchResults(){
+  const q = searchQuery.toLowerCase();
+  const results = [];
+  CATS.forEach(cat => {
+    (data[cat.key] || []).forEach((item, i) => {
+      const t = (item.title || '').toLowerCase();
+      const d = (item.desc  || '').toLowerCase();
+      if(t.includes(q) || d.includes(q)) results.push({ cat, item, index: i });
+    });
+  });
+
+  const head = document.createElement('div');
+  head.className = 'cat-head';
+  head.innerHTML = `<h2>🔍 Hasil untuk "${esc(searchQuery)}"</h2>
+                    <span class="count">${results.length} item</span>`;
+  contentEl.appendChild(head);
+
+  if(results.length === 0){
+    const p = document.createElement('div');
+    p.className = 'empty';
+    p.textContent = 'Tidak ada item yang cocok dengan pencarianmu.';
+    contentEl.appendChild(p);
+    return;
+  }
+
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  results.forEach(r => {
+    const card = makeCard(r.item, r.index, r.cat.key, true);
+    grid.appendChild(card);
+  });
+  contentEl.appendChild(grid);
+}
+
+function makeCard(item, index, catKey, showBadge){
+  const category = CATS.find(c => c.key === catKey);
+  const el = document.createElement('article');
+  el.className = 'card';
+  el.title = 'Klik untuk melihat detail';
+  el.onclick = () => openDetail(item, category);
+
+  const thumb = document.createElement('div');
+  thumb.className = 'thumb';
+  if(item.img){
+    const im = document.createElement('img');
+    im.src = item.img;
+    im.alt = item.title || '';
+    im.loading = 'lazy';
+    thumb.appendChild(im);
+  }else{
+    thumb.textContent = (item.title || '?').trim().charAt(0).toUpperCase() || '?';
+  }
+
+  const body = document.createElement('div');
+  body.className = 'cbody';
+
+  if(showBadge){
+    const badge = document.createElement('span');
+    badge.className = 'mini-badge';
+    badge.textContent = category.icon + '  ' + category.name;
+    body.appendChild(badge);
+  }
+
+  const h = document.createElement('h3');
+  h.textContent = item.title || '';
+  const p = document.createElement('p');
+  p.textContent = item.desc || '';
+  body.appendChild(h);
+  body.appendChild(p);
+
+  el.appendChild(thumb);
+  el.appendChild(body);
+
+  if(isAdmin){
+    const acts = document.createElement('div');
+    acts.className = 'acts';
+
+    const ed = document.createElement('button');
+    ed.type = 'button';
+    ed.title = 'Edit item';
+    ed.textContent = '✏️';
+    ed.onclick = e => { e.stopPropagation(); openEditor(index, catKey); };
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.title = 'Hapus item';
+    del.textContent = '🗑️';
+    del.onclick = e => {
+      e.stopPropagation();
+      if(confirm('Hapus item "' + (item.title || '') + '" ?')){
+        data[catKey].splice(index, 1);
+        saveData();
+        renderContent();
+      }
+    };
+
+    acts.appendChild(ed);
+    acts.appendChild(del);
+    el.appendChild(acts);
+  }
+
+  return el;
+}
+
+/* =========================================================
+   EDITOR
+   ========================================================= */
+function updatePreview(){
+  preview.innerHTML = '';
+  if(tempImg){
+    const im = document.createElement('img');
+    im.src = tempImg;
+    im.alt = 'preview';
+    preview.appendChild(im);
+  }else{
+    preview.textContent = 'Belum ada foto';
+  }
+}
+
+function openEditor(index, catKey){
+  editIndex = index;
+  editCat   = catKey || activeCat;
+
+  const item = (index === null)
+    ? { title:'', desc:'', img:'' }
+    : data[editCat][index];
+
+  modalTitle.textContent = (index === null) ? '➕ Tambah Item Baru' : '✏️ Edit Item';
+  fTitle.value = item.title || '';
+  fDesc.value  = item.desc  || '';
+  tempImg      = item.img   || '';
+
+  // Tampilkan form khusus Hero jika kategorinya hero
+  if(editCat === 'hero'){
+    heroFields.style.display = 'block';
+    fElement.value = item.element || '';
+    fTeam.value = item.team || '';
+    fStory.value = item.story || '';
+  } else {
+    heroFields.style.display = 'none';
+    fElement.value = '';
+    fTeam.value = '';
+    fStory.value = '';
+  }
+
+  updatePreview();
+  overlay.classList.add('show');
+  setTimeout(() => fTitle.focus(), 60);
+}
+
+function closeEditor(){
+  overlay.classList.remove('show');
+  editIndex = null;
+  tempImg = '';
+  fTitle.value = '';
+  fDesc.value  = '';
+  fFile.value  = '';
+}
+
+btnCancel.onclick = closeEditor;
+overlay.onclick = e => { if(e.target === overlay) closeEditor(); };
+
+btnSave.onclick = () => {
+  const title = fTitle.value.trim();
+  const desc  = fDesc.value.trim();
+
+  if(!title){
+    alert('Judul tidak boleh kosong.');
+    fTitle.focus();
+    return;
+  }
+
+  const item = { title, desc, img: tempImg };
+
+  // Simpan data hero jika kategorinya hero
+  if(editCat === 'hero'){
+    item.element = fElement.value;
+    item.team = fTeam.value.trim();
+    item.story = fStory.value.trim();
+  }
+
+  if(editIndex === null) data[editCat].push(item);
+  else data[editCat][editIndex] = item;
+
+  saveData();
+  closeEditor();
+  renderContent();
+};
+
+/* ---- Foto ---- */
+btnUpload.onclick = () => fFile.click();
+
+fFile.onchange = async e => {
+  const file = e.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')){
+    alert('File harus berupa gambar.');
+    fFile.value = '';
+    return;
+  }
+  try{
+    btnUpload.textContent = '⏳ Memproses...';
+    tempImg = await compressImage(file, 900, 0.75);
+    updatePreview();
+  }catch(err){
+    alert('Gagal memuat gambar.');
+  }finally{
+    btnUpload.textContent = '📁 Pilih dari Galeri';
+    fFile.value = '';
+  }
+};
+
+btnUrl.onclick = () => {
+  const u = prompt('Masukkan URL gambar (https://...)');
+  if(u && u.trim()){
+    tempImg = u.trim();
+    updatePreview();
+  }
+};
+
+btnRemoveImg.onclick = () => {
+  tempImg = '';
+  updatePreview();
+};
+
+/* =========================================================
+   ADMIN & PENCARIAN
+   ========================================================= */
+function updateAdminUI(){
+  if(isAdmin){
+    document.body.classList.add('admin');
+    adminBtn.textContent = '🛠️ Admin Aktif';
+  }else{
+    document.body.classList.remove('admin');
+    adminBtn.textContent = '🔒 Admin';
+  }
+}
+
+function loginAdmin(){
+  isAdmin = true;
+  sessionStorage.setItem('gtAdmin', '1');
+  updateAdminUI();
+  renderContent();
+}
+
+function logoutAdmin(){
+  isAdmin = false;
+  sessionStorage.removeItem('gtAdmin');
+  updateAdminUI();
+  renderContent();
+}
+
+adminBtn.onclick = () => {
+  if(isAdmin){
+    if(confirm('Keluar dari mode admin?')) logoutAdmin();
+  }else{
+    authCode.value = '';
+    authOverlay.classList.add('show');
+    setTimeout(() => authCode.focus(), 60);
+  }
+};
+
+logoutBtn.onclick = logoutAdmin;
+
+function tryLogin(){
+  if(authCode.value === ADMIN_CODE){
+    authOverlay.classList.remove('show');
+    loginAdmin();
+  }else{
+    alert('❌ Kode akses salah!');
+    authCode.value = '';
+    authCode.focus();
+  }
+}
+
+authOk.onclick = tryLogin;
+authCode.addEventListener('keydown', e => { if(e.key === 'Enter') tryLogin(); });
+authCancel.onclick = () => authOverlay.classList.remove('show');
+authOverlay.onclick = e => { if(e.target === authOverlay) authOverlay.classList.remove('show'); };
+
+searchInput.addEventListener('input', () => {
+  searchQuery = searchInput.value.trim();
+  renderTabs();
+  renderContent();
+});
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    if(detailOverlay.classList.contains('show')) closeDetail();
+    if(overlay.classList.contains('show'))       closeEditor();
+    if(authOverlay.classList.contains('show'))   authOverlay.classList.remove('show');
+  }
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+updateAdminUI();
+renderTabs();
+renderContent();
+</script>
+</body>
+</html>
