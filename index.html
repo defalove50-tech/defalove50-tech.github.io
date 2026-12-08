@@ -19,7 +19,14 @@
     --muted:#aab2d6; 
     --danger:#ff5f7e;
   }
-  html, body{ height: 100%; overflow: hidden; font-family: 'Poppins', sans-serif; background: #0b0e20; color: var(--text); }
+  
+  /* CSS BACKGROUND DASAR (ANTI HITAM) */
+  html, body{ 
+    height: 100%; overflow: hidden; font-family: 'Poppins', sans-serif; 
+    background: #0b0e20 url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed; 
+    background-size: cover;
+    color: var(--text); 
+  }
   
   h1, h2, h3, h4, .brand span, .modal-title, .cat-title { font-family: 'Cinzel', serif; letter-spacing: 1px; }
   .fantasy-glow-text { text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.3); }
@@ -31,13 +38,13 @@
 
   /* ===== LAYER BACKGROUND ===== */
   #bg-layer {
-    position: fixed; inset: 0; z-index: -2; overflow: hidden; background: #0b0e20; /* Warna dasar biru gelap */
+    position: fixed; inset: 0; z-index: -2; overflow: hidden; background: transparent;
   }
   #bg-layer img, #bg-layer video { width: 100%; height: 100%; object-fit: cover; display: none; }
-  /* Overlay dibuat lebih transparan agar background lebih terlihat */
+  /* Overlay dibuat sangat tipis agar background tidak tertutup gelap */
   #bg-layer::after {
     content: ''; position: absolute; inset: 0;
-    background: linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.5) 100%);
+    background: linear-gradient(to right, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.3) 100%);
     pointer-events: none;
   }
   
@@ -285,7 +292,7 @@
 </head>
 <body>
 
-<!-- LAYER BACKGROUND -->
+<!-- LAYER BACKGROUND (Hanya menimpa jika ada gambar/video dari admin) -->
 <div id="bg-layer">
   <img id="bg-img" src="" alt="Background" onerror="this.style.display='none';">
   <video id="bg-video" autoplay loop muted playsinline onerror="this.style.display='none';"></video>
@@ -453,7 +460,7 @@
 
 <script>
 const ADMIN_CODE  = 'DVN1357gg';
-// Background default jika tidak ada gambar (menggunakan gambar pemandangan)
+// Background fallback (pemandangan GT)
 const DEFAULT_BG = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop';
 
 const DEFAULT_CATEGORIES = [
@@ -561,12 +568,11 @@ function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '
 function applySettings() {
   let bgUrl = (data._settings && data._settings.bgUrl) ? data._settings.bgUrl : DEFAULT_BG;
   
-  // Cek jika URL kosong atau tidak valid, kembalikan ke default
-  if(bgUrl.trim() === '' || bgUrl === 'null') {
+  // Jika data corrupt atau kosong, paksa pakai default
+  if(!bgUrl || bgUrl.trim() === '' || bgUrl === 'null') {
       bgUrl = DEFAULT_BG;
   }
 
-  // Deteksi apakah link video atau gambar
   if (bgUrl.match(/\.(mp4|webm|ogg)$/i) || bgUrl.includes('youtube.com') || bgUrl.includes('youtu.be')) {
     bgImg.style.display = 'none';
     bgVideo.style.display = 'block';
@@ -598,8 +604,8 @@ function applySettings() {
   }
 }
 
-// ================= KOMPRESI GAMBAR =================
-function compressBgImage(file, maxW = 1600, quality = 0.6) {
+// ================= KOMPRESI GAMBAR (DIPERKECIL AGAR MASUK FIREBASE) =================
+function compressBgImage(file, maxW = 1200, quality = 0.5) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = reject;
@@ -621,7 +627,7 @@ function compressBgImage(file, maxW = 1600, quality = 0.6) {
   });
 }
 
-function compressImage(file, maxSize = 600, quality = 0.7){
+function compressImage(file, maxSize = 600, quality = 0.6){
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = reject;
@@ -664,13 +670,21 @@ bgFileInput.onchange = async (e) => {
   if (!file) return;
   try {
     changeBgBtn.textContent = '⏳...'; changeBgBtn.disabled = true;
-    // Kompres gambar background agar ringan
-    const base64Img = await compressBgImage(file, 1600, 0.7);
+    // Kompres sangat kecil agar aman di bawah 1MB
+    const base64Img = await compressBgImage(file, 1000, 0.5);
+    
+    // Cek perkiraan ukuran (Base64 size)
+    const sizeInBytes = Math.round((base64Img.length * 3) / 4);
+    if(sizeInBytes > 900000) {
+      alert("⚠️ Gambar terlalu besar untuk database. Silakan gunakan gambar lain yang resolusinya lebih kecil.");
+      return;
+    }
+
     if (!data._settings) data._settings = {};
     data._settings.bgUrl = base64Img;
     applySettings(); 
-    await window.saveToCloud(data);
-    alert("✅ Background Foto berhasil diganti!");
+    const success = await window.saveToCloud(data);
+    if(success) alert("✅ Background Foto berhasil diganti!");
   } catch (err) { alert("Gagal memproses gambar."); } 
   finally { changeBgBtn.textContent = '🖼️ Background'; changeBgBtn.disabled = false; bgFileInput.value = ''; }
 };
@@ -694,12 +708,19 @@ charFileInput.onchange = async (e) => {
   if (!file) return;
   try {
     changeCharBtn.textContent = '⏳...'; changeCharBtn.disabled = true;
-    const base64Img = await compressBgImage(file, 1000, 0.8); 
+    const base64Img = await compressBgImage(file, 800, 0.6); 
+    
+    const sizeInBytes = Math.round((base64Img.length * 3) / 4);
+    if(sizeInBytes > 900000) {
+      alert("⚠️ Gambar terlalu besar. Silakan gunakan gambar lain.");
+      return;
+    }
+
     if (!data._settings) data._settings = {};
     data._settings.centerChar = base64Img;
     applySettings(); 
-    await window.saveToCloud(data);
-    alert("✅ Karakter Default berhasil diganti!");
+    const success = await window.saveToCloud(data);
+    if(success) alert("✅ Karakter Default berhasil diganti!");
   } catch (err) { alert("Gagal memproses gambar."); } 
   finally { changeCharBtn.textContent = '🧍 Karakter Tengah'; changeCharBtn.disabled = false; charFileInput.value = ''; }
 };
@@ -767,7 +788,7 @@ fGalleryFiles.onchange = async (e) => {
   btnGalleryUpload.textContent = '⏳ Memproses...'; btnGalleryUpload.disabled = true;
   for (let i = 0; i < files.length; i++) {
     if (tempGallery.length >= 10) break; 
-    try { tempGallery.push(await compressImage(files[i], 600, 0.5)); } catch (err) {}
+    try { tempGallery.push(await compressImage(files[i], 500, 0.5)); } catch (err) {}
   }
   renderAdminGalleryPreview();
   btnGalleryUpload.textContent = '📁 Upload Beberapa Foto'; btnGalleryUpload.disabled = false;
@@ -789,7 +810,6 @@ function renderTabs(){
       activeCat = c.key; searchQuery = ''; searchInput.value = '';
       renderTabs(); renderContent(); 
       
-      // Jika pindah tab, kembalikan ke karakter default (jika ada)
       const defaultChar = data._settings && data._settings.centerChar ? data._settings.centerChar : '';
       if(defaultChar) {
          centerCharImg.src = defaultChar;
@@ -866,11 +886,10 @@ function makeCard(item, index, catKey, showBadge){
   el.appendChild(thumb); el.appendChild(info);
 
   el.onclick = () => {
-    // --- FITUR BARU: Ubah Karakter Tengah saat Hero di-klik ---
     if(catKey === 'hero' && item.img) {
       centerCharImg.src = item.img;
-      centerCharVid.style.display = 'none'; // Sembunyikan video jika ada
-      centerCharImg.style.display = 'block'; // Tampilkan foto hero yang diklik
+      centerCharVid.style.display = 'none';
+      centerCharImg.style.display = 'block'; 
     }
     showDetail(item);
   };
@@ -1006,7 +1025,7 @@ fFile.onchange = async e => {
   const file = e.target.files[0]; if(!file) return;
   try{
     btnUpload.textContent = '⏳...';
-    tempImg = await compressImage(file, 800, 0.75); updatePreview();
+    tempImg = await compressImage(file, 800, 0.6); updatePreview();
   } catch(err) { alert('Gagal memuat gambar.'); }
   finally{ btnUpload.textContent = '📁 Upload Cover'; fFile.value = ''; }
 };
@@ -1059,7 +1078,7 @@ window.addEventListener('firebaseLoaded', async () => {
       data = cloudData; 
       if(!data._categories) data._categories = DEFAULT_CATEGORIES;
       
-      // PENGAMAN: Jika _settings tidak ada atau bgUrl kosong, paksa pakai DEFAULT_BG
+      // Force fallback jika data dari cloud korup
       if(!data._settings) data._settings = { bgUrl: DEFAULT_BG, centerChar: '' };
       if(!data._settings.bgUrl || data._settings.bgUrl === 'null') {
           data._settings.bgUrl = DEFAULT_BG;
