@@ -220,6 +220,23 @@
     font-size: 13px;
     white-space: nowrap;
   }
+  .hbtns {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #cloudStatus {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--cyan);
+    white-space: nowrap;
+  }
+  #cloudStatus.saving { color: var(--gold); border-color: rgba(255, 215, 0, 0.5); }
+  #cloudStatus.offline { color: var(--danger); border-color: rgba(255, 95, 126, 0.5); }
   body.admin #adminBtn {
     background: linear-gradient(45deg, #ff5f7e, #d42040, #ff8fa3, #ff5f7e);
     background-size: 300% 300%;
@@ -945,7 +962,7 @@
 <!-- FIREBASE SDK -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+  import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyBQF43sUbMbuvvAUYe8i3ZBH2QVtAQsPC0",
@@ -957,32 +974,99 @@
     measurementId: "G-8HV1D14MSJ"
   };
 
+  function setCloudStatus(text, stateClass = '') {
+    const el = document.getElementById('cloudStatus');
+    if (!el) return;
+    el.textContent = text;
+    el.className = stateClass;
+  }
+
+  function handleCloudError(e) {
+    console.warn("Kesalahan Cloud:", e);
+    setCloudStatus("⚠️ Offline / Gagal Cloud", "offline");
+    if (e && (e.code === 'permission-denied' || (e.message && e.message.toLowerCase().includes('permission')))) {
+      if (typeof window.showCloudAlert === 'function') {
+        window.showCloudAlert(
+          "⚠️ Akses Firestore Ditolak",
+          "Data hanya tersimpan di HP ini saja (lokal). Agar bisa sinkron ke HP lain, buka Firebase Console > Firestore Database > Rules lalu ubah menjadi:\n\nallow read, write: if true;"
+        );
+      }
+    }
+  }
+
   try {
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+    const gtCol = collection(db, "gtdata");
 
-    window.saveToCloud = async function(dataToSave) {
+    async function safeSet(docId, payload) {
+      setCloudStatus("⏳ Menyimpan...", "saving");
       try {
-        await setDoc(doc(db, "gtdata", "main"), dataToSave);
+        await setDoc(doc(db, "gtdata", docId), { ...payload, updatedAt: Date.now() });
+        setCloudStatus("☁️ Sinkron", "");
         return true;
       } catch (e) {
-        console.warn("Gagal sinkronisasi ke cloud:", e.message);
+        handleCloudError(e);
+        return false;
+      }
+    }
+
+    window.saveBgToCloud = (bg, bgDim) => safeSet("bg", { bg: bg || "", bgDim: typeof bgDim === "number" ? bgDim : 45 });
+    window.saveCharToCloud = (centerChar) => safeSet("char", { centerChar: centerChar || "" });
+    window.saveMetaToCloud = (categories) => safeSet("meta", { categories: categories || [] });
+    window.saveItemToCloud = (item) => safeSet("item_" + item.id, { item });
+
+    window.deleteItemFromCloud = async function(id) {
+      setCloudStatus("⏳ Menghapus...", "saving");
+      try {
+        await deleteDoc(doc(db, "gtdata", "item_" + id));
+        setCloudStatus("☁️ Sinkron", "");
+        return true;
+      } catch (e) {
+        handleCloudError(e);
         return false;
       }
     };
 
-    window.loadFromCloud = async function() {
+    window.syncFromCloud = async function() {
+      setCloudStatus("⏳ Menyinkronkan...", "saving");
       try {
-        const docSnap = await getDoc(doc(db, "gtdata", "main"));
-        if (docSnap.exists()) return docSnap.data();
-        return null;
+        const snap = await getDocs(gtCol);
+        if (snap.empty) {
+          const legacy = await getDoc(doc(db, "gtdata", "main"));
+          if (legacy.exists() && typeof window.applyCloudSnapshot === "function") {
+            window.applyCloudSnapshot({ legacy: legacy.data() });
+          }
+        } else if (typeof window.applyCloudDocs === "function") {
+          window.applyCloudDocs(snap.docs);
+        }
+        setCloudStatus("☁️ Sinkron", "");
+        return true;
       } catch (e) {
-        return null;
+        handleCloudError(e);
+        return false;
       }
     };
+
+    window.startCloudListener = function() {
+      onSnapshot(gtCol, (snapshot) => {
+        setCloudStatus("☁️ Sinkron", "");
+        if (!snapshot.empty && typeof window.applyCloudDocs === "function") {
+          window.applyCloudDocs(snapshot.docs);
+        }
+      }, (err) => {
+        handleCloudError(err);
+      });
+    };
   } catch (err) {
-    window.saveToCloud = async () => false;
-    window.loadFromCloud = async () => null;
+    setCloudStatus("⚠️ Offline / Gagal Cloud", "offline");
+    window.saveBgToCloud = async () => false;
+    window.saveCharToCloud = async () => false;
+    window.saveMetaToCloud = async () => false;
+    window.saveItemToCloud = async () => false;
+    window.deleteItemFromCloud = async () => false;
+    window.syncFromCloud = async () => false;
+    window.startCloudListener = () => {};
   }
 
   window.firebaseReady = true;
@@ -1070,6 +1154,7 @@
     </div>
   </div>
   <div class="hbtns">
+    <span id="cloudStatus">⏳ Menghubungkan...</span>
     <button id="adminBtn" class="btn-liquid">🔒 Admin</button>
   </div>
 </header>
@@ -1132,6 +1217,7 @@
       <button id="changeBgBtn">🖼️ Background</button>
       <button id="changeCharBtn" style="background: rgba(110, 231, 255, 0.2); border-color: #6ee7ff; color: #6ee7ff;">🧍 Karakter Tengah</button>
       <button id="manageCatBtn">📁 Kategori</button>
+      <button id="syncBtn">🔄 Sinkron Ulang</button>
       <button id="logoutBtn" style="background: #ff5f7e;">Keluar</button>
     </div>
   </div>
@@ -1322,6 +1408,17 @@
 <!-- NOTIFIKASI TOAST -->
 <div id="toast"></div>
 
+<!-- MODAL PERINGATAN CLOUD -->
+<div class="overlay" id="cloudAlertModal">
+  <div class="modal" style="max-width:420px;">
+    <h3 id="cloudAlertTitle" class="fantasy-glow-text">⚠️ Peringatan</h3>
+    <p id="cloudAlertMsg" style="font-size:13px; line-height:1.6; white-space:pre-line; color:var(--text);"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-liquid" onclick="closeModal('cloudAlertModal')">Mengerti</button>
+    </div>
+  </div>
+</div>
+
 <script>
   const STORAGE_KEY = 'gtdv_info_data_v3';
 
@@ -1420,20 +1517,61 @@
   let gsSourceImg = null;
 
   // ===== PENYIMPANAN LOKAL + SINKRONISASI FIRESTORE =====
-  function persistData() {
-    let savedLocal = false;
+  function saveLocalOnly() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      savedLocal = true;
+      return true;
     } catch (e) {
       showToast('⚠️ Penyimpanan lokal penuh! Gunakan gambar lebih kecil.');
+      return false;
     }
-
-    if (typeof window.saveToCloud === 'function') {
-      window.saveToCloud(appData).catch(() => {});
-    }
-    return savedLocal;
   }
+
+  window.showCloudAlert = function(title, msg) {
+    document.getElementById('cloudAlertTitle').textContent = title;
+    document.getElementById('cloudAlertMsg').textContent = msg;
+    openModal('cloudAlertModal');
+  };
+
+  window.applyCloudDocs = function(docs) {
+    let hasMeta = false;
+    const cloudItems = [];
+    docs.forEach(d => {
+      const id = d.id;
+      const data = d.data();
+      if (id === 'bg') {
+        appData.bgImage = data.bg || '';
+        if (typeof data.bgDim === 'number') appData.bgDim = data.bgDim;
+      } else if (id === 'char') {
+        appData.centerImage = data.centerChar || '';
+      } else if (id === 'meta' && Array.isArray(data.categories)) {
+        appData.categories = data.categories;
+        hasMeta = true;
+      } else if (id.startsWith('item_') && data.item) {
+        cloudItems.push(data.item);
+      }
+    });
+
+    if (cloudItems.length > 0) {
+      appData.items = cloudItems;
+    }
+    if (hasMeta && !appData.categories.includes(activeCat)) {
+      activeCat = appData.categories[0] || 'Hero';
+    }
+    saveLocalOnly();
+    applyMedia();
+    renderAll();
+  };
+
+  window.applyCloudSnapshot = function(payload) {
+    if (payload && payload.legacy && Array.isArray(payload.legacy.categories)) {
+      appData = payload.legacy;
+      if (!appData.categories.includes(activeCat)) activeCat = appData.categories[0] || 'Hero';
+      saveLocalOnly();
+      applyMedia();
+      renderAll();
+    }
+  };
 
   async function initData() {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -1448,20 +1586,16 @@
     applyMedia();
     renderAll();
 
-    if (typeof window.loadFromCloud === 'function') {
-      const cloudData = await window.loadFromCloud();
-      if (cloudData && Array.isArray(cloudData.categories)) {
-        appData = cloudData;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-        if (!appData.categories.includes(activeCat)) activeCat = appData.categories[0] || 'Hero';
-        applyMedia();
-        renderAll();
-      }
+    if (typeof window.syncFromCloud === 'function') {
+      await window.syncFromCloud();
+    }
+    if (typeof window.startCloudListener === 'function') {
+      window.startCloudListener();
     }
   }
 
-  // ===== KOMPRESI GAMBAR OTOMATIS =====
-  function compressImage(file, maxDim = 1280, quality = 0.78, format = 'image/jpeg') {
+  // ===== KOMPRESI GAMBAR OTOMATIS (< 600 KB) =====
+  function compressImage(file, maxDim = 1280, quality = 0.8, format = 'image/webp', maxChars = 600000) {
     return new Promise((resolve) => {
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -1476,7 +1610,18 @@
           canvas.width = w;
           canvas.height = h;
           canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL(format, quality));
+
+          let q = quality;
+          let out = canvas.toDataURL(format, q);
+          if (!out.startsWith('data:' + format)) {
+            format = 'image/jpeg';
+            out = canvas.toDataURL(format, q);
+          }
+          while (out.length > maxChars && q > 0.35) {
+            q -= 0.1;
+            out = canvas.toDataURL(format, q);
+          }
+          resolve(out);
         };
         img.src = e.target.result;
       };
@@ -1593,7 +1738,8 @@
       delBtn.onclick = (e) => {
         e.stopPropagation();
         appData.items = appData.items.filter(i => i.id !== item.id);
-        persistData();
+        saveLocalOnly();
+        if (typeof window.deleteItemFromCloud === 'function') window.deleteItemFromCloud(item.id);
         renderCards();
         showToast('🗑️ Item berhasil dihapus');
       };
@@ -1733,7 +1879,8 @@
     }
 
     activeCat = cat;
-    persistData();
+    saveLocalOnly();
+    if (typeof window.saveItemToCloud === 'function') window.saveItemToCloud(newItem);
     closeModal('overlay');
     renderAll();
     showToast('✅ Item berhasil disimpan!');
@@ -1815,18 +1962,20 @@
     document.getElementById('bgDimVal').textContent = val + '%';
     appData.bgDim = val;
     applyMedia();
-    persistData();
+    saveLocalOnly();
+    if (typeof window.saveBgToCloud === 'function') window.saveBgToCloud(appData.bgImage, appData.bgDim);
   };
 
   document.getElementById('bgFileInput').onchange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    appData.bgImage = await compressImage(file, 1280, 0.78, 'image/jpeg');
+    appData.bgImage = await compressImage(file, 1280, 0.8, 'image/webp', 600000);
     applyMedia();
     updateBgPreviewBox();
-    persistData();
+    saveLocalOnly();
+    if (typeof window.saveBgToCloud === 'function') window.saveBgToCloud(appData.bgImage, appData.bgDim);
     e.target.value = '';
-    showToast('✅ Background berhasil diubah & disimpan!');
+    showToast('✅ Background berhasil diubah & disinkronkan!');
   };
 
   document.getElementById('bgSaveUrlBtn').onclick = () => {
@@ -1835,7 +1984,8 @@
     appData.bgImage = url;
     applyMedia();
     updateBgPreviewBox();
-    persistData();
+    saveLocalOnly();
+    if (typeof window.saveBgToCloud === 'function') window.saveBgToCloud(appData.bgImage, appData.bgDim);
     showToast('✅ Background URL berhasil diterapkan!');
   };
 
@@ -1847,7 +1997,8 @@
     document.getElementById('bgDimVal').textContent = '45%';
     applyMedia();
     updateBgPreviewBox();
-    persistData();
+    saveLocalOnly();
+    if (typeof window.saveBgToCloud === 'function') window.saveBgToCloud(appData.bgImage, appData.bgDim);
     showToast('🌌 Background direset ke default');
   };
 
@@ -1933,11 +2084,80 @@
   document.getElementById('charApplyBtn').onclick = () => {
     if (!gsSourceImg) return showToast('⚠️ Upload foto terlebih dahulu!');
     const canvas = document.getElementById('gsCanvas');
-    appData.centerImage = canvas.toDataURL('image/png');
+    let out = canvas.toDataURL('image/webp', 0.85);
+    if (!out.startsWith('data:image/webp')) {
+      out = canvas.toDataURL('image/png');
+    }
+    if (out.length > 650000) {
+      const scaled = document.createElement('canvas');
+      const ratio = Math.sqrt(600000 / out.length);
+      scaled.width = Math.max(200, Math.round(canvas.width * ratio));
+      scaled.height = Math.max(200, Math.round(canvas.height * ratio));
+      scaled.getContext('2d').drawImage(canvas, 0, 0, scaled.width, scaled.height);
+      out = scaled.toDataURL('image/webp', 0.8);
+      if (!out.startsWith('data:image/webp')) out = scaled.toDataURL('image/png');
+    }
+    appData.centerImage = out;
     applyMedia();
-    if (persistData()) {
+    if (saveLocalOnly()) {
+      if (typeof window.saveCharToCloud === 'function') window.saveCharToCloud(appData.centerImage);
       closeModal('charModal');
       showToast('✨ Karakter tengah berhasil diterapkan!');
+    }
+  };
+
+  document.getElementById('charDeleteBtn').onclick = () => {
+    appData.centerImage = '';
+    gsSourceImg = null;
+    const canvas = document.getElementById('gsCanvas');
+    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+    document.getElementById('gsPlaceholder').style.display = 'block';
+    applyMedia();
+    saveLocalOnly();
+    if (typeof window.saveCharToCloud === 'function') window.saveCharToCloud('');
+    closeModal('charModal');
+    showToast('🗑️ Karakter dikembalikan ke default');
+  };
+
+  // ===== KELOLA KATEGORI =====
+  function renderCatManager() {
+    const list = document.getElementById('catList');
+    list.innerHTML = '';
+    appData.categories.forEach(cat => {
+      const row = document.createElement('div');
+      row.className = 'cat-row';
+      row.innerHTML = `<span>${cat}</span><button type="button">Hapus</button>`;
+      row.querySelector('button').onclick = () => {
+        if (appData.categories.length <= 1) return showToast('⚠️ Minimal harus ada 1 kategori!');
+        appData.categories = appData.categories.filter(c => c !== cat);
+        if (activeCat === cat) activeCat = appData.categories[0];
+        saveLocalOnly();
+        if (typeof window.saveMetaToCloud === 'function') window.saveMetaToCloud(appData.categories);
+        renderCatManager();
+        renderAll();
+      };
+      list.appendChild(row);
+    });
+  }
+
+  document.getElementById('manageCatBtn').onclick = () => { renderCatManager(); openModal('catOverlay'); };
+  document.getElementById('addCatBtn').onclick = () => {
+    const val = document.getElementById('newCatInput').value.trim();
+    if (!val) return;
+    if (appData.categories.includes(val)) return showToast('⚠️ Kategori sudah ada!');
+    appData.categories.push(val);
+    document.getElementById('newCatInput').value = '';
+    saveLocalOnly();
+    if (typeof window.saveMetaToCloud === 'function') window.saveMetaToCloud(appData.categories);
+    renderCatManager();
+    renderAll();
+    showToast('✅ Kategori berhasil ditambahkan');
+  };
+
+  document.getElementById('syncBtn').onclick = async () => {
+    if (typeof window.syncFromCloud === 'function') {
+      const ok = await window.syncFromCloud();
+      if (ok) showToast('☁️ Data berhasil disinkronkan dari Cloud!');
     }
   };
 
