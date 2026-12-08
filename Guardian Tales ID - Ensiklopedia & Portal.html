@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guardian Tales ID - Ensiklopedia & Portal Heavenhold</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            pixel: ['"Press Start 2P"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 12%, rgba(245, 158, 11, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.08) 0%, transparent 40%);
+    }
+    .rpg-panel {
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+      border: 2px solid #334155;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .rpg-panel-hover:hover {
+      border-color: rgba(245, 158, 11, 0.6);
+      transform: translateY(-2px);
+    }
+    .rpg-gold-border {
+      border: 2px solid #f59e0b;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.2);
+    }
+    .pixel-badge {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+    }
+    button, select, [role="button"], .clickable-card {
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #0f172a;
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+    }
+    /* Modal visibility & pointer-events safety */
+    .modal-overlay {
+      display: none;
+      pointer-events: none;
+    }
+    .modal-overlay.active {
+      display: flex;
+      pointer-events: auto;
+    }
+    .decorative-layer {
+      pointer-events: none;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Header & Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/90 border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div id="brand-logo" class="flex items-center gap-3 clickable-card">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 shadow-lg shadow-amber-500/20 shrink-0">
+            <div class="w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center">
+              <svg class="w-6 h-6 text-amber-400 decorative-layer" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14.5 2L22 9.5L19.5 12L17 9.5L11.5 15L14 17.5L12.5 19L9 15.5L5.5 19L4 17.5L7.5 14L4 10.5L5.5 9L8 11.5L13.5 6L11 3.5L14.5 2Z"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h1 class="font-pixel text-xs sm:text-sm text-amber-400 tracking-wider">GUARDIAN TALES ID</h1>
+            <p class="text-xs text-slate-400 font-medium">Ensiklopedia & Portal Heavenhold</p>
+          </div>
+        </div>
+
+        <!-- Admin Controls -->
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-admin-login" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 transition flex items-center gap-1.5">
+            <span>🔒</span> Login Admin
+          </button>
+          <div id="admin-active-controls" class="hidden items-center gap-2">
+            <span class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              🛡️ ADMIN AKTIF
+            </span>
+            <button type="button" id="btn-admin-logout" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 transition">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Bar (7 Built-in + Dynamic Custom Slots + Add Slot Button for Admin) -->
+      <nav id="main-nav" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar"></nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Admin Toolbar -->
+    <div id="admin-toolbar" class="hidden rpg-panel rpg-gold-border rounded-2xl p-4 flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xl">🛠️</span>
+        <div>
+          <h3 class="text-sm font-bold text-amber-400">Panel Kontrol Admin</h3>
+          <p class="text-xs text-slate-400">Mendukung upload foto/video (IndexedDB) & penambahan Slot Info dinamis.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="btn-admin-add" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow-lg shadow-amber-500/20">
+          + Tambah Data (<span id="current-tab-label">Hero</span>)
+        </button>
+        <button type="button" id="btn-add-slot-toolbar" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition">
+          ➕ Tambah Slot Info
+        </button>
+        <button type="button" id="btn-export-json" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 transition">
+          📤 Export JSON
+        </button>
+        <label class="px-3 py-2 rounded-xl text-xs font-bold bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 transition cursor-pointer">
+          📥 Import JSON
+          <input type="file" id="import-json-input" accept=".json" class="hidden" />
+        </label>
+        <button type="button" id="btn-reset-default" class="px-3 py-2 rounded-xl text-xs font-bold bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 transition">
+          🔄 Reset Default
+        </button>
+      </div>
+    </div>
+
+    <!-- 1. TAB HERO -->
+    <section id="tab-hero" class="tab-section space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">DATABASE HERO</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Daftar Hero Guardian Tales</h2>
+          <p class="text-sm text-slate-400 mt-1">Klik kartu hero untuk melihat detail statistik, skill, Exwp, lore, media, dan rekomendasi tim.</p>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2 text-center self-start lg:self-auto">
+          <div class="text-amber-400 font-bold text-lg" id="hero-count-display">0</div>
+          <div class="text-xs text-slate-400">Hero Ditampilkan</div>
+        </div>
+      </div>
+
+      <!-- Filter Hero -->
+      <div class="rpg-panel rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Cari Nama Hero</label>
+          <input type="text" id="hero-search" placeholder="Kamael, Eunha, Knight..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Elemen</label>
+          <select id="hero-element" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="ALL">Semua Elemen</option>
+            <option value="Api">🔥 Api</option>
+            <option value="Air">💧 Air</option>
+            <option value="Tanah">🌿 Tanah</option>
+            <option value="Cahaya">✨ Cahaya</option>
+            <option value="Gelap">🌙 Gelap</option>
+            <option value="Dasar">🛡️ Dasar</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Role</label>
+          <select id="hero-role" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="ALL">Semua Role</option>
+            <option value="Tanker">Tanker</option>
+            <option value="Warrior">Warrior</option>
+            <option value="Range">Range</option>
+            <option value="Support">Support</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Tier Meta</label>
+          <select id="hero-tier" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="ALL">Semua Tier</option>
+            <option value="S+">Tier S+</option>
+            <option value="S">Tier S</option>
+            <option value="A">Tier A</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="hero-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 2. TAB EXWP -->
+    <section id="tab-exwp" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6">
+        <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">EXCLUSIVE WEAPON</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Senjata Eksklusif (Exwp)</h2>
+        <p class="text-sm text-slate-400 mt-1">Senjata khusus yang membuka efek pasif unik dan Weapon Skill khas saat dipakai oleh hero pemiliknya.</p>
+      </div>
+
+      <div class="rpg-panel rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Cari Senjata / Pemilik</label>
+          <input type="text" id="exwp-search" placeholder="Equinox, Libera, Eunha..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Tipe Senjata</label>
+          <select id="exwp-type" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="ALL">Semua Tipe</option>
+            <option value="Staff">Staff</option>
+            <option value="One-handed Sword">One-handed Sword</option>
+            <option value="Two-handed Sword">Two-handed Sword</option>
+            <option value="Bow">Bow</option>
+            <option value="Basket">Basket</option>
+            <option value="Gauntlet">Gauntlet</option>
+            <option value="Claw">Claw</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Elemen</label>
+          <select id="exwp-element" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="ALL">Semua Elemen</option>
+            <option value="Api">🔥 Api</option>
+            <option value="Air">💧 Air</option>
+            <option value="Tanah">🌿 Tanah</option>
+            <option value="Cahaya">✨ Cahaya</option>
+            <option value="Gelap">🌙 Gelap</option>
+            <option value="Dasar">🛡️ Dasar</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="exwp-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 3. TAB RAID -->
+    <section id="tab-raid" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6">
+        <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">GUILD RAID</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Panduan Bos & Tim Guild Raid</h2>
+        <p class="text-sm text-slate-400 mt-1">Daftar bos Guild Raid, kelemahan elemen, komposisi tim terbaik per elemen (termasuk tim Dasar), serta tips rotasi skill.</p>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-bold text-white mb-3">👹 Daftar Bos Raid & Kelemahan</h3>
+        <div id="raid-boss-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-bold text-white mb-3">🛡️ Rekomendasi Komposisi Tim per Elemen</h3>
+        <div id="raid-team-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 4. TAB GUILD -->
+    <section id="tab-guild" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6">
+        <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">FITUR GUILD</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Panduan Guild & Rekrutmen</h2>
+        <p class="text-sm text-slate-400 mt-1">Informasi lengkap Guild Raid, Meteor Excavation, Guild Conquest, Guild Castle, serta tips memilih guild.</p>
+      </div>
+      <div id="guild-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 5. TAB EVENT -->
+    <section id="tab-event" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6">
+        <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">KALENDER EVENT</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Jadwal & Tipe Event Guardian Tales</h2>
+        <p class="text-sm text-slate-400 mt-1">Pantau rotasi event Roadmap, Giant Gachapon, Bingo Board, Guardian Pass, Event Rift, dan Co-op Expedition.</p>
+      </div>
+      <div id="event-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 6. TAB ART GT -->
+    <section id="tab-art" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">GALERI PIKSEL & LORE</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Art GT: Galeri Ilustrasi & Video</h2>
+          <p class="text-sm text-slate-400 mt-1">Klik karya untuk membuka preview lightbox besar beserta deskripsi artist.</p>
+        </div>
+        <div id="art-filters" class="flex flex-wrap gap-1.5">
+          <button type="button" data-artcat="ALL" class="art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">Semua</button>
+          <button type="button" data-artcat="Hero Illustration" class="art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Hero Illustration</button>
+          <button type="button" data-artcat="Pixel Sprite" class="art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Pixel Sprite</button>
+          <button type="button" data-artcat="Heavenhold & Lore Art" class="art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Heavenhold & Lore</button>
+        </div>
+      </div>
+      <div id="art-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 7. TAB INFO GT -->
+    <section id="tab-info" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">PANDUAN & TIPS</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Info GT: Panduan Pemula & Veteran</h2>
+          <p class="text-sm text-slate-400 mt-1">Ringkasan Tier List, manajemen Diamond & Mileage, Kode Redeem, Evolution Stone, dan tips harian.</p>
+        </div>
+        <button type="button" id="btn-info-add-slot" class="hidden px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shrink-0">
+          ➕ Tambah Slot Info
+        </button>
+      </div>
+      <div id="info-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 8. DYNAMIC CUSTOM SLOT SECTION -->
+    <section id="tab-custom-slot" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="pixel-badge text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-md">SLOT INFO KUSTOM</span>
+          <h2 id="custom-slot-title" class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Slot Info</h2>
+          <p id="custom-slot-desc" class="text-sm text-slate-400 mt-1">Deskripsi slot kustom.</p>
+        </div>
+        <div id="custom-slot-admin-actions" class="hidden items-center gap-2 shrink-0">
+          <button type="button" id="btn-edit-slot-meta" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 transition">
+            ✏️ Edit Slot
+          </button>
+          <button type="button" id="btn-delete-slot-meta" class="px-3 py-2 rounded-xl text-xs font-bold bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 transition">
+            🗑️ Hapus Slot
+          </button>
+        </div>
+      </div>
+      <div id="custom-slot-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950/80 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+      Guardian Tales ID • Ensiklopedia & Portal Heavenhold • Dibuat untuk Komunitas Guardian Indonesia
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL HERO -->
+  <div id="hero-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="rpg-panel rpg-gold-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 relative">
+      <button type="button" data-close-modal="hero-modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      <div id="hero-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX ART GT -->
+  <div id="art-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center bg-slate-950/90 backdrop-blur-md p-4">
+    <div class="rpg-panel rpg-gold-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 relative">
+      <button type="button" data-close-modal="art-modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      <div id="art-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN ADMIN -->
+  <div id="admin-login-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="rpg-panel rpg-gold-border rounded-2xl max-w-md w-full p-6 relative space-y-4">
+      <button type="button" data-close-modal="admin-login-modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      <div class="text-center space-y-1">
+        <div class="text-3xl">🔐</div>
+        <h3 class="text-xl font-extrabold text-amber-400">Login Admin Heavenhold</h3>
+        <p class="text-xs text-slate-400">Masukkan kode akses untuk mengaktifkan Mode Edit.</p>
+      </div>
+      <form id="admin-login-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Kode Akses</label>
+          <div class="relative">
+            <input type="password" id="admin-code-input" placeholder="Masukkan kode akses..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 pr-10 text-sm text-white focus:outline-none focus:border-amber-500" required />
+            <button type="button" id="btn-toggle-pw" class="absolute right-3 top-2.5 text-slate-400 hover:text-white text-xs font-bold">👁️</button>
+          </div>
+          <p id="admin-login-error" class="hidden text-xs text-red-400 mt-1.5 font-semibold">❌ Kode akses salah! Periksa kembali kode Anda.</p>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow-lg shadow-amber-500/20">
+          Masuk Mode Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CRUD (TAMBAH / EDIT ITEM) -->
+  <div id="crud-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="rpg-panel rpg-gold-border rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 relative space-y-4">
+      <button type="button" data-close-modal="crud-modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      <h3 id="crud-modal-title" class="text-xl font-extrabold text-amber-400">Tambah Data</h3>
+      <form id="crud-form" class="space-y-4">
+        <div id="crud-form-fields" class="space-y-3"></div>
+
+        <!-- Upload Foto / Video Universal -->
+        <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-amber-400">📸 Upload Foto / Video (Opsional)</label>
+            <button type="button" id="btn-clear-media" class="hidden text-[11px] font-bold text-red-400 hover:text-red-300">🗑️ Hapus Media</button>
+          </div>
+          <input type="file" id="crud-media-file" accept="image/*,video/*" class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 cursor-pointer" />
+          <input type="text" id="crud-media-url" placeholder="Atau tempel URL Foto/Video (https://...)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+          <div id="crud-media-preview" class="hidden rounded-xl overflow-hidden bg-slate-950 border border-slate-800 p-2"></div>
+        </div>
+
+        <!-- Baris Info Kustom Dinamis -->
+        <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-400">📋 Baris Info Kustom (Opsional)</span>
+            <button type="button" id="btn-add-custom-row" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30">
+              + Tambah Baris Info
+            </button>
+          </div>
+          <div id="crud-custom-rows" class="space-y-2"></div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+          <button type="button" data-close-modal="crud-modal" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">💾 Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL SLOT INFO BARU (ADMIN) -->
+  <div id="slot-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="rpg-panel rpg-gold-border rounded-2xl max-w-md w-full p-5 sm:p-6 relative space-y-4">
+      <button type="button" data-close-modal="slot-modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      <h3 id="slot-modal-title" class="text-xl font-extrabold text-emerald-400">➕ Tambah Slot Info Baru</h3>
+      <form id="slot-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Slot / Kategori</label>
+          <input type="text" id="slot-name-input" placeholder="Contoh: Colosseum, Kode Redeem, Arena..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" required />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Ikon / Emoji</label>
+          <input type="text" id="slot-icon-input" value="📌" placeholder="📌, 🏆, 🎁, ⚔️..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" required />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Deskripsi Singkat</label>
+          <textarea id="slot-desc-input" rows="2" placeholder="Keterangan singkat tentang slot info ini..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" required></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="slot-modal" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">💾 Simpan Slot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI KUSTOM -->
+  <div id="confirm-modal" class="modal-overlay fixed inset-0 z-[60] items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="rpg-panel rpg-gold-border rounded-2xl max-w-sm w-full p-5 relative space-y-4 text-center">
+      <div id="confirm-icon" class="text-3xl">⚠️</div>
+      <h3 id="confirm-title" class="text-lg font-bold text-white">Konfirmasi</h3>
+      <p id="confirm-message" class="text-xs text-slate-300 leading-relaxed"></p>
+      <div class="flex justify-center gap-2 pt-2">
+        <button type="button" data-close-modal="confirm-modal" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300">Batal</button>
+        <button type="button" id="confirm-yes-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-500 hover:bg-red-400 text-white">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ADMIN_CODE = 'DVN1357gg';
+      const STORAGE_KEY = 'gt_id_encyclopedia_v3';
+      const DB_NAME = 'gt_media_db';
+      const STORE_NAME = 'media_blobs';
+
+      let isAdmin = false;
+      let currentTab = 'hero';
+      let currentArtFilter = 'ALL';
+      let crudState = { mode: 'add', category: 'hero', index: -1 };
+      let slotEditId = null;
+      let confirmCallback = null;
+
+      // Media state for CRUD modal
+      let pendingMediaFile = null;
+      let pendingMediaType = ''; // 'image' | 'video' | ''
+      let pendingRemoveMedia = false;
+      let mediaObjectUrlCache = new Map(); // mediaId -> objectURL
+      let memoryMediaFallback = new Map(); // mediaId -> Blob (fallback if IndexedDB blocked)
+      let idbInstance = null;
+
+      // ==================== INDEXEDDB MEDIA STORAGE ====================
+      function initMediaDB() {
+        return new Promise((resolve) => {
+          if (!window.indexedDB) {
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = (e) => {
+              const database = e.target.result;
+              if (!database.objectStoreNames.contains(STORE_NAME)) {
+                database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = (e) => {
+              idbInstance = e.target.result;
+              resolve(idbInstance);
+            };
+            req.onerror = () => resolve(null);
+          } catch (err) {
+            resolve(null);
+          }
+        });
+      }
+
+      function saveMediaBlob(id, blob, mediaType) {
+        memoryMediaFallback.set(id, { blob, mediaType });
+        if (mediaObjectUrlCache.has(id)) {
+          URL.revokeObjectURL(mediaObjectUrlCache.get(id));
+        }
+        mediaObjectUrlCache.set(id, URL.createObjectURL(blob));
+
+        return new Promise((resolve) => {
+          if (!idbInstance) {
+            resolve(true);
+            return;
+          }
+          try {
+            const tx = idbInstance.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put({ id, blob, mediaType });
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (err) {
+            resolve(false);
+          }
+        });
+      }
+
+      function getMediaURL(id) {
+        if (!id) return Promise.resolve(null);
+        if (mediaObjectUrlCache.has(id)) {
+          return Promise.resolve(mediaObjectUrlCache.get(id));
+        }
+        if (memoryMediaFallback.has(id)) {
+          const item = memoryMediaFallback.get(id);
+          const url = URL.createObjectURL(item.blob);
+          mediaObjectUrlCache.set(id, url);
+          return Promise.resolve(url);
+        }
+        return new Promise((resolve) => {
+          if (!idbInstance) {
+            resolve(null);
+            return;
+          }
+          try {
+            const tx = idbInstance.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).get(id);
+            req.onsuccess = () => {
+              if (req.result && req.result.blob) {
+                const url = URL.createObjectURL(req.result.blob);
+                mediaObjectUrlCache.set(id, url);
+                resolve(url);
+              } else {
+                resolve(null);
+              }
+            };
+            req.onerror = () => resolve(null);
+          } catch (err) {
+            resolve(null);
+          }
+        });
+      }
+
+      function deleteMediaBlob(id) {
+        if (!id) return;
+        memoryMediaFallback.delete(id);
+        if (mediaObjectUrlCache.has(id)) {
+          URL.revokeObjectURL(mediaObjectUrlCache.get(id));
+          mediaObjectUrlCache.delete(id);
+        }
+        if (idbInstance) {
+          try {
+            const tx = idbInstance.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).delete(id);
+          } catch (err) {}
+        }
+      }
+
+      // ==================== STYLING CONSTANTS ====================
+      const elementStyles = {
+        Api: 'bg-red-500/20 text-red-300 border-red-500/40',
+        Air: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+        Tanah: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        Cahaya: 'bg-amber-400/20 text-amber-300 border-amber-400/40',
+        Gelap: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+        Dasar: 'bg-slate-400/25 text-slate-200 border-slate-400/50'
+      };
+
+      const elementIcons = {
+        Api: '🔥', Air: '💧', Tanah: '🌿', Cahaya: '✨', Gelap: '🌙', Dasar: '🛡️'
+      };
+
+      const builtInTabs = [
+        { id: 'hero', label: 'Hero', icon: '⚔️' },
+        { id: 'exwp', label: 'Exwp', icon: '🗡️' },
+        { id: 'raid', label: 'Raid', icon: '🐉' },
+        { id: 'guild', label: 'Guild', icon: '🏰' },
+        { id: 'event', label: 'Event', icon: '🎉' },
+        { id: 'art', label: 'Art GT', icon: '🎨' },
+        { id: 'info', label: 'Info GT', icon: '📖' }
+      ];
+
+      // ==================== DEFAULT DATA ====================
+      const defaultHeroes = [
+        {
+          id: 'eunha', name: 'Baby Dokkabi Eunha', element: 'Dasar', role: 'Support', tier: 'S+',
+          exwp: 'Thousand Thunder', partyBuff: 'Range Damage +50%', chain: 'Airborne ➔ Injured',
+          stats: { atk: '1,150', hp: '49,200', def: '405' },
+          team: 'Eunha, Nari, Knight (Bow), Dohwa',
+          desc: 'Dokkabi lincah elemen Dasar yang memberikan heal konsisten, debuff ATK musuh, dan burst damage tinggi di Colosseum maupun Guild Raid.'
+        },
+        {
+          id: 'knight', name: 'Knight (Kanterbury)', element: 'Dasar', role: 'Warrior', tier: 'A',
+          exwp: 'Libera', partyBuff: 'Dasar Attack +40%', chain: 'Airborne ➔ Downed',
+          stats: { atk: '980', hp: '49,000', def: '420' },
+          team: 'Knight, Eunha, Nari, Dohwa',
+          desc: 'Karakter utama penjaga Kerajaan Kanterbury. Sangat fleksibel di Story Mode dan tim Raid Dasar menggunakan Libera Type.B (Bow).'
+        },
+        {
+          id: 'fp', name: 'Future Princess', element: 'Cahaya', role: 'Tanker', tier: 'S+',
+          exwp: 'Liberator', partyBuff: 'HP +40%', chain: 'Injured ➔ Downed',
+          stats: { atk: '920', hp: '66,800', def: '560' },
+          team: 'Future Princess, Gabriel, Eleanor, MK.99',
+          desc: 'Pelindung terbaik di Story Mode dan Colosseum. Chain Skill miliknya memberikan kekebalan terhadap 3 serangan sekaligus memulihkan HP tim.'
+        },
+        {
+          id: 'beth', name: 'Dark Magician Beth', element: 'Gelap', role: 'Warrior', tier: 'S+',
+          exwp: 'Predator', partyBuff: 'Melee Damage +50%', chain: 'Downed ➔ Injured',
+          stats: { atk: '1,290', hp: '51,400', def: '430' },
+          team: 'Beth, Lilith, Plague Doctor, Karina',
+          desc: 'Komandan Invader yang mematikan di jarak dekat. Mendapatkan perisai otomatis setiap kali menyerang banyak musuh sekaligus.'
+        },
+        {
+          id: 'kamael', name: 'God of Harvest Kamael', element: 'Tanah', role: 'Support', tier: 'S+',
+          exwp: 'Equinox', partyBuff: 'Range Damage +50%', chain: 'Injured ➔ Airborne',
+          stats: { atk: '1,180', hp: '48,500', def: '410' },
+          team: 'Kamael, Mayreel, Tinia, Ameris',
+          desc: 'Dewa Panen yang menjadi raja fleksibilitas di hampir semua mode. Laser Equinox menyembuhkan tim sekaligus menurunkan DEF musuh.'
+        },
+        {
+          id: 'claude', name: "Demonshire's Count Claude", element: 'Gelap', role: 'Range', tier: 'S+',
+          exwp: 'Twilight', partyBuff: 'Gelap Attack +50%', chain: 'All ➔ Downed',
+          stats: { atk: '1,240', hp: '46,900', def: '390' },
+          team: 'Claude, Oghma (Rifle), 1st Corps Commander, Vinette',
+          desc: 'Raja mode Expedition dan Boss Rush. Serangan area luasnya menyapu gelombang musuh dan menurunkan ketahanan Gelap.'
+        },
+        {
+          id: 'craig', name: 'Ascended Craig', element: 'Tanah', role: 'Tanker', tier: 'S+',
+          exwp: 'Silence', partyBuff: 'DEF +48%', chain: 'Downed ➔ Airborne',
+          stats: { atk: '850', hp: '74,000', def: '650' },
+          team: 'Craig, Eunha, Miya, Beth',
+          desc: 'Tanker terkuat setelah Ascend. Mampu menyerap damage rekan setim secara otomatis sehingga sangat dominan di Colosseum.'
+        },
+        {
+          id: 'gabriel', name: 'Archangel Gabriel', element: 'Cahaya', role: 'Support', tier: 'S',
+          exwp: 'Magnificat', partyBuff: 'Crit Hit Chance +40%', chain: 'All ➔ Injured',
+          stats: { atk: '1,110', hp: '47,600', def: '395' },
+          team: 'Gabriel, Eleanor, MK.99, Chun Ryeo',
+          desc: 'Malaikat agung yang menggabungkan kemampuan penyembuhan dengan penurunan ketahanan Cahaya musuh.'
+        }
+      ];
+
+      const defaultExwp = [
+        { name: 'Thousand Thunder', owner: 'Eunha', type: 'Basket', element: 'Dasar', atk: '825', skill: 'Dokkabi Charm', passive: 'Menandai musuh dengan jimat yang menurunkan ATK musuh dan memicu ledakan petir.' },
+        { name: 'Libera', owner: 'Knight', type: 'One-handed Sword', element: 'Dasar', atk: '760', skill: 'Champion Lightning', passive: 'Menyambar petir ke arah musuh saat serangan dasar dan meningkatkan damage Knight.' },
+        { name: 'Liberator', owner: 'Future Princess', type: 'Staff', element: 'Cahaya', atk: '785', skill: 'Dimension Barrier', passive: 'Membuat gelembung pelindung di sekitar FP dan memulihkan HP sekutu setiap kali menyerang.' },
+        { name: 'Predator', owner: 'Beth', type: 'Two-handed Sword', element: 'Gelap', atk: '895', skill: 'Dark Smash', passive: 'Mengurangi ketahanan Gelap musuh sebesar 20% dan meningkatkan serangan tebasan gelap.' },
+        { name: 'Equinox', owner: 'Kamael', type: 'Staff', element: 'Tanah', atk: '842', skill: 'Harvest Beam', passive: 'Serangan dasar menembakkan 3 proyektil, memulihkan HP tim, dan mengurangi DEF Tanah musuh.' },
+        { name: 'Twilight', owner: 'Claude', type: 'Gauntlet', element: 'Gelap', atk: '860', skill: 'Bloody Waltz', passive: 'Memperluas jangkauan serangan area dan memulihkan HP Claude berdasarkan damage.' }
+      ];
+
+      const defaultRaidBosses = [
+        { name: 'Sand Monster', weak: 'Air', ailment: 'Airborne', note: 'Sering menyelam ke pasir; gunakan CC cepat untuk menghentikannya.' },
+        { name: 'Elphaba', weak: 'Cahaya', ailment: 'Downed', note: 'Serangan laser menyapu arena; posisikan tim di belakang bos.' },
+        { name: 'Harvester', weak: 'Api', ailment: 'Injured', note: 'Mobilitas tinggi, gunakan hero dengan proyektil pelacak.' },
+        { name: 'Ancient Demon', weak: 'Gelap', ailment: 'Downed', note: 'Memberikan efek Burn berat; hindari serangan area merah.' }
+      ];
+
+      const raidTeams = [
+        { element: 'Dasar', heroes: ['Eunha', 'Knight (Bow)', 'Nari', 'Dohwa'], note: 'Tim Dasar sangat stabil, mudah dimainkan, dan memiliki pengurangan DEF berlapis.' },
+        { element: 'Tanah', heroes: ['Kamael', 'Mayreel', 'Tinia', 'Ameris'], note: 'Kombo Range Tanah terkuat dengan sustain dan burst tinggi.' },
+        { element: 'Gelap', heroes: ['Claude', 'Oghma (Rifle)', '1st Corps Commander', 'Vinette'], note: 'Tim Range Gelap dengan spam Weapon Skill yang sangat cepat.' },
+        { element: 'Cahaya', heroes: ['Gabriel', 'Eleanor', 'MK.99', 'Chun Ryeo'], note: 'Sinergi Crit & Cahaya Attack tinggi untuk menumbangkan bos Gelap.' },
+        { element: 'Api', heroes: ['Astoria', 'Scintilla', 'Rey', 'Win Ling'], note: 'Tim Melee Api dengan burst damage luar biasa.' },
+        { element: 'Air', heroes: ['Andras', 'Orca', 'Yun', '1st Corps Commander'], note: 'Andras memimpin sebagai DPS utama lintas elemen.' }
+      ];
+
+      const defaultGuild = [
+        { title: 'Guild Raid', badge: 'Utama', server: 'Semua Server', content: 'Mode kerja sama 30 anggota guild melawan 4 bos raksasa. Setiap anggota mendapat 3 tiket serangan per hari. Hadiah berupa Gems dan Guild Medal.' },
+        { title: 'Meteor Excavation', badge: 'Event Guild', server: 'Semua Server', content: 'Gunakan Pickaxe dari pemakaian Stamina untuk menggali meteorit bersama. Berhadiah Hero Crystal, Gems, dan Legendary Awakening Stone.' },
+        { title: 'Guild Conquest', badge: 'Strategi', server: 'Semua Server', content: 'Papan taktis di mana anggota guild bekerja sama merebut petak wilayah dan mengalahkan bos penjaga untuk membuka peti harta karun.' },
+        { title: 'Aturan & Kontribusi Guild', badge: 'Tips', server: 'Asia 1 / Asia 2', content: 'Jangan lupa absen harian (Attendance) dan donasi Evolution Stone. Pemula disarankan mencari guild aktif 20+ anggota tanpa syarat damage berat.' }
+      ];
+
+      const defaultEvents = [
+        { title: 'Roadmap Event', date: 'Rotasi 2 Mingguan', status: 'Aktif', rewards: 'Gunakan Stamina untuk mengumpulkan poin dan membuka jalur hadiah berisi Evolution Stone, Gems, dan Kostum.' },
+        { title: 'Bingo Board', date: 'Rotasi Bulanan', status: 'Rotasi Rutin', rewards: 'Selesaikan baris dan kolom papan bingo menggunakan koin event untuk mendapatkan Option Change Stone.' },
+        { title: 'Co-op Expedition', date: 'Musiman', status: 'Aktif', rewards: 'Mode kerja sama 4 pemain melawan gelombang monster & bos untuk mendapatkan Relic dan Gems.' },
+        { title: 'Giant Gachapon', date: 'Event Spesial', status: 'Akan Datang', rewards: 'Kumpulkan koin gacha dari misi harian untuk memutar mesin kapsul raksasa berhadiah Epic Limit Break Hammer.' }
+      ];
+
+      const defaultArt = [
+        {
+          id: 'heavenhold', title: 'Heavenhold Floating Castle', category: 'Heavenhold & Lore Art',
+          quote: '"Benteng terbang kuno yang menjaga harapan umat manusia."',
+          trivia: 'Heavenhold sebenarnya adalah robot raksasa kuno yang tertidur di bawah pulau melayang.',
+          svg: `<svg viewBox="0 0 120 120" class="w-full h-44 bg-slate-900 rounded-xl p-3 decorative-layer"><ellipse cx="60" cy="70" rx="45" ry="14" fill="#10b981"/><polygon points="20,74 100,74 75,105 45,105" fill="#78350f"/><rect x="45" y="40" width="30" height="30" fill="#cbd5e1"/><polygon points="40,40 60,20 80,40" fill="#f59e0b"/><circle cx="25" cy="30" r="5" fill="#fef08a" opacity="0.8"/></svg>`
+        },
+        {
+          id: 'lp', title: 'Little Princess', category: 'Hero Illustration',
+          quote: '"Aku akan selalu menunggu kepulanganmu, Knight!"',
+          trivia: 'Little Princess adalah jantung emosional Guardian Tales dan selalu membawakan Gems gratis di penginapan.',
+          svg: `<svg viewBox="0 0 120 120" class="w-full h-44 bg-slate-900 rounded-xl p-3 decorative-layer"><circle cx="60" cy="60" r="46" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/><path d="M35 85 Q60 105 85 85 L80 65 L40 65 Z" fill="#ec4899"/><circle cx="60" cy="52" r="22" fill="#fde68a"/><path d="M36 48 Q60 22 84 48 Q75 30 60 32 Q45 30 36 48 Z" fill="#f59e0b"/><circle cx="52" cy="53" r="3" fill="#0f172a"/><circle cx="68" cy="53" r="3" fill="#0f172a"/><polygon points="50,28 55,18 60,26 65,18 70,28" fill="#fbbf24"/></svg>`
+        },
+        {
+          id: 'knight', title: 'Knight & Libera', category: 'Pixel Sprite',
+          quote: '"Demi Kanterbury dan Champion Sword!"',
+          trivia: 'Desain Knight terinspirasi dari ksatria RPG klasik 16-bit dengan helm berbulu merah.',
+          svg: `<svg viewBox="0 0 120 120" class="w-full h-44 bg-slate-900 rounded-xl p-3 decorative-layer"><rect x="40" y="30" width="40" height="35" rx="6" fill="#94a3b8"/><rect x="46" y="42" width="28" height="12" fill="#0f172a"/><rect x="51" y="46" width="5" height="5" fill="#38bdf8"/><rect x="64" y="46" width="5" height="5" fill="#38bdf8"/><path d="M55 20 L65 20 L62 30 L58 30 Z" fill="#ef4444"/><rect x="42" y="65" width="36" height="32" rx="4" fill="#3b82f6"/><rect x="82" y="45" width="8" height="40" fill="#cbd5e1"/></svg>`
+        }
+      ];
+
+      const defaultInfo = [
+        { title: 'Manajemen Diamond & Mileage', category: 'Panduan Pemula', date: 'Tips Wajib', content: 'Tabung Diamond untuk Summon Hero Meta. Setiap 1x Summon memberi 1 Mileage Ticket; kumpulkan 300 Mileage untuk menukar Exwp hero utama Anda.' },
+        { title: 'Tier List Ringkas Meta 2026', category: 'Tier List', date: 'Update 2026', content: 'Tier S+: Eunha, Kamael, Beth, Claude, Future Princess, Ascended Craig. Prioritaskan membangun 1 tim mono-elemen terlebih dahulu.' },
+        { title: 'Kode Redeem & Hadiah Gratis', category: 'Kode Redeem', date: 'Rutin', content: 'Cek pengumuman resmi Kong Studios untuk kode redeem Gems & Stamina gratis. Tukarkan di menu Settings > Account Settings > Enter Coupon Code.' },
+        { title: 'Evolution Stone & Awakening', category: 'Mekanik Game', date: 'Harian', content: 'Gunakan Stamina harian di Evolution Dungeon untuk menaikkan hero ke Bintang 5, lalu buka node Awakening menggunakan Awakening Stone.' }
+      ];
+
+      // State Data
+      let db = {
+        heroes: [], exwp: [], raidBosses: [], guild: [], events: [], art: [], info: [], customSlots: []
+      };
+
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            db.heroes = Array.isArray(parsed.heroes) ? parsed.heroes : clone(defaultHeroes);
+            db.exwp = Array.isArray(parsed.exwp) ? parsed.exwp : clone(defaultExwp);
+            db.raidBosses = Array.isArray(parsed.raidBosses) ? parsed.raidBosses : clone(defaultRaidBosses);
+            db.guild = Array.isArray(parsed.guild) ? parsed.guild : clone(defaultGuild);
+            db.events = Array.isArray(parsed.events) ? parsed.events : clone(defaultEvents);
+            db.art = Array.isArray(parsed.art) ? parsed.art : clone(defaultArt);
+            db.info = Array.isArray(parsed.info) ? parsed.info : clone(defaultInfo);
+            db.customSlots = Array.isArray(parsed.customSlots) ? parsed.customSlots : [];
+            return;
+          }
+        } catch (err) {
+          console.warn('localStorage tidak tersedia:', err);
+        }
+        db = {
+          heroes: clone(defaultHeroes),
+          exwp: clone(defaultExwp),
+          raidBosses: clone(defaultRaidBosses),
+          guild: clone(defaultGuild),
+          events: clone(defaultEvents),
+          art: clone(defaultArt),
+          info: clone(defaultInfo),
+          customSlots: []
+        };
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        } catch (err) {
+          console.warn('Gagal menyimpan ke localStorage:', err);
+        }
+      }
+
+      // ==================== TOAST & MODALS ====================
+      function showToast(msg, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const colors = type === 'error'
+          ? 'bg-red-900/95 border-red-500 text-red-100'
+          : 'bg-slate-900/95 border-amber-500 text-amber-300';
+        toast.className = `px-4 py-2.5 rounded-xl border text-xs font-bold shadow-xl transition-all duration-300 ${colors}`;
+        toast.textContent = msg;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }, 2600);
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('active');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      }
+
+      function openConfirm(icon, title, msg, onYes) {
+        document.getElementById('confirm-icon').textContent = icon;
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = msg;
+        confirmCallback = onYes;
+        openModal('confirm-modal');
+      }
+
+      // ==================== MEDIA RENDERING HELPERS ====================
+      function renderMediaPlaceholder(item, heightClass = 'h-40') {
+        if (item.mediaId) {
+          return `<div class="media-mount w-full ${heightClass} bg-slate-900 rounded-xl overflow-hidden flex items-center justify-center border border-slate-800" data-media-id="${item.mediaId}" data-media-type="${item.mediaType || 'image'}"><span class="text-xs text-slate-500">Memuat media...</span></div>`;
+        }
+        if (item.mediaUrl) {
+          const isVid = item.mediaType === 'video' || /\.(mp4|webm|ogg)$/i.test(item.mediaUrl);
+          if (isVid) {
+            return `<video src="${item.mediaUrl}" controls playsinline preload="metadata" class="media-player w-full ${heightClass} bg-slate-950 rounded-xl object-contain"></video>`;
+          }
+          return `<img src="${item.mediaUrl}" alt="Media" class="w-full ${heightClass} object-cover bg-slate-900 rounded-xl" onerror="this.src='https://placehold.co/400x250/0f172a/f59e0b?text=Media+Error'">`;
+        }
+        return '';
+      }
+
+      async function hydrateMediaMounts(root = document) {
+        const mounts = root.querySelectorAll('.media-mount[data-media-id]');
+        for (const el of mounts) {
+          const id = el.dataset.mediaId;
+          const type = el.dataset.mediaType;
+          const url = await getMediaURL(id);
+          if (!url) {
+            el.innerHTML = `<span class="text-xs text-slate-500">Media tidak ditemukan</span>`;
+            continue;
+          }
+          if (type === 'video') {
+            el.innerHTML = `<video src="${url}" controls playsinline preload="metadata" class="media-player w-full h-full bg-slate-950 object-contain"></video>`;
+          } else {
+            el.innerHTML = `<img src="${url}" alt="Uploaded" class="w-full h-full object-cover" />`;
+          }
+        }
+      }
+
+      function renderCustomRowsHTML(customRows) {
+        if (!Array.isArray(customRows) || customRows.length === 0) return '';
+        return `
+          <div class="mt-2 pt-2 border-t border-slate-800 space-y-1 text-xs">
+            ${customRows.map(r => `<div><span class="text-emerald-400 font-bold">${r.label}:</span> <span class="text-slate-300">${r.value}</span></div>`).join('')}
+          </div>
+        `;
+      }
+
+      function adminButtonsHTML(category, index) {
+        if (!isAdmin) return '';
+        return `
+          <div class="flex items-center gap-1.5 pt-2.5 mt-2 border-t border-slate-800">
+            <button type="button" data-action="edit" data-cat="${category}" data-idx="${index}" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 transition">✏️ Edit</button>
+            <button type="button" data-action="delete" data-cat="${category}" data-idx="${index}" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 transition">🗑️ Hapus</button>
+          </div>
+        `;
+      }
+
+      // ==================== NAVIGATION RENDERING ====================
+      function renderNav() {
+        const nav = document.getElementById('main-nav');
+        let html = builtInTabs.map(t => `
+          <button type="button" data-tab="${t.id}" class="nav-btn ${currentTab === t.id ? 'active' : ''} px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition whitespace-nowrap flex items-center gap-1.5">
+            ${t.icon} ${t.label}
+          </button>
+        `).join('');
+
+        // Dynamic Custom Slots
+        html += db.customSlots.map(s => `
+          <button type="button" data-tab="${s.id}" class="nav-btn ${currentTab === s.id ? 'active' : ''} px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-300 hover:text-white hover:bg-slate-800 transition whitespace-nowrap flex items-center gap-1.5 border border-emerald-500/20">
+            ${s.icon} ${s.name}
+          </button>
+        `).join('');
+
+        // Admin "+ Tambah Slot Info" button in nav
+        if (isAdmin) {
+          html += `
+            <button type="button" id="btn-nav-add-slot" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition whitespace-nowrap flex items-center gap-1">
+              ➕ Slot Info
+            </button>
+          `;
+        }
+        nav.innerHTML = html;
+      }
+
+      // ==================== SECTION RENDERING ====================
+      function renderHeroes() {
+        const search = document.getElementById('hero-search').value.toLowerCase();
+        const elem = document.getElementById('hero-element').value;
+        const role = document.getElementById('hero-role').value;
+        const tier = document.getElementById('hero-tier').value;
+
+        const filtered = db.heroes.filter(h => {
+          const matchSearch = h.name.toLowerCase().includes(search) || h.exwp.toLowerCase().includes(search);
+          const matchElem = elem === 'ALL' || h.element === elem;
+          const matchRole = role === 'ALL' || h.role === role;
+          const matchTier = tier === 'ALL' || h.tier === tier;
+          return matchSearch && matchElem && matchRole && matchTier;
+        });
+
+        document.getElementById('hero-count-display').textContent = filtered.length;
+        const grid = document.getElementById('hero-grid');
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">Tidak ada hero yang sesuai dengan filter.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(h => {
+          const realIdx = db.heroes.indexOf(h);
+          const eStyle = elementStyles[h.element] || elementStyles.Dasar;
+          const eIcon = elementIcons[h.element] || '🛡️';
+          const mediaHTML = renderMediaPlaceholder(h, 'h-36');
+          return `
+            <div data-hero-id="${h.id}" class="hero-card rpg-panel rpg-panel-hover rounded-2xl p-4 clickable-card transition flex flex-col justify-between gap-3">
+              <div class="space-y-2.5">
+                ${mediaHTML}
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${eStyle}">${eIcon} ${h.element}</span>
+                  <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${h.tier === 'S+' ? 'bg-amber-500 text-slate-950' : 'bg-slate-700 text-amber-300'}">Tier ${h.tier}</span>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-white leading-snug">${h.name}</h3>
+                  <p class="text-xs text-slate-400 mt-0.5">${h.role} • Exwp: <span class="text-amber-300">${h.exwp}</span></p>
+                </div>
+                ${renderCustomRowsHTML(h.customRows)}
+              </div>
+              <div>
+                <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                  <span class="text-slate-300 truncate">${h.partyBuff}</span>
+                  <span class="text-amber-400 font-semibold ml-2 shrink-0">Detail ➔</span>
+                </div>
+                ${adminButtonsHTML('hero', realIdx)}
+              </div>
+            </div>
+          `;
+        }).join('');
+        hydrateMediaMounts(grid);
+      }
+
+      function renderExwp() {
+        const search = document.getElementById('exwp-search').value.toLowerCase();
+        const type = document.getElementById('exwp-type').value;
+        const elem = document.getElementById('exwp-element').value;
+
+        const filtered = db.exwp.filter(w => {
+          const matchSearch = w.name.toLowerCase().includes(search) || w.owner.toLowerCase().includes(search);
+          const matchType = type === 'ALL' || w.type === type;
+          const matchElem = elem === 'ALL' || w.element === elem;
+          return matchSearch && matchType && matchElem;
+        });
+
+        const grid = document.getElementById('exwp-grid');
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">Tidak ada senjata yang sesuai.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(w => {
+          const realIdx = db.exwp.indexOf(w);
+          const eStyle = elementStyles[w.element] || elementStyles.Dasar;
+          const eIcon = elementIcons[w.element] || '🛡️';
+          const mediaHTML = renderMediaPlaceholder(w, 'h-36');
+          return `
+            <div class="rpg-panel rounded-2xl p-5 flex flex-col justify-between gap-3">
+              <div class="space-y-3">
+                ${mediaHTML}
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${eStyle}">${eIcon} ${w.element}</span>
+                  <span class="text-xs font-semibold text-slate-400">${w.type}</span>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-amber-400">${w.name}</h3>
+                  <p class="text-xs text-slate-300">Pemilik: <strong class="text-white">${w.owner}</strong> • ATK: <strong class="text-emerald-300">${w.atk}</strong></p>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3 text-xs space-y-1.5">
+                  <div><span class="text-sky-400 font-bold">Weapon Skill:</span> <span class="text-white">${w.skill}</span></div>
+                  <div class="text-slate-300 leading-relaxed"><span class="text-amber-400 font-bold">Efek Pasif:</span> ${w.passive}</div>
+                </div>
+                ${renderCustomRowsHTML(w.customRows)}
+              </div>
+              ${adminButtonsHTML('exwp', realIdx)}
+            </div>
+          `;
+        }).join('');
+        hydrateMediaMounts(grid);
+      }
+
+      function renderRaid() {
+        const bossGrid = document.getElementById('raid-boss-grid');
+        bossGrid.innerHTML = db.raidBosses.map((b, idx) => {
+          const eStyle = elementStyles[b.weak] || elementStyles.Dasar;
+          const mediaHTML = renderMediaPlaceholder(b, 'h-32');
+          return `
+            <div class="rpg-panel rounded-2xl p-4 flex flex-col justify-between gap-2">
+              <div class="space-y-2">
+                ${mediaHTML}
+                <div class="flex items-center justify-between gap-1">
+                  <h4 class="font-bold text-white">${b.name}</h4>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${eStyle}">Lemah: ${b.weak}</span>
+                </div>
+                <div class="text-xs text-amber-300 font-semibold">Chain: ${b.ailment}</div>
+                <p class="text-xs text-slate-400">${b.note}</p>
+                ${renderCustomRowsHTML(b.customRows)}
+              </div>
+              ${adminButtonsHTML('raid', idx)}
+            </div>
+          `;
+        }).join('');
+        hydrateMediaMounts(bossGrid);
+
+        document.getElementById('raid-team-grid').innerHTML = raidTeams.map(t => {
+          const eStyle = elementStyles[t.element] || elementStyles.Dasar;
+          const eIcon = elementIcons[t.element] || '🛡️';
+          return `
+            <div class="rpg-panel rounded-2xl p-4 space-y-2.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border ${eStyle}">${eIcon} Tim ${t.element}</span>
+              <div class="flex flex-wrap gap-1.5">
+                ${t.heroes.map(h => `<span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white font-medium">${h}</span>`).join('')}
+              </div>
+              <p class="text-xs text-slate-400">${t.note}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderGuild() {
+        const grid = document.getElementById('guild-grid');
+        grid.innerHTML = db.guild.map((g, idx) => `
+          <div class="rpg-panel rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              ${renderMediaPlaceholder(g, 'h-40')}
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-lg font-bold text-amber-400">${g.title}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">${g.badge}</span>
+              </div>
+              <div class="text-xs text-slate-400 font-semibold">Server: ${g.server}</div>
+              <p class="text-sm text-slate-300 leading-relaxed">${g.content}</p>
+              ${renderCustomRowsHTML(g.customRows)}
+            </div>
+            ${adminButtonsHTML('guild', idx)}
+          </div>
+        `).join('');
+        hydrateMediaMounts(grid);
+      }
+
+      function renderEvents() {
+        const grid = document.getElementById('event-grid');
+        grid.innerHTML = db.events.map((e, idx) => {
+          const badgeClass = e.status === 'Aktif'
+            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+            : 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+          return `
+            <div class="rpg-panel rounded-2xl p-5 flex flex-col justify-between gap-3">
+              <div class="space-y-2.5">
+                ${renderMediaPlaceholder(e, 'h-40')}
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeClass}">${e.status}</span>
+                  <span class="text-xs text-slate-400 font-medium">${e.date}</span>
+                </div>
+                <h3 class="text-lg font-bold text-white">${e.title}</h3>
+                <p class="text-xs text-slate-300 bg-slate-900/80 border border-slate-700 rounded-xl p-3">
+                  <strong class="text-amber-400">Info & Hadiah:</strong> ${e.rewards}
+                </p>
+                ${renderCustomRowsHTML(e.customRows)}
+              </div>
+              ${adminButtonsHTML('event', idx)}
+            </div>
+          `;
+        }).join('');
+        hydrateMediaMounts(grid);
+      }
+
+      function renderArt() {
+        const filtered = currentArtFilter === 'ALL' ? db.art : db.art.filter(a => a.category === currentArtFilter);
+        const grid = document.getElementById('art-grid');
+        grid.innerHTML = filtered.map(a => {
+          const realIdx = db.art.indexOf(a);
+          const mediaHTML = renderMediaPlaceholder(a, 'h-44');
+          const visual = mediaHTML || a.svg || `<div class="w-full h-44 bg-slate-900 rounded-xl flex items-center justify-center text-4xl">🎨</div>`;
+          return `
+            <div data-art-id="${a.id}" class="art-card rpg-panel rpg-panel-hover rounded-2xl p-4 clickable-card transition flex flex-col justify-between gap-3">
+              <div class="space-y-3">
+                ${visual}
+                <div>
+                  <span class="text-[11px] font-bold text-amber-400 uppercase">${a.category}</span>
+                  <h3 class="text-base font-bold text-white mt-0.5">${a.title}</h3>
+                </div>
+                ${renderCustomRowsHTML(a.customRows)}
+              </div>
+              ${adminButtonsHTML('art', realIdx)}
+            </div>
+          `;
+        }).join('');
+        hydrateMediaMounts(grid);
+      }
+
+      function renderInfo() {
+        const grid = document.getElementById('info-grid');
+        grid.innerHTML = db.info.map((item, idx) => `
+          <div class="rpg-panel rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              ${renderMediaPlaceholder(item, 'h-40')}
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">${item.category}</span>
+                <span class="text-xs text-slate-400">${item.date}</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">${item.title}</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">${item.content}</p>
+              ${renderCustomRowsHTML(item.customRows)}
+            </div>
+            ${adminButtonsHTML('info', idx)}
+          </div>
+        `).join('');
+        hydrateMediaMounts(grid);
+      }
+
+      function renderCustomSlotSection(slotId) {
+        const slot = db.customSlots.find(s => s.id === slotId);
+        if (!slot) return;
+        document.getElementById('custom-slot-title').textContent = `${slot.icon} ${slot.name}`;
+        document.getElementById('custom-slot-desc').textContent = slot.desc;
+
+        const grid = document.getElementById('custom-slot-grid');
+        if (!slot.items || slot.items.length === 0) {
+          grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">Belum ada data di slot ini. ${isAdmin ? 'Klik "+ Tambah Data" di atas untuk menambahkan!' : ''}</div>`;
+          return;
+        }
+
+        grid.innerHTML = slot.items.map((item, idx) => `
+          <div class="rpg-panel rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              ${renderMediaPlaceholder(item, 'h-40')}
+              ${item.badge ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${item.badge}</span>` : ''}
+              <h3 class="text-lg font-bold text-white">${item.title}</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">${item.content}</p>
+              ${renderCustomRowsHTML(item.customRows)}
+            </div>
+            ${adminButtonsHTML(slot.id, idx)}
+          </div>
+        `).join('');
+        hydrateMediaMounts(grid);
+      }
+
+      function renderAll() {
+        renderNav();
+        renderHeroes();
+        renderExwp();
+        renderRaid();
+        renderGuild();
+        renderEvents();
+        renderArt();
+        renderInfo();
+        if (currentTab.startsWith('slot_')) {
+          renderCustomSlotSection(currentTab);
+        }
+      }
+
+      // ==================== TAB & ADMIN UI ====================
+      function getTabLabel(tabId) {
+        const builtIn = builtInTabs.find(t => t.id === tabId);
+        if (builtIn) return builtIn.label;
+        const custom = db.customSlots.find(s => s.id === tabId);
+        return custom ? custom.name : tabId;
+      }
+
+      function switchTab(tabId) {
+        currentTab = tabId;
+        document.getElementById('current-tab-label').textContent = getTabLabel(tabId);
+        document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+
+        if (tabId.startsWith('slot_')) {
+          document.getElementById('tab-custom-slot').classList.remove('hidden');
+          renderCustomSlotSection(tabId);
+        } else {
+          const sec = document.getElementById('tab-' + tabId);
+          if (sec) sec.classList.remove('hidden');
+        }
+        renderNav();
+      }
+
+      function updateAdminUI() {
+        document.getElementById('btn-admin-login').classList.toggle('hidden', isAdmin);
+        const activeCtrl = document.getElementById('admin-active-controls');
+        activeCtrl.classList.toggle('hidden', !isAdmin);
+        activeCtrl.classList.toggle('flex', isAdmin);
+
+        const toolbar = document.getElementById('admin-toolbar');
+        toolbar.classList.toggle('hidden', !isAdmin);
+        toolbar.classList.toggle('flex', isAdmin);
+
+        document.getElementById('btn-info-add-slot').classList.toggle('hidden', !isAdmin);
+
+        const slotActions = document.getElementById('custom-slot-admin-actions');
+        slotActions.classList.toggle('hidden', !isAdmin);
+        slotActions.classList.toggle('flex', isAdmin);
+      }
+
+      // ==================== CRUD FORM & MEDIA PREVIEW ====================
+      function inputField(id, label, value = '', placeholder = '') {
+        const safeVal = String(value || '').replace(/"/g, '&quot;');
+        return `
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">${label}</label>
+            <input type="text" id="f-${id}" value="${safeVal}" placeholder="${placeholder}" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500" required />
+          </div>
+        `;
+      }
+
+      function selectField(id, label, options, value = '') {
+        return `
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">${label}</label>
+            <select id="f-${id}" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+              ${options.map(o => `<option value="${o}" ${o === value ? 'selected' : ''}>${o}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }
+
+      function textareaField(id, label, value = '') {
+        return `
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">${label}</label>
+            <textarea id="f-${id}" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500" required>${value || ''}</textarea>
+          </div>
+        `;
+      }
+
+      function addCustomRowInput(label = '', value = '') {
+        const container = document.getElementById('crud-custom-rows');
+        const row = document.createElement('div');
+        row.className = 'custom-row-item flex items-center gap-2';
+        row.innerHTML = `
+          <input type="text" placeholder="Label (cth: Kode)" value="${String(label).replace(/"/g, '&quot;')}" class="custom-row-label w-1/3 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          <input type="text" placeholder="Isi detail..." value="${String(value).replace(/"/g, '&quot;')}" class="custom-row-value flex-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          <button type="button" class="btn-remove-custom-row px-2 py-1.5 rounded-lg bg-red-500/20 text-red-300 text-xs font-bold hover:bg-red-500/30">✕</button>
+        `;
+        container.appendChild(row);
+      }
+
+      function showMediaPreview(src, type) {
+        const preview = document.getElementById('crud-media-preview');
+        const clearBtn = document.getElementById('btn-clear-media');
+        if (!src) {
+          preview.classList.add('hidden');
+          preview.innerHTML = '';
+          clearBtn.classList.add('hidden');
+          return;
+        }
+        preview.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+        if (type === 'video') {
+          preview.innerHTML = `<video src="${src}" controls playsinline class="w-full max-h-48 object-contain rounded-lg"></video>`;
+        } else {
+          preview.innerHTML = `<img src="${src}" alt="Preview" class="w-full max-h-48 object-contain rounded-lg" />`;
+        }
+      }
+
+      async function openCrudModal(mode, category = currentTab, index = -1) {
+        crudState = { mode, category, index };
+        pendingMediaFile = null;
+        pendingMediaType = '';
+        pendingRemoveMedia = false;
+        document.getElementById('crud-media-file').value = '';
+
+        document.getElementById('crud-modal-title').textContent = (mode === 'add' ? '➕ Tambah ' : '✏️ Edit ') + getTabLabel(category);
+        const container = document.getElementById('crud-form-fields');
+        const elems = ['Api', 'Air', 'Tanah', 'Cahaya', 'Gelap', 'Dasar'];
+        let existingItem = null;
+
+        if (category === 'hero') {
+          existingItem = index >= 0 ? db.heroes[index] : { name: '', element: 'Dasar', role: 'Warrior', tier: 'S', exwp: '', partyBuff: '', chain: 'Injured ➔ Downed', team: '', desc: '' };
+          container.innerHTML =
+            inputField('name', 'Nama Hero', existingItem.name) +
+            `<div class="grid grid-cols-3 gap-2">` +
+              selectField('element', 'Elemen', elems, existingItem.element) +
+              selectField('role', 'Role', ['Tanker', 'Warrior', 'Range', 'Support'], existingItem.role) +
+              selectField('tier', 'Tier', ['S+', 'S', 'A'], existingItem.tier) +
+            `</div>` +
+            inputField('exwp', 'Exclusive Weapon', existingItem.exwp) +
+            inputField('partyBuff', 'Party Buff', existingItem.partyBuff) +
+            inputField('chain', 'Chain Skill', existingItem.chain) +
+            inputField('team', 'Rekomendasi Tim', existingItem.team) +
+            textareaField('desc', 'Lore & Deskripsi', existingItem.desc);
+        } else if (category === 'exwp') {
+          existingItem = index >= 0 ? db.exwp[index] : { name: '', owner: '', type: 'Staff', element: 'Dasar', atk: '800', skill: '', passive: '' };
+          container.innerHTML =
+            inputField('name', 'Nama Senjata', existingItem.name) +
+            `<div class="grid grid-cols-2 gap-2">` +
+              inputField('owner', 'Pemilik (Hero)', existingItem.owner) +
+              inputField('atk', 'ATK Dasar', existingItem.atk) +
+            `</div>` +
+            `<div class="grid grid-cols-2 gap-2">` +
+              selectField('type', 'Tipe', ['Staff', 'One-handed Sword', 'Two-handed Sword', 'Bow', 'Basket', 'Gauntlet', 'Claw'], existingItem.type) +
+              selectField('element', 'Elemen', elems, existingItem.element) +
+            `</div>` +
+            inputField('skill', 'Weapon Skill', existingItem.skill) +
+            textareaField('passive', 'Efek Pasif', existingItem.passive);
+        } else if (category === 'raid') {
+          existingItem = index >= 0 ? db.raidBosses[index] : { name: '', weak: 'Api', ailment: 'Downed', note: '' };
+          container.innerHTML =
+            inputField('name', 'Nama Bos Raid', existingItem.name) +
+            `<div class="grid grid-cols-2 gap-2">` +
+              selectField('weak', 'Kelemahan Elemen', elems, existingItem.weak) +
+              inputField('ailment', 'Chain Ailment', existingItem.ailment) +
+            `</div>` +
+            textareaField('note', 'Tips & Catatan', existingItem.note);
+        } else if (category === 'guild') {
+          existingItem = index >= 0 ? db.guild[index] : { title: '', badge: 'Info Guild', server: 'Asia 2', content: '' };
+          container.innerHTML =
+            inputField('title', 'Judul / Fitur Guild', existingItem.title) +
+            `<div class="grid grid-cols-2 gap-2">` +
+              inputField('badge', 'Label', existingItem.badge) +
+              inputField('server', 'Server', existingItem.server) +
+            `</div>` +
+            textareaField('content', 'Deskripsi', existingItem.content);
+        } else if (category === 'event') {
+          existingItem = index >= 0 ? db.events[index] : { title: '', date: '', status: 'Aktif', rewards: '' };
+          container.innerHTML =
+            inputField('title', 'Judul Event', existingItem.title) +
+            `<div class="grid grid-cols-2 gap-2">` +
+              inputField('date', 'Jadwal / Durasi', existingItem.date) +
+              selectField('status', 'Status', ['Aktif', 'Akan Datang', 'Rotasi Rutin', 'Selesai'], existingItem.status) +
+            `</div>` +
+            textareaField('rewards', 'Info & Hadiah', existingItem.rewards);
+        } else if (category === 'art') {
+          existingItem = index >= 0 ? db.art[index] : { title: '', category: 'Hero Illustration', quote: '', trivia: '' };
+          container.innerHTML =
+            inputField('title', 'Judul Karya', existingItem.title) +
+            selectField('category', 'Kategori', ['Hero Illustration', 'Pixel Sprite', 'Heavenhold & Lore Art'], existingItem.category) +
+            inputField('quote', 'Kutipan Karakter', existingItem.quote) +
+            textareaField('trivia', 'Deskripsi / Trivia', existingItem.trivia);
+        } else if (category === 'info') {
+          existingItem = index >= 0 ? db.info[index] : { title: '', category: 'Panduan', date: 'Umum', content: '' };
+          container.innerHTML =
+            inputField('title', 'Judul Informasi', existingItem.title) +
+            `<div class="grid grid-cols-2 gap-2">` +
+              inputField('category', 'Kategori', existingItem.category) +
+              inputField('date', 'Label / Tanggal', existingItem.date) +
+            `</div>` +
+            textareaField('content', 'Isi Panduan', existingItem.content);
+        } else if (category.startsWith('slot_')) {
+          const slot = db.customSlots.find(s => s.id === category);
+          existingItem = (slot && index >= 0) ? slot.items[index] : { title: '', badge: '', content: '' };
+          container.innerHTML =
+            inputField('title', 'Judul Item', existingItem.title) +
+            `<div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Label / Badge (Opsional)</label>
+              <input type="text" id="f-badge" value="${String(existingItem.badge || '').replace(/"/g, '&quot;')}" placeholder="Contoh: Baru, Tips, Meta..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500" />
+            </div>` +
+            textareaField('content', 'Isi / Deskripsi', existingItem.content);
+        }
+
+        // Populate custom rows
+        const customRowsContainer = document.getElementById('crud-custom-rows');
+        customRowsContainer.innerHTML = '';
+        if (existingItem && Array.isArray(existingItem.customRows)) {
+          existingItem.customRows.forEach(r => addCustomRowInput(r.label, r.value));
+        }
+
+        // Populate media preview
+        document.getElementById('crud-media-url').value = (existingItem && existingItem.mediaUrl) ? existingItem.mediaUrl : '';
+        if (existingItem && existingItem.mediaId) {
+          const url = await getMediaURL(existingItem.mediaId);
+          showMediaPreview(url, existingItem.mediaType || 'image');
+        } else if (existingItem && existingItem.mediaUrl) {
+          showMediaPreview(existingItem.mediaUrl, existingItem.mediaType || 'image');
+        } else {
+          showMediaPreview(null, '');
+        }
+
+        openModal('crud-modal');
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      function initEventListeners() {
+        document.getElementById('brand-logo').addEventListener('click', () => switchTab('hero'));
+
+        // Main Navigation & "+ Slot Info" in Nav
+        document.getElementById('main-nav').addEventListener('click', (e) => {
+          if (e.target.closest('#btn-nav-add-slot')) {
+            slotEditId = null;
+            document.getElementById('slot-modal-title').textContent = '➕ Tambah Slot Info Baru';
+            document.getElementById('slot-name-input').value = '';
+            document.getElementById('slot-icon-input').value = '📌';
+            document.getElementById('slot-desc-input').value = '';
+            openModal('slot-modal');
+            return;
+          }
+          const btn = e.target.closest('.nav-btn');
+          if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
+        });
+
+        // Hero & Exwp Filters
+        document.getElementById('hero-search').addEventListener('input', renderHeroes);
+        document.getElementById('hero-element').addEventListener('change', renderHeroes);
+        document.getElementById('hero-role').addEventListener('change', renderHeroes);
+        document.getElementById('hero-tier').addEventListener('change', renderHeroes);
+        document.getElementById('exwp-search').addEventListener('input', renderExwp);
+        document.getElementById('exwp-type').addEventListener('change', renderExwp);
+        document.getElementById('exwp-element').addEventListener('change', renderExwp);
+
+        // Art Filters
+        document.getElementById('art-filters').addEventListener('click', (e) => {
+          const btn = e.target.closest('.art-filter-btn');
+          if (!btn) return;
+          currentArtFilter = btn.dataset.artcat;
+          document.querySelectorAll('.art-filter-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950'
+              : 'art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white';
+          });
+          renderArt();
+        });
+
+        // Admin Login / Logout
+        document.getElementById('btn-admin-login').addEventListener('click', () => {
+          document.getElementById('admin-code-input').value = '';
+          document.getElementById('admin-login-error').classList.add('hidden');
+          openModal('admin-login-modal');
+          setTimeout(() => document.getElementById('admin-code-input').focus(), 80);
+        });
+
+        document.getElementById('btn-toggle-pw').addEventListener('click', () => {
+          const inp = document.getElementById('admin-code-input');
+          inp.type = inp.type === 'password' ? 'text' : 'password';
+        });
+
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = document.getElementById('admin-code-input').value.trim();
+          if (val === ADMIN_CODE) {
+            isAdmin = true;
+            closeModal('admin-login-modal');
+            updateAdminUI();
+            renderAll();
+            showToast('Mode Admin berhasil diaktifkan!');
+          } else {
+            document.getElementById('admin-login-error').classList.remove('hidden');
+          }
+        });
+
+        document.getElementById('btn-admin-logout').addEventListener('click', () => {
+          isAdmin = false;
+          updateAdminUI();
+          renderAll();
+          showToast('Anda telah keluar dari Mode Admin.');
+        });
+
+        // Admin Toolbar & Info GT "+ Tambah Slot Info"
+        document.getElementById('btn-admin-add').addEventListener('click', () => openCrudModal('add', currentTab, -1));
+
+        const openNewSlotModal = () => {
+          slotEditId = null;
+          document.getElementById('slot-modal-title').textContent = '➕ Tambah Slot Info Baru';
+          document.getElementById('slot-name-input').value = '';
+          document.getElementById('slot-icon-input').value = '📌';
+          document.getElementById('slot-desc-input').value = '';
+          openModal('slot-modal');
+        };
+        document.getElementById('btn-add-slot-toolbar').addEventListener('click', openNewSlotModal);
+        document.getElementById('btn-info-add-slot').addEventListener('click', openNewSlotModal);
+
+        // Edit / Delete Custom Slot Meta
+        document.getElementById('btn-edit-slot-meta').addEventListener('click', () => {
+          const slot = db.customSlots.find(s => s.id === currentTab);
+          if (!slot) return;
+          slotEditId = slot.id;
+          document.getElementById('slot-modal-title').textContent = '✏️ Edit Slot Info';
+          document.getElementById('slot-name-input').value = slot.name;
+          document.getElementById('slot-icon-input').value = slot.icon;
+          document.getElementById('slot-desc-input').value = slot.desc;
+          openModal('slot-modal');
+        });
+
+        document.getElementById('btn-delete-slot-meta').addEventListener('click', () => {
+          const idx = db.customSlots.findIndex(s => s.id === currentTab);
+          if (idx < 0) return;
+          openConfirm('🗑️', 'Hapus Slot Info?', 'Slot ini beserta seluruh datanya akan dihapus permanen.', () => {
+            const slot = db.customSlots[idx];
+            if (slot.items) slot.items.forEach(it => deleteMediaBlob(it.mediaId));
+            db.customSlots.splice(idx, 1);
+            saveData();
+            switchTab('hero');
+            renderAll();
+            showToast('Slot Info berhasil dihapus.');
+          });
+        });
+
+        // Slot Form Submit
+        document.getElementById('slot-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('slot-name-input').value.trim();
+          const icon = document.getElementById('slot-icon-input').value.trim() || '📌';
+          const desc = document.getElementById('slot-desc-input').value.trim();
+          if (slotEditId) {
+            const slot = db.customSlots.find(s => s.id === slotEditId);
+            if (slot) {
+              slot.name = name;
+              slot.icon = icon;
+              slot.desc = desc;
+            }
+            saveData();
+            renderAll();
+            closeModal('slot-modal');
+            showToast('Slot Info berhasil diperbarui!');
+          } else {
+            const newId = 'slot_' + Date.now();
+            db.customSlots.push({ id: newId, name, icon, desc, items: [] });
+            saveData();
+            closeModal('slot-modal');
+            switchTab(newId);
+            renderAll();
+            showToast('Slot Info baru berhasil ditambahkan!');
+          }
+        });
+
+        // Export / Import / Reset
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const dataStr = JSON.stringify(db, null, 2);
+          const blob = new Blob([dataStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'guardian_tales_id_backup.json';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Data berhasil diexport ke JSON!');
+        });
+
+        document.getElementById('import-json-input').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (parsed.heroes) db.heroes = parsed.heroes;
+              if (parsed.exwp) db.exwp = parsed.exwp;
+              if (parsed.raidBosses) db.raidBosses = parsed.raidBosses;
+              if (parsed.guild) db.guild = parsed.guild;
+              if (parsed.events) db.events = parsed.events;
+              if (parsed.art) db.art = parsed.art;
+              if (parsed.info) db.info = parsed.info;
+              if (parsed.customSlots) db.customSlots = parsed.customSlots;
+              saveData();
+              renderAll();
+              showToast('Data JSON berhasil diimport!');
+            } catch (err) {
+              showToast('Format file JSON tidak valid!', 'error');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('btn-reset-default').addEventListener('click', () => {
+          openConfirm('🔄', 'Reset ke Default?', 'Semua perubahan & slot kustom akan dihapus dan dikembalikan ke data awal.', () => {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            loadData();
+            switchTab('hero');
+            renderAll();
+            showToast('Data berhasil direset ke default.');
+          });
+        });
+
+        // Media File Input & URL Preview
+        document.getElementById('crud-media-file').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          pendingMediaFile = file;
+          pendingMediaType = file.type.startsWith('video/') ? 'video' : 'image';
+          pendingRemoveMedia = false;
+          const tempUrl = URL.createObjectURL(file);
+          showMediaPreview(tempUrl, pendingMediaType);
+        });
+
+        document.getElementById('crud-media-url').addEventListener('input', (e) => {
+          const url = e.target.value.trim();
+          if (url && !pendingMediaFile) {
+            const isVid = /\.(mp4|webm|ogg)$/i.test(url);
+            showMediaPreview(url, isVid ? 'video' : 'image');
+          }
+        });
+
+        document.getElementById('btn-clear-media').addEventListener('click', () => {
+          pendingMediaFile = null;
+          pendingMediaType = '';
+          pendingRemoveMedia = true;
+          document.getElementById('crud-media-file').value = '';
+          document.getElementById('crud-media-url').value = '';
+          showMediaPreview(null, '');
+        });
+
+        // Custom Info Rows inside CRUD Modal
+        document.getElementById('btn-add-custom-row').addEventListener('click', () => addCustomRowInput());
+        document.getElementById('crud-custom-rows').addEventListener('click', (e) => {
+          if (e.target.classList.contains('btn-remove-custom-row')) {
+            e.target.closest('.custom-row-item').remove();
+          }
+        });
+
+        // CRUD Form Submit
+        document.getElementById('crud-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const { mode, category, index } = crudState;
+          const val = (id) => {
+            const el = document.getElementById('f-' + id);
+            return el ? el.value.trim() : '';
+          };
+
+          // Collect custom rows
+          const customRows = [];
+          document.querySelectorAll('#crud-custom-rows .custom-row-item').forEach(row => {
+            const lbl = row.querySelector('.custom-row-label').value.trim();
+            const v = row.querySelector('.custom-row-value').value.trim();
+            if (lbl && v) customRows.push({ label: lbl, value: v });
+          });
+
+          // Get existing item
+          let existing = null;
+          if (index >= 0) {
+            if (category === 'hero') existing = db.heroes[index];
+            else if (category === 'exwp') existing = db.exwp[index];
+            else if (category === 'raid') existing = db.raidBosses[index];
+            else if (category === 'guild') existing = db.guild[index];
+            else if (category === 'event') existing = db.events[index];
+            else if (category === 'art') existing = db.art[index];
+            else if (category === 'info') existing = db.info[index];
+            else if (category.startsWith('slot_')) {
+              const s = db.customSlots.find(x => x.id === category);
+              if (s) existing = s.items[index];
+            }
+          }
+
+          // Handle Media
+          let mediaId = existing ? (existing.mediaId || '') : '';
+          let mediaType = existing ? (existing.mediaType || '') : '';
+          let mediaUrl = document.getElementById('crud-media-url').value.trim();
+
+          if (pendingRemoveMedia) {
+            if (mediaId) deleteMediaBlob(mediaId);
+            mediaId = '';
+            mediaType = '';
+            mediaUrl = '';
+          } else if (pendingMediaFile) {
+            if (mediaId) deleteMediaBlob(mediaId);
+            mediaId = 'media_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+            mediaType = pendingMediaType;
+            await saveMediaBlob(mediaId, pendingMediaFile, mediaType);
+          } else if (mediaUrl) {
+            mediaType = /\.(mp4|webm|ogg)$/i.test(mediaUrl) ? 'video' : 'image';
+          }
+
+          let item = {};
+          if (category === 'hero') {
+            item = {
+              id: existing ? existing.id : 'hero_' + Date.now(),
+              name: val('name'), element: val('element'), role: val('role'), tier: val('tier'),
+              exwp: val('exwp'), partyBuff: val('partyBuff'), chain: val('chain'),
+              team: val('team'), desc: val('desc'),
+              stats: existing ? existing.stats : { atk: '1,100', hp: '48,000', def: '400' },
+              mediaId, mediaType, mediaUrl, customRows
+            };
+            if (mode === 'add') db.heroes.unshift(item); else db.heroes[index] = item;
+          } else if (category === 'exwp') {
+            item = { name: val('name'), owner: val('owner'), atk: val('atk'), type: val('type'), element: val('element'), skill: val('skill'), passive: val('passive'), mediaId, mediaType, mediaUrl, customRows };
+            if (mode === 'add') db.exwp.unshift(item); else db.exwp[index] = item;
+          } else if (category === 'raid') {
+            item = { name: val('name'), weak: val('weak'), ailment: val('ailment'), note: val('note'), mediaId, mediaType, mediaUrl, customRows };
+            if (mode === 'add') db.raidBosses.unshift(item); else db.raidBosses[index] = item;
+          } else if (category === 'guild') {
+            item = { title: val('title'), badge: val('badge'), server: val('server'), content: val('content'), mediaId, mediaType, mediaUrl, customRows };
+            if (mode === 'add') db.guild.unshift(item); else db.guild[index] = item;
+          } else if (category === 'event') {
+            item = { title: val('title'), date: val('date'), status: val('status'), rewards: val('rewards'), mediaId, mediaType, mediaUrl, customRows };
+            if (mode === 'add') db.events.unshift(item); else db.events[index] = item;
+          } else if (category === 'art') {
+            item = {
+              id: existing ? existing.id : 'art_' + Date.now(),
+              title: val('title'), category: val('category'), quote: val('quote'), trivia: val('trivia'),
+              svg: existing ? existing.svg : `<div class="w-full h-44 bg-slate-900 rounded-xl flex items-center justify-center text-4xl">🎨</div>`,
+              mediaId, mediaType, mediaUrl, customRows
+            };
+            if (mode === 'add') db.art.unshift(item); else db.art[index] = item;
+          } else if (category === 'info') {
+            item = { title: val('title'), category: val('category'), date: val('date'), content: val('content'), mediaId, mediaType, mediaUrl, customRows };
+            if (mode === 'add') db.info.unshift(item); else db.info[index] = item;
+          } else if (category.startsWith('slot_')) {
+            const slot = db.customSlots.find(s => s.id === category);
+            if (slot) {
+              item = { title: val('title'), badge: val('badge'), content: val('content'), mediaId, mediaType, mediaUrl, customRows };
+              if (mode === 'add') slot.items.unshift(item); else slot.items[index] = item;
+            }
+          }
+
+          saveData();
+          renderAll();
+          closeModal('crud-modal');
+          showToast(mode === 'add' ? 'Data berhasil ditambahkan!' : 'Data berhasil diperbarui!');
+        });
+
+        // Global Delegation for Card Clicks, Edit, Delete, Video Control Safety, and Modal Close
+        document.addEventListener('click', (e) => {
+          // Prevent card click when interacting with video player
+          if (e.target.closest('video')) {
+            e.stopPropagation();
+            return;
+          }
+
+          const closeBtn = e.target.closest('[data-close-modal]');
+          if (closeBtn) {
+            closeModal(closeBtn.dataset.closeModal);
+            return;
+          }
+
+          if (e.target.classList.contains('modal-overlay')) {
+            e.target.classList.remove('active');
+            return;
+          }
+
+          const actionBtn = e.target.closest('[data-action]');
+          if (actionBtn) {
+            e.stopPropagation();
+            const action = actionBtn.dataset.action;
+            const cat = actionBtn.dataset.cat;
+            const idx = parseInt(actionBtn.dataset.idx, 10);
+            if (action === 'edit') {
+              openCrudModal('edit', cat, idx);
+            } else if (action === 'delete') {
+              openConfirm('🗑️', 'Hapus Data?', 'Data yang dihapus tidak dapat dikembalikan.', () => {
+                let removed = null;
+                if (cat === 'hero') removed = db.heroes.splice(idx, 1)[0];
+                else if (cat === 'exwp') removed = db.exwp.splice(idx, 1)[0];
+                else if (cat === 'raid') removed = db.raidBosses.splice(idx, 1)[0];
+                else if (cat === 'guild') removed = db.guild.splice(idx, 1)[0];
+                else if (cat === 'event') removed = db.events.splice(idx, 1)[0];
+                else if (cat === 'art') removed = db.art.splice(idx, 1)[0];
+                else if (cat === 'info') removed = db.info.splice(idx, 1)[0];
+                else if (cat.startsWith('slot_')) {
+                  const s = db.customSlots.find(x => x.id === cat);
+                  if (s) removed = s.items.splice(idx, 1)[0];
+                }
+                if (removed && removed.mediaId) deleteMediaBlob(removed.mediaId);
+                saveData();
+                renderAll();
+                showToast('Data berhasil dihapus.');
+              });
+            }
+            return;
+          }
+
+          const heroCard = e.target.closest('.hero-card');
+          if (heroCard) {
+            const h = db.heroes.find(x => x.id === heroCard.dataset.heroId);
+            if (!h) return;
+            const eStyle = elementStyles[h.element] || elementStyles.Dasar;
+            const eIcon = elementIcons[h.element] || '🛡️';
+            const modalEl = document.getElementById('hero-modal-content');
+            modalEl.innerHTML = `
+              <div class="space-y-4">
+                ${renderMediaPlaceholder(h, 'h-56')}
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold border ${eStyle}">${eIcon} ${h.element}</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700">${h.role}</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">Tier ${h.tier}</span>
+                </div>
+                <div>
+                  <h3 class="text-2xl font-extrabold text-white">${h.name}</h3>
+                  <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">${h.desc}</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-900/80 border border-slate-700 rounded-xl p-4 text-sm">
+                  <div><span class="text-slate-400 text-xs block">Party Buff</span><strong class="text-amber-400">${h.partyBuff}</strong></div>
+                  <div><span class="text-slate-400 text-xs block">Chain Skill</span><strong class="text-sky-300">${h.chain}</strong></div>
+                  <div><span class="text-slate-400 text-xs block">Exclusive Weapon</span><strong class="text-white">${h.exwp}</strong></div>
+                  <div><span class="text-slate-400 text-xs block">Status Dasar</span><strong class="text-emerald-300">ATK ${h.stats.atk} | HP ${h.stats.hp}</strong></div>
+                </div>
+                ${h.team ? `<div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3 text-xs"><strong class="text-amber-400">Rekomendasi Tim:</strong> <span class="text-slate-200">${h.team}</span></div>` : ''}
+                ${renderCustomRowsHTML(h.customRows)}
+              </div>
+            `;
+            hydrateMediaMounts(modalEl);
+            openModal('hero-modal');
+            return;
+          }
+
+          const artCard = e.target.closest('.art-card');
+          if (artCard) {
+            const a = db.art.find(x => x.id === artCard.dataset.artId);
+            if (!a) return;
+            const modalEl = document.getElementById('art-modal-content');
+            const visual = renderMediaPlaceholder(a, 'h-64') || a.svg;
+            modalEl.innerHTML = `
+              <div class="space-y-4">
+                ${visual}
+                <div>
+                  <span class="text-xs font-bold text-amber-400 uppercase">${a.category}</span>
+                  <h3 class="text-2xl font-extrabold text-white mt-1">${a.title}</h3>
+                  <p class="text-sm italic text-sky-300 mt-2">${a.quote}</p>
+                  <p class="text-sm text-slate-300 mt-3 bg-slate-900/80 border border-slate-700 rounded-xl p-3.5">${a.trivia}</p>
+                  ${renderCustomRowsHTML(a.customRows)}
+                </div>
+              </div>
+            `;
+            hydrateMediaMounts(modalEl);
+            openModal('art-modal');
+          }
+        });
+
+        document.getElementById('confirm-yes-btn').addEventListener('click', () => {
+          if (typeof confirmCallback === 'function') confirmCallback();
+          confirmCallback = null;
+          closeModal('confirm-modal');
+        });
+      }
+
+      // ==================== INIT ====================
+      async function bootstrap() {
+        await initMediaDB();
+        loadData();
+        initEventListeners();
+        renderAll();
+      }
+      bootstrap();
+    })();
+  </script>
+</body>
+</html>
