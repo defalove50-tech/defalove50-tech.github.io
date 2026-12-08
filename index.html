@@ -20,10 +20,10 @@
     --danger:#ff5f7e;
   }
   
+  /* BACKGROUND DASAR (BIRU GELAP BERSIH) */
   html, body{ 
     height: 100%; overflow: hidden; font-family: 'Poppins', sans-serif; 
-    background: #0b0e20 url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed; 
-    background-size: cover;
+    background: #0b0e20; 
     color: var(--text); 
   }
   
@@ -35,23 +35,36 @@
   ::-webkit-scrollbar-thumb { background: rgba(255, 215, 0, 0.5); border-radius: 10px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
+  /* ===== LAYER BACKGROUND ===== */
   #bg-layer { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: transparent; }
-  #bg-layer img, #bg-layer video { width: 100%; height: 100%; object-fit: cover; display: none; }
-  #bg-layer::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.3) 100%); pointer-events: none; }
+  #bg-layer img { width: 100%; height: 100%; object-fit: cover; display: none; }
+  #bg-layer::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.6) 100%); pointer-events: none; }
   
-  #center-char-layer {
-    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-    height: 95vh; z-index: 10; pointer-events: none; 
-    display: flex; justify-content: center; align-items: flex-end;
-    transition: all 0.5s ease;
+  /* ===== CENTER IMAGE (GAMBAR BERDIRI TANPA GARIS) ===== */
+  #center-image-container {
+    position: fixed;
+    bottom: 0; /* Menempel ke dasar layar */
+    left: 50%; transform: translateX(-50%);
+    width: 80vw; height: 90vh; /* Ukuran besar untuk foto berdiri */
+    z-index: 5;
+    background: transparent; /* Hilangkan kotak latar */
+    border: none; /* Hilangkan garis kuning */
+    box-shadow: none; /* Hilangkan bayangan kotak */
+    display: flex; align-items: flex-end; justify-content: center;
+    pointer-events: none; /* Biar menu di belakang tetap bisa diklik */
   }
-  .float-anim { animation: floatChar 4s ease-in-out infinite alternate; filter: drop-shadow(0 0 40px rgba(0,0,0,0.95)); transition: opacity 0.5s ease; }
-  #center-char-layer img, #center-char-layer video { max-height: 100%; object-fit: contain; display: none; }
-  @keyframes floatChar { from { transform: translateY(0); } to { transform: translateY(-15px); } }
+  
+  #center-image-container img {
+    max-width: 100%; max-height: 100%;
+    object-fit: contain;
+    display: none;
+    filter: drop-shadow(0px 0px 20px rgba(0,0,0,0.9)); /* Bayangan menempel pada gambar */
+  }
 
+  /* ===== HEADER ===== */
   header{ 
     height: 65px; display:flex; align-items:center; justify-content:space-between; padding:0 25px; 
-    background: rgba(5, 8, 15, 0.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: rgba(5, 8, 15, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(255, 215, 0, 0.2); position: relative; z-index: 60;
   }
   .brand{display:flex;align-items:center;gap:12px;font-weight:800}
@@ -78,6 +91,7 @@
   #adminBtn{ padding:8px 16px;border-radius:8px; font-size:13px; white-space:nowrap; }
   body.admin #adminBtn{ background: linear-gradient(45deg, #ff5f7e, #d42040, #ff8fa3, #ff5f7e); background-size: 300% 300%; border-color: #ff8fa3; color:#fff; box-shadow: 0 0 15px rgba(255,95,126,0.6); }
 
+  /* ===== PANEL KIRI ===== */
   #left-panel {
     position: absolute; top: 80px; left: 20px; width: 280px;
     background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
@@ -102,6 +116,7 @@
   }
   .search-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 10px rgba(255,215,0,0.2); }
 
+  /* ===== PANEL KANAN BAWAH ===== */
   #bottom-panel {
     position: absolute; bottom: 30px; right: 30px; left: auto; width: 65%; height: 190px;
     z-index: 20; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; 
@@ -136,6 +151,7 @@
   .add-card-btn:hover { background: rgba(255,215,0,0.2); }
   .add-card-btn span { font-size: 24px; }
 
+  /* ===== MODALS ===== */
   .overlay{ position:fixed;inset:0;z-index:100; background:rgba(0,0,0,.8); backdrop-filter:blur(10px); display:none;align-items:center;justify-content:center;padding:18px; }
   .overlay.show{display:flex; animation:fadeIn 0.3s ease;}
   @keyframes fadeIn { from{opacity:0} to{opacity:1} }
@@ -201,13 +217,31 @@
   }
   .adminbar button:hover{ background:#fff; color:#000; }
 
+  /* ===== TAMPILAN HP (RAPI) ===== */
   @media (max-width: 900px) {
-    #left-panel { position: relative; top: 0; left: 0; width: 100%; margin-bottom: 15px; border-radius: 0 0 12px 12px; background: rgba(0,0,0,0.6);}
-    #bottom-panel { position: relative; bottom: 0; right: 0; left: 0; width: 100%; height: auto; padding: 0 15px; }
-    #center-char-layer { height: 50vh; opacity: 0.4; }
-    .dashboard { display: flex; flex-direction: column; height: auto; overflow-y: auto; }
-    .detail-modal { max-width: 100%; border-radius: 0;}
-    .adminbar { bottom: 0; width: 100%; border-radius: 0; max-width: 100%;}
+    html, body { overflow-y: auto; }
+    header { position: relative; }
+    
+    /* Panel Kiri pindah ke atas */
+    #left-panel { 
+      position: relative; top: 0; left: 0; width: calc(100% - 30px); margin: 15px auto; 
+      border-radius: 12px; background: rgba(0,0,0,0.6); 
+    }
+    
+    /* Gambar Tengah pindah ke bawah menu */
+    #center-image-container { 
+      position: relative; bottom: auto; left: auto; transform: none; 
+      width: 100%; height: 400px; margin: 0 auto 20px auto; 
+    }
+    
+    /* Daftar Item pindah ke bawah gambar */
+    #bottom-panel { 
+      position: relative; bottom: 0; right: 0; left: 0; width: 100%; height: auto; 
+      padding: 0 15px; margin-bottom: 80px; display: flex; flex-direction: column; align-items: center;
+    }
+    .cards-container { justify-content: flex-start; padding-bottom: 15px; width: 100%; }
+    
+    .adminbar { position: fixed; bottom: 0; width: 100%; border-radius: 0; max-width: 100%; }
   }
 </style>
 
@@ -235,7 +269,7 @@
       return true;
     } catch(e) {
       console.error("Error saving:", e);
-      alert("❌ GAGAL MENYIMPAN KE DATABASE!\n\nAlasan: " + e.message + "\n\nSolusi:\n1. Pastikan ukuran gambar/teks di bawah 1MB.\n2. Cek koneksi internet.");
+      alert("❌ GAGAL MENYIMPAN KE DATABASE!\n\nAlasan: " + e.message);
       return false;
     }
   }
@@ -254,14 +288,14 @@
 </head>
 <body>
 
+<!-- LAYER BACKGROUND -->
 <div id="bg-layer">
   <img id="bg-img" src="" alt="Background" onerror="this.style.display='none';">
-  <video id="bg-video" autoplay loop muted playsinline onerror="this.style.display='none';"></video>
 </div>
 
-<div id="center-char-layer">
-  <img id="centerCharImg" class="float-anim" src="" alt="Karakter">
-  <video id="centerCharVideo" class="float-anim" autoplay loop muted playsinline></video>
+<!-- CENTER IMAGE (GAMBAR BERDIRI) -->
+<div id="center-image-container">
+  <img id="centerImage" src="" alt="Karakter Tengah" onerror="this.style.display='none';">
 </div>
 
 <header>
@@ -327,14 +361,8 @@
       <input id="bgFileInput" type="file" accept="image/*" hidden>
       <input id="charFileInput" type="file" accept="image/*" hidden>
       
-      <!-- TOMBOL UPLOAD FOTO -->
-      <button id="changeBgBtn">🖼️ Upload BG</button>
-      <button id="changeCharBtn">🧍 Upload Karakter</button>
-      
-      <!-- TOMBOL LINK URL -->
-      <button id="changeBgUrlBtn" style="background: rgba(110, 231, 255, 0.2); border-color: #6ee7ff; color: #6ee7ff;">🔗 Link BG</button>
-      <button id="changeCharUrlBtn" style="background: rgba(110, 231, 255, 0.2); border-color: #6ee7ff; color: #6ee7ff;">🔗 Link Karakter</button>
-      
+      <button id="changeBgBtn">🖼️ Background</button>
+      <button id="changeCharBtn" style="background: rgba(110, 231, 255, 0.2); border-color: #6ee7ff; color: #6ee7ff;">🧍 Karakter Tengah</button>
       <button id="manageCatBtn">📁 Kategori</button>
       <button id="logoutBtn" style="background: #ff5f7e;">Keluar</button>
     </div>
@@ -420,10 +448,8 @@
 
 <script>
 const ADMIN_CODE  = 'DVN1357gg';
-const DEFAULT_BG = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop';
-
-// LINK GAMBAR KARAKTER DARI KAMU SUDAH DIMASUKKAN KE SINI
-const DEFAULT_CHAR = 'https://res.cloudinary.com/emtzxljo/image/upload/f_auto,q_auto/129938';
+const DEFAULT_BG = '';
+const DEFAULT_CHAR = 'https://res.cloudinary.com/emtzxljo/image/upload/f_auto,q_auto/129938'; 
 
 const DEFAULT_CATEGORIES = [
   { key:'hero',  name:'Hero',    icon:'🦸' },
@@ -438,7 +464,6 @@ const DEFAULT_CATEGORIES = [
 
 const DEFAULT_DATA = {
   _categories: DEFAULT_CATEGORIES,
-  // KARAKTER LANGSUNG MUNCUL DI SINI
   _settings: { bgUrl: DEFAULT_BG, centerChar: DEFAULT_CHAR }, 
   hero: [
     { title:'Future Princess', element:'Light', desc:'Hero legendaris dengan damage besar dan survivability tinggi.', team:'Sangat cocok dengan Gabriel atau Miya.', story:'Putri dari masa depan yang kembali menyelamatkan dunia.', img:'' },
@@ -463,9 +488,7 @@ let tempImg     = '';
 let tempGallery = []; 
 
 const bgImg         = document.getElementById('bg-img');
-const bgVideo       = document.getElementById('bg-video');
-const centerCharImg = document.getElementById('centerCharImg');
-const centerCharVid = document.getElementById('centerCharVideo');
+const centerImage   = document.getElementById('centerImage');
 
 const tabsEl        = document.getElementById('tabs');
 const cardsContainer= document.getElementById('cardsContainer');
@@ -474,11 +497,8 @@ const adminBtn      = document.getElementById('adminBtn');
 const logoutBtn     = document.getElementById('logoutBtn');
 const searchInput   = document.getElementById('searchInput');
 
-// Tombol Admin
 const changeBgBtn   = document.getElementById('changeBgBtn');
 const changeCharBtn = document.getElementById('changeCharBtn');
-const changeBgUrlBtn = document.getElementById('changeBgUrlBtn');
-const changeCharUrlBtn = document.getElementById('changeCharUrlBtn');
 const manageCatBtn  = document.getElementById('manageCatBtn');
 const bgFileInput   = document.getElementById('bgFileInput');
 const charFileInput = document.getElementById('charFileInput');
@@ -530,45 +550,81 @@ const dGallery=document.getElementById('dGallery');
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m])); }
 
 function applySettings() {
-  let bgUrl = (data._settings && data._settings.bgUrl) ? data._settings.bgUrl : DEFAULT_BG;
-  
-  if(!bgUrl || bgUrl.trim() === '' || bgUrl === 'null') {
-      bgUrl = DEFAULT_BG;
-  }
-
-  if (bgUrl.match(/\.(mp4|webm|ogg)$/i)) {
-    bgImg.style.display = 'none';
-    bgVideo.style.display = 'block';
-    bgVideo.src = bgUrl;
-    bgVideo.load();
-    bgVideo.play().catch(e => console.log("Video tidak bisa autoplay:", e));
-  } else {
-    bgVideo.style.display = 'none';
-    bgVideo.pause();
+  // 1. Background
+  let bgUrl = (data._settings && data._settings.bgUrl) ? data._settings.bgUrl : '';
+  if(bgUrl && bgUrl.trim() !== '' && bgUrl !== 'null') {
     bgImg.style.display = 'block';
     bgImg.src = bgUrl;
+  } else {
+    bgImg.style.display = 'none';
   }
 
-  const charUrl = (data._settings && data._settings.centerChar) ? data._settings.centerChar : '';
-  if (charUrl) {
-    if (charUrl.match(/\.(mp4|webm|ogg)$/i)) {
-      centerCharImg.style.display = 'none';
-      centerCharVid.style.display = 'block';
-      centerCharVid.src = charUrl;
-      centerCharVid.load();
-      centerCharVid.play().catch(e => console.log("Video tidak bisa autoplay:", e));
-    } else {
-      centerCharVid.style.display = 'none';
-      centerCharVid.pause();
-      centerCharImg.style.display = 'block';
-      centerCharImg.src = charUrl;
-    }
+  // 2. Karakter Tengah
+  let charUrl = (data._settings && data._settings.centerChar) ? data._settings.centerChar : '';
+  if(charUrl && charUrl.trim() !== '' && charUrl !== 'null') {
+    centerImage.style.display = 'block';
+    centerImage.src = charUrl;
   } else {
-    centerCharImg.style.display = 'none';
-    centerCharVid.style.display = 'none';
+    centerImage.style.display = 'none';
   }
 }
 
+// ================= ADMIN BACKGROUND =================
+function compressBgImage(file, maxW = 1200, quality = 0.5) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = ev => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        const scale = Math.min(1, maxW / Math.max(w, h));
+        w = Math.round(w * scale); h = Math.round(h * scale);
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(cv.toDataURL('image/jpeg', quality));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+changeBgBtn.onclick = () => {
+  const pilihan = confirm("Klik OK untuk UPLOAD FOTO Background.\nKlik Batal untuk memasukkan LINK URL.");
+  if(pilihan) bgFileInput.click();
+  else {
+    const url = prompt("Masukkan Link URL Background (jpg/png):");
+    if(url) {
+      if(!data._settings) data._settings = {};
+      data._settings.bgUrl = url;
+      applySettings();
+      window.saveToCloud(data).then(success => {
+        if(success) alert("✅ Background URL berhasil dipasang!");
+      });
+    }
+  }
+};
+
+bgFileInput.onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    changeBgBtn.textContent = '⏳...'; changeBgBtn.disabled = true;
+    const base64Img = await compressBgImage(file, 1000, 0.5);
+    if (!data._settings) data._settings = {};
+    data._settings.bgUrl = base64Img;
+    applySettings(); 
+    const success = await window.saveToCloud(data);
+    if(success) alert("✅ Background berhasil diganti!");
+    else applySettings(); 
+  } catch (err) { alert("Gagal memproses gambar."); } 
+  finally { changeBgBtn.textContent = '🖼️ Background'; changeBgBtn.disabled = false; bgFileInput.value = ''; }
+};
+
+// ================= ADMIN KARAKTER TENGAH =================
 function removeBackground(base64Image, type) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -598,89 +654,21 @@ function removeBackground(base64Image, type) {
   });
 }
 
-function compressBgImage(file, maxW = 1200, quality = 0.5) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = reject;
-    reader.onload = ev => {
-      const img = new Image();
-      img.onerror = reject;
-      img.onload = () => {
-        let w = img.width, h = img.height;
-        const scale = Math.min(1, maxW / Math.max(w, h));
-        w = Math.round(w * scale); h = Math.round(h * scale);
-        const cv = document.createElement('canvas');
-        cv.width = w; cv.height = h;
-        cv.getContext('2d').drawImage(img, 0, 0, w, h);
-        resolve(cv.toDataURL('image/jpeg', quality));
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-function compressImage(file, maxSize = 600, quality = 0.6){
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = reject;
-    reader.onload = ev => {
-      const img = new Image();
-      img.onerror = reject;
-      img.onload = () => {
-        let w = img.width, h = img.height;
-        const scale = Math.min(1, maxSize / Math.max(w, h));
-        w = Math.round(w * scale); h = Math.round(h * scale);
-        const cv = document.createElement('canvas');
-        cv.width = w; cv.height = h;
-        const ctx = cv.getContext('2d');
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
-        resolve(cv.toDataURL('image/jpeg', quality));
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-// ================= FITUR GANTI BACKGROUND & KARAKTER =================
-
-// 1. UPLOAD BG DARI GALERI
-changeBgBtn.onclick = () => bgFileInput.click();
-
-bgFileInput.onchange = async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  try {
-    changeBgBtn.textContent = '⏳...'; changeBgBtn.disabled = true;
-    const base64Img = await compressBgImage(file, 1000, 0.5);
-    
-    if (!data._settings) data._settings = {};
-    data._settings.bgUrl = base64Img;
-    applySettings(); 
-    
-    const success = await window.saveToCloud(data);
-    if(success) alert("✅ Background Foto berhasil diganti!");
-    else applySettings(); 
-    
-  } catch (err) { alert("Gagal memproses gambar."); } 
-  finally { changeBgBtn.textContent = '🖼️ Upload BG'; changeBgBtn.disabled = false; bgFileInput.value = ''; }
-};
-
-// 2. GANTI BG VIA LINK URL
-changeBgUrlBtn.onclick = async () => {
-  const url = prompt("Masukkan Link URL Background (harus berakhiran .jpg / .png / .mp4):\n\nContoh: https://situs.com/gambar.jpg");
-  if(url && url.trim() !== '') {
-    if (!data._settings) data._settings = {};
-    data._settings.bgUrl = url.trim();
-    applySettings();
-    const success = await window.saveToCloud(data);
-    if(success) alert("✅ Background URL berhasil dipasang!");
+changeCharBtn.onclick = () => {
+  const pilihan = confirm("Klik OK untuk UPLOAD FOTO Karakter.\nKlik Batal untuk memasukkan LINK URL.");
+  if(pilihan) charFileInput.click();
+  else {
+    const url = prompt("Masukkan Link URL Karakter:");
+    if(url) {
+      if(!data._settings) data._settings = {};
+      data._settings.centerChar = url;
+      applySettings();
+      window.saveToCloud(data).then(success => {
+        if(success) alert("✅ Karakter URL berhasil dipasang!");
+      });
+    }
   }
 };
-
-// 3. UPLOAD KARAKTER DARI GALERI
-changeCharBtn.onclick = () => charFileInput.click();
 
 charFileInput.onchange = async (e) => {
   const file = e.target.files[0];
@@ -694,7 +682,7 @@ charFileInput.onchange = async (e) => {
     reader.onload = async (event) => {
       let base64Result = event.target.result;
       
-      const bgChoice = prompt("Apakah foto ini memiliki background yang ingin dihapus?\n- Ketik 'putih' (untuk foto Future Princess)\n- Ketik 'hijau' (untuk green screen)\n- Kosongkan jika tidak ingin dihapus", "putih");
+      const bgChoice = prompt("Hapus background gambar?\n- Ketik 'putih' (untuk foto Future Princess)\n- Ketik 'hijau' (untuk green screen)\n- Kosongkan jika tidak ingin dihapus", "putih");
       
       if(bgChoice) {
         const choice = bgChoice.toLowerCase().trim();
@@ -728,29 +716,40 @@ charFileInput.onchange = async (e) => {
           if(success) alert("✅ Karakter berhasil diganti!");
           else applySettings(); 
           
-          changeCharBtn.textContent = '🧍 Upload Karakter'; changeCharBtn.disabled = false; charFileInput.value = '';
+          changeCharBtn.textContent = '🧍 Karakter Tengah'; changeCharBtn.disabled = false; charFileInput.value = '';
       };
       img.src = base64Result;
     };
   } catch (err) { 
     alert("Gagal memproses gambar."); 
-    changeCharBtn.textContent = '🧍 Upload Karakter'; changeCharBtn.disabled = false; 
+    changeCharBtn.textContent = '🧍 Karakter Tengah'; changeCharBtn.disabled = false; 
   } 
 };
 
-// 4. GANTI KARAKTER VIA LINK URL
-changeCharUrlBtn.onclick = async () => {
-  const url = prompt("Masukkan Link URL Karakter (disarankan .png transparan atau .mp4):\n\nContoh: https://situs.com/karakter.png");
-  if(url && url.trim() !== '') {
-    if (!data._settings) data._settings = {};
-    data._settings.centerChar = url.trim();
-    applySettings();
-    const success = await window.saveToCloud(data);
-    if(success) alert("✅ Karakter URL berhasil dipasang!");
-  }
-};
-
 // ================= FUNGSI LAINNYA =================
+function compressImage(file, maxSize = 600, quality = 0.6){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = ev => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        const scale = Math.min(1, maxSize / Math.max(w, h));
+        w = Math.round(w * scale); h = Math.round(h * scale);
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+        resolve(cv.toDataURL('image/jpeg', quality));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 manageCatBtn.onclick = () => { renderCatList(); catEditorOverlay.classList.add('show'); };
 
 function renderCatList() {
@@ -832,12 +831,6 @@ function renderTabs(){
     b.onclick = () => {
       activeCat = c.key; searchQuery = ''; searchInput.value = '';
       renderTabs(); renderContent(); 
-      
-      const defaultChar = data._settings && data._settings.centerChar ? data._settings.centerChar : '';
-      if(defaultChar) {
-         centerCharImg.src = defaultChar;
-         centerCharImg.style.display = 'block';
-      }
     };
     tabsEl.appendChild(b);
   });
@@ -909,11 +902,6 @@ function makeCard(item, index, catKey, showBadge){
   el.appendChild(thumb); el.appendChild(info);
 
   el.onclick = () => {
-    if(catKey === 'hero' && item.img) {
-      centerCharImg.src = item.img;
-      centerCharVid.style.display = 'none';
-      centerCharImg.style.display = 'block'; 
-    }
     showDetail(item);
   };
 
@@ -1098,11 +1086,11 @@ window.addEventListener('firebaseLoaded', async () => {
       if(!data._categories) data._categories = DEFAULT_CATEGORIES;
       
       if(!data._settings) data._settings = { bgUrl: DEFAULT_BG, centerChar: DEFAULT_CHAR };
-      if(!data._settings.bgUrl || data._settings.bgUrl === 'null') {
-          data._settings.bgUrl = DEFAULT_BG;
+      
+      if(!data._settings.bgUrl || data._settings.bgUrl.includes('photo-1542751371')) {
+          data._settings.bgUrl = ''; 
       }
-      // JIKA KARAKTER BELUM ADA DI DATABASE, PAKAI LINK DARI KAMU
-      if(!data._settings.centerChar || data._settings.centerChar === 'null') {
+      if(!data._settings.centerChar) {
           data._settings.centerChar = DEFAULT_CHAR;
       }
       
