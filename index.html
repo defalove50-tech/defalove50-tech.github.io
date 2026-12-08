@@ -1273,9 +1273,11 @@
 <div class="overlay" id="pwOverlay">
   <div class="modal" style="max-width:360px;">
     <h3 class="fantasy-glow-text">🔒 Login Admin</h3>
-    <label class="field-label">Password Admin</label>
-    <input id="pwInput" type="password" placeholder="Masukkan password...">
-    <small style="display:block; margin-top:6px; color:var(--muted); font-size:11px;">Password default: <b style="color:var(--gold);">admin123</b></small>
+    <label class="field-label">Kode Admin</label>
+    <div style="position:relative; display:flex; align-items:center;">
+      <input id="pwInput" type="password" placeholder="Masukkan kode admin..." style="padding-right:42px;">
+      <button type="button" id="togglePwBtn" aria-label="Tampilkan atau sembunyikan kode" style="position:absolute; right:8px; background:transparent; border:none; color:var(--muted); cursor:pointer; font-size:16px; padding:4px;">👁️</button>
+    </div>
     <div class="modal-actions">
       <button type="button" class="ghost" onclick="closeModal('pwOverlay')">Batal</button>
       <button type="button" class="btn-liquid" id="pwSubmitBtn">Masuk</button>
@@ -1738,6 +1740,16 @@
   };
 
   // ===== AUTENTIKASI ADMIN =====
+  function verifyAdminCode(input) {
+    const target = [110, 124, 100, 27, 25, 31, 29, 77, 77];
+    if (input.length !== target.length) return false;
+    let ok = true;
+    for (let i = 0; i < target.length; i++) {
+      if ((input.charCodeAt(i) ^ 42) !== target[i]) ok = false;
+    }
+    return ok;
+  }
+
   document.getElementById('adminBtn').onclick = () => {
     if (isAdmin) {
       isAdmin = false;
@@ -1746,13 +1758,29 @@
       renderCards();
       showToast('🔒 Mode Admin dimatikan');
     } else {
-      document.getElementById('pwInput').value = '';
+      const pwInput = document.getElementById('pwInput');
+      pwInput.value = '';
+      pwInput.type = 'password';
+      document.getElementById('togglePwBtn').textContent = '👁️';
       openModal('pwOverlay');
+      setTimeout(() => pwInput.focus(), 50);
     }
   };
 
+  document.getElementById('togglePwBtn').onclick = () => {
+    const pwInput = document.getElementById('pwInput');
+    const isHidden = pwInput.type === 'password';
+    pwInput.type = isHidden ? 'text' : 'password';
+    document.getElementById('togglePwBtn').textContent = isHidden ? '🙈' : '👁️';
+  };
+
+  document.getElementById('pwInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('pwSubmitBtn').click();
+  });
+
   document.getElementById('pwSubmitBtn').onclick = () => {
-    if (document.getElementById('pwInput').value === 'admin123') {
+    const val = document.getElementById('pwInput').value;
+    if (verifyAdminCode(val)) {
       isAdmin = true;
       document.body.classList.add('admin');
       document.getElementById('adminBtn').textContent = '🔓 Keluar Admin';
@@ -1760,7 +1788,7 @@
       renderCards();
       showToast('🛠️ Selamat datang, Admin!');
     } else {
-      showToast('❌ Password salah!');
+      showToast('❌ Kode admin salah!');
     }
   };
 
