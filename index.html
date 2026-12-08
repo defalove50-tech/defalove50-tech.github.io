@@ -128,7 +128,6 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-  // KONFIGURASI FIREBASE MILIKMU
   const firebaseConfig = {
     apiKey: "AIzaSyBQF43sUbMbuvvAUYe8i3ZBH2QVtAQsPC0",
     authDomain: "dvann-bb860.firebaseapp.com",
@@ -166,6 +165,10 @@
       return null;
     }
   }
+
+  // Fungsi untuk memberitahu script utama bahwa Firebase siap
+  window.firebaseReady = true;
+  window.dispatchEvent(new Event('firebaseLoaded'));
 </script>
 </head>
 <body>
@@ -273,7 +276,6 @@
 </div>
 
 <script>
-// KONFIGURASI & DATA DEFAULT
 const ADMIN_CODE  = 'DVN1357gg';
 
 const CATS = [
@@ -299,7 +301,8 @@ const DEFAULT_DATA = {
   info: [ { title:'Tentang Guardian Tales', desc:'Guardian Tales adalah Action RPG pixel-art dengan cerita seru, puzzle, dan mode PvP.', img:'' } ]
 };
 
-let data        = null; 
+// LANGSUNG TAMPILKAN DATA DEFAULT (ANTI LOADING)
+let data        = JSON.parse(JSON.stringify(DEFAULT_DATA)); 
 let isAdmin     = sessionStorage.getItem('gtAdmin') === '1';
 let activeCat   = 'hero';
 let searchQuery = '';
@@ -414,7 +417,6 @@ function renderTabs(){
 
 function renderContent(){
   contentEl.innerHTML = '';
-  if(!data) return;
 
   if(searchQuery) { renderSearchResults(); return; }
 
@@ -494,8 +496,8 @@ function makeCard(item, index, catKey, showBadge){
       e.stopPropagation();
       if(confirm('Hapus item "' + (item.title || '') + '" ?')){
         data[catKey].splice(index, 1);
-        const success = await window.saveToCloud(data);
-        if(success) renderContent(); 
+        renderContent(); // Update layar langsung
+        if(window.saveToCloud) await window.saveToCloud(data); // Simpan ke cloud di belakang layar
       }
     };
     acts.appendChild(ed); acts.appendChild(del); el.appendChild(acts);
@@ -536,20 +538,20 @@ btnSave.onclick = async () => {
   const title = fTitle.value.trim(); const desc = fDesc.value.trim();
   if(!title){ alert('Judul tidak boleh kosong.'); fTitle.focus(); return; }
 
-  btnSave.textContent = '⏳ Menyimpan...'; btnSave.disabled = true;
-
   const item = { title, desc, img: tempImg };
   if(editCat === 'hero'){ item.element = fElement.value; item.team = fTeam.value.trim(); item.story = fStory.value.trim(); }
 
   if(editIndex === null) data[editCat].push(item);
   else data[editCat][editIndex] = item;
 
-  const success = await window.saveToCloud(data); 
+  closeEditor(); 
+  renderContent(); // Tampilkan langsung di layar!
 
-  btnSave.textContent = 'Simpan'; btnSave.disabled = false;
-
-  if(success){
-    closeEditor(); renderContent(); 
+  if(window.saveToCloud) {
+    const success = await window.saveToCloud(data);
+    if(!success) alert("⚠️ Data tampil di layar, tapi gagal tersimpan ke internet. Cek koneksi atau aturan database Firebase.");
+  } else {
+    alert("⚠️ Firebase belum siap. Data hanya tersimpan sementara di HP ini.");
   }
 };
 
@@ -597,23 +599,29 @@ document.addEventListener('keydown', e => {
   }
 });
 
-async function init(){
-  updateAdminUI();
-  renderTabs();
-  contentEl.innerHTML = '<div class="empty">⏳ Menghubungkan ke server Cloud (Firebase)...</div>';
+// --- JALANKAN WEB LANGSUNG ---
+// 1. Tampilkan data default secara instan
+updateAdminUI();
+renderTabs();
+renderContent();
 
-  let cloudData = await window.loadFromCloud();
-
-  if(cloudData){
-    data = cloudData; 
-  } else {
-    data = JSON.parse(JSON.stringify(DEFAULT_DATA));
-    await window.saveToCloud(data);
+// 2. Di belakang layar, coba ambil data dari Firebase
+window.addEventListener('firebaseLoaded', async () => {
+  try {
+    const cloudData = await window.loadFromCloud();
+    if (cloudData) {
+      data = cloudData; // Jika ada data di Firebase, ganti data di layar
+      renderContent();
+      console.log("✅ Data berhasil dimuat dari Firebase Cloud.");
+    } else {
+      // Jika Firebase kosong, simpan data default ke Firebase
+      await window.saveToCloud(data);
+      console.log("☁️ Database kosong, data awal berhasil diunggah.");
+    }
+  } catch(e) {
+    console.warn("⚠️ Gagal sinkronisasi dengan Firebase. Web tetap berjalan menggunakan data lokal.");
   }
-  renderContent();
-}
-
-init(); 
+});
 </script>
 </body>
 </html>
