@@ -33,7 +33,7 @@
   ::-webkit-scrollbar-thumb { background: rgba(255, 215, 0, 0.5); border-radius: 10px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
-  /* ===== ANIMASI LIQUID GLASS ===== */
+  /* ===== ANIMASI LIQUID GLASS (LEBIH JERNIH) ===== */
   @keyframes liquidMove {
     0% { transform: translate(0%, 0%) scale(1); }
     50% { transform: translate(20%, 10%) scale(1.2); }
@@ -41,11 +41,14 @@
   }
 
   .glass-panel {
-    background: rgba(15, 20, 40, 0.4);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    /* Latar dibuat sangat transparan agar tembus pandang */
+    background: rgba(10, 15, 30, 0.2); 
+    /* Blur sedikit dikurangi agar gambar background terlihat jelas */
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    /* Garis tepi putih tipis transparan sebagai batas kaca */
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.1);
     position: relative;
     overflow: hidden;
     border-radius: 12px;
@@ -57,7 +60,7 @@
     position: absolute;
     top: -50%; left: -50%;
     width: 200%; height: 200%;
-    background: radial-gradient(circle at center, rgba(255, 215, 0, 0.15) 0%, transparent 60%);
+    background: radial-gradient(circle at center, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
     animation: liquidMove 8s infinite alternate ease-in-out;
     z-index: -1;
     pointer-events: none;
@@ -68,11 +71,11 @@
   #bg-layer img { width: 100%; height: 100%; object-fit: cover; display: none; }
   #bg-layer::after { 
     content: ''; position: absolute; inset: 0; 
-    background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.7) 100%); 
+    background: linear-gradient(to right, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.5) 100%); 
     pointer-events: none; 
   }
   
-  /* ===== CENTER IMAGE (GAMBAR BERDIRI TANPA GARIS) ===== */
+  /* ===== CENTER IMAGE (GAMBAR BERDIRI) ===== */
   #center-image-container {
     position: fixed;
     bottom: 0; 
@@ -80,7 +83,7 @@
     width: 80vw; height: 90vh; 
     z-index: 5;
     background: transparent; 
-    border: none; /* Hilangkan garis */
+    border: none; 
     box-shadow: none;
     display: flex; align-items: flex-end; justify-content: center;
     pointer-events: none; 
@@ -96,7 +99,7 @@
   /* ===== HEADER ===== */
   header{ 
     height: 65px; display:flex; align-items:center; justify-content:space-between; padding:0 25px; 
-    background: rgba(5, 8, 15, 0.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: rgba(5, 8, 15, 0.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1); position: relative; z-index: 60;
   }
   .brand{display:flex;align-items:center;gap:12px;font-weight:800}
@@ -128,23 +131,24 @@
     position: absolute; top: 80px; left: 20px; width: 280px;
     z-index: 20; display: flex; flex-direction: column; gap: 15px; padding: 15px;
   }
-  .panel-header { font-size: 16px; color: var(--gold); display: flex; align-items: center; gap: 8px; font-weight: 800; }
+  .panel-header { font-size: 16px; color: var(--gold); display: flex; align-items: center; gap: 8px; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
   
   nav#tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .tab { 
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--muted);
+    background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: var(--muted);
     padding: 8px; border-radius: 6px; cursor: pointer; font-size: 11.5px; font-weight: 600;
     display: flex; align-items: center; justify-content: center; gap: 5px; transition: 0.3s;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
   }
   .tab:hover { background: rgba(255,215,0,0.15); color: #fff; border-color: rgba(255,215,0,0.3); }
   .tab.active { background: linear-gradient(135deg, rgba(255,215,0,0.3), rgba(255,215,0,0.1)); color: var(--gold); border-color: var(--gold); box-shadow: 0 0 15px rgba(255,215,0,0.3); }
 
   .search-wrap input {
     width: 100%; padding: 10px 12px; border-radius: 6px;
-    background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);
     color: #fff; font-family: inherit; outline: none; transition: 0.3s; font-size: 12px;
   }
-  .search-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 10px rgba(255,215,0,0.2); }
+  .search-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 10px rgba(255,215,0,0.2); background: rgba(0,0,0,0.6);}
 
   /* ===== PANEL KANAN BAWAH ===== */
   #bottom-panel {
@@ -163,36 +167,37 @@
   
   .item-card {
     flex: 0 0 110px; 
-    background: rgba(15, 20, 40, 0.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    /* KARTU HERO LEBIH JERNIH */
+    background: rgba(10, 15, 30, 0.3); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; overflow: hidden;
-    cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
     display: flex; flex-direction: column; position: relative;
   }
   .item-card:hover { transform: translateY(-5px); border-color: rgba(255,215,0,0.6); box-shadow: 0 8px 20px rgba(255,215,0,0.3); }
   .item-thumb { width: 100%; aspect-ratio: 1; background: #131a3d; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.1);}
   .item-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .item-info { padding: 8px; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center;}
+  .item-info { padding: 8px; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center; background: rgba(0,0,0,0.4);}
   .item-info h4 { font-size: 11px; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px;}
 
   .add-card-btn {
-    flex: 0 0 110px; border: 2px dashed rgba(255, 215, 0, 0.4); background: rgba(255,215,0,0.05);
+    flex: 0 0 110px; border: 2px dashed rgba(255, 215, 0, 0.4); background: rgba(10, 15, 30, 0.3);
     border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
     color: var(--gold); cursor: pointer; transition: 0.3s; font-weight: bold; font-size: 11px;
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   }
   .add-card-btn:hover { background: rgba(255,215,0,0.15); border-color: var(--gold); }
   .add-card-btn span { font-size: 24px; }
 
-  /* ===== MODALS ===== */
-  .overlay{ position:fixed;inset:0;z-index:100; background:rgba(0,0,0,.8); backdrop-filter:blur(10px); display:none;align-items:center;justify-content:center;padding:18px; }
+  /* ===== MODALS (LEBIH JERNIH) ===== */
+  .overlay{ position:fixed;inset:0;z-index:100; background:rgba(0,0,0,.6); backdrop-filter:blur(8px); display:none;align-items:center;justify-content:center;padding:18px; }
   .overlay.show{display:flex; animation:fadeIn 0.3s ease;}
   @keyframes fadeIn { from{opacity:0} to{opacity:1} }
   
   .modal{ 
     width:100%;max-width:480px;max-height:90vh;overflow-y:auto; 
-    background: rgba(12, 18, 35, 0.95); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
-    border:1px solid rgba(255, 215, 0, 0.3); border-radius:16px;padding:20px; 
-    box-shadow:0 20px 50px rgba(0,0,0,.9); 
+    background: rgba(15, 22, 45, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border:1px solid rgba(255, 255, 255, 0.2); border-radius:16px;padding:20px; 
+    box-shadow:0 20px 50px rgba(0,0,0,.7); 
     animation:popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); position: relative;
   }
   @keyframes popIn { from { transform:translateY(30px) scale(0.95); opacity:0; } to { transform:translateY(0) scale(1); opacity:1; } }
@@ -200,7 +205,7 @@
   .modal h3{font-size:18px;margin-bottom:15px;color:var(--gold); border-bottom: 1px solid rgba(255,215,0,0.2); padding-bottom: 10px;}
   .modal label{display:block;font-size:12px;font-weight:600;color:var(--gold);margin:12px 0 6px;}
   .modal input, .modal textarea, .modal select{ 
-    width:100%;padding:10px;border-radius:6px; background:rgba(0,0,0,.6); 
+    width:100%;padding:10px;border-radius:6px; background:rgba(0,0,0,.5); 
     border:1px solid rgba(255,255,255,.2); color:#fff;font-family:inherit; outline:none; transition:.3s; font-size:13px;
   }
   .modal input:focus,.modal textarea:focus{border-color:var(--gold);}
@@ -222,15 +227,15 @@
   .ghost{background:rgba(255,255,255,.1);color:#fff;}
   .ghost:hover{background:rgba(255,255,255,.2)}
 
-  .detail-modal { max-width: 600px; padding: 0; overflow: hidden; display: flex; flex-direction: column;}
+  .detail-modal { max-width: 600px; padding: 0; overflow: hidden; display: flex; flex-direction: column; background: rgba(15, 22, 45, 0.9);}
   .detail-header-img { width: 100%; height: 200px; background: #000; position: relative; }
   .detail-header-img img { width: 100%; height: 100%; object-fit: cover; }
-  .detail-header-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,18,35,1), transparent); }
+  .detail-header-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,22,45,1), transparent); }
   .detail-header-text { position: absolute; bottom: 15px; left: 20px; z-index: 2; }
   .detail-header-text h2 { font-size: 24px; color: #fff; text-shadow: 0 3px 10px #000; margin-bottom: 5px;}
   .detail-body { padding: 20px; overflow-y: auto; }
   .section-title { font-size: 12px; color: var(--cyan); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-weight: 700;}
-  .section-text { font-size: 13px; line-height: 1.5; background: rgba(0,0,0,0.4); padding: 12px; border-radius: 6px; border-left: 3px solid var(--gold); margin-bottom: 15px; }
+  .section-text { font-size: 13px; line-height: 1.5; background: rgba(0,0,0,0.3); padding: 12px; border-radius: 6px; border-left: 3px solid var(--gold); margin-bottom: 15px; }
   .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px; }
   .gallery-grid img { width: 100%; height: 80px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1);}
   .gallery-grid img:hover { border-color: var(--gold); transform: scale(1.05); }
@@ -337,7 +342,7 @@
   </div>
 </header>
 
-<!-- PANEL KIRI (GLASS) -->
+<!-- PANEL KIRI (GLASS JERNIH) -->
 <div id="left-panel" class="glass-panel">
   <div class="panel-header fantasy-glow-text">⚙️ PILIHAN</div>
   <nav id="tabs"></nav>
@@ -479,7 +484,6 @@
 <script>
 const ADMIN_CODE  = 'DVN1357gg';
 
-// FOTO YANG KAMU KIRIM UNTUK BACKGROUND DAN KARAKTER
 const DEFAULT_BG = 'https://res.cloudinary.com/emtzxljo/image/upload/f_auto,q_auto/129938';
 const DEFAULT_CHAR = 'https://res.cloudinary.com/emtzxljo/image/upload/f_auto,q_auto/129938'; 
 
