@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guardian Tales ID - Ensiklopedia & Portal Heavenhold</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            pixel: ['"Press Start 2P"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 12%, rgba(245, 158, 11, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.08) 0%, transparent 40%);
+    }
+    .rpg-panel {
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+      border: 2px solid #334155;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .rpg-panel-hover:hover {
+      border-color: rgba(245, 158, 11, 0.6);
+      transform: translateY(-2px);
+    }
+    .rpg-gold-border {
+      border: 2px solid #f59e0b;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.2);
+    }
+    .pixel-badge {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+    }
+    button, select, [role="button"], .clickable-card {
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #0f172a;
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+    }
+    /* Modal visibility & pointer-events safety */
+    .modal-overlay {
+      display: none;
+      pointer-events: none;
+    }
+    .modal-overlay.active {
+      display: flex;
+      pointer-events: auto;
+    }
+    .decorative-layer {
+      pointer-events: none;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Header & Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/90 border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div id="brand-logo" class="flex items-center gap-3 clickable-card">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 shadow-lg shadow-amber-500/20 shrink-0">
+            <div class="w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center">
+              <svg class="w-6 h-6 text-amber-400 decorative-layer" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14.5 2L22 9.5L19.5 12L17 9.5L11.5 15L14 17.5L12.5 19L9 15.5L5.5 19L4 17.5L7.5 14L4 10.5L5.5 9L8 11.5L13.5 6L11 3.5L14.5 2Z"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h1 class="font-pixel text-xs sm:text-sm text-amber-400 tracking-wider">GUARDIAN TALES ID</h1>
+            <p class="text-xs text-slate-400 font-medium">Ensiklopedia & Portal Heavenhold</p>
+          </div>
+        </div>
+
+        <!-- Admin Controls -->
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-admin-login" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 transition flex items-center gap-1.5">
+            <span>🔒</span> Login Admin
+          </button>
+          <div id="admin-active-controls" class="hidden items-center gap-2">
+            <span class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              🛡️ ADMIN AKTIF
+            </span>
+            <button type="button" id="btn-admin-logout" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 transition">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Bar (7 Built-in + Dynamic Custom Slots + Add Slot Button for Admin) -->
+      <nav id="main-nav" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar"></nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Admin Toolbar -->
+    <div id="admin-toolbar" class="hidden rpg-panel rpg-gold-border rounded-2xl p-4 flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xl">🛠️</span>
+        <div>
+          <h3 class="text-sm font-bold text-amber-400">Panel Kontrol Admin</h3>
+          <p class="text-xs text-slate-400">Mendukung upload foto/video (IndexedDB) & penambahan Slot Info dinamis.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="btn-admin-add" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow-lg shadow-amber-500/20">
+          + Tambah Data (<span id="current-tab-label">Hero</span>)
+        </button>
+        <button type="button" id="btn-add-slot-toolbar" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition">
+          ➕ Tambah Slot Info
+        </button>
+        <button type="button" id="btn-export-json" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 transition">
+          📤 Export JSON
+        </button>
+        <label class="px-3 py-2 rounded-xl text-xs font-bold bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 transition cursor-pointer">
+          📥 Import JSON
+          <input type="file" id="import-json-input" accept=".json" class="hidden" />
+        </label>
+        <button type="button" id="btn-reset-default" class="px-3 py-2 rounded-xl text-xs font-bold bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 transition">
+          🔄 Reset Default
+        </button>
+      </div>
+    </div>
+
+    <!-- 1. TAB HERO -->
+    <section id="tab-hero" class="tab-section space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">DATABASE HERO</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Daftar Hero Guardian Tales</h2>
+          <p class="text-sm text-slate-400 mt-1">Klik kartu hero untuk melihat detail statistik, skill, Exwp, lore, media, dan rekomendasi tim.</p>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2 text-center self-start lg:self-auto">
+          <div class="text-amber-400 font-bold text-lg" id="hero-count-display">0</div>
+          <div class="text-xs text-slate-400">Hero Ditampilkan</div>
+        </div>
+      </div>
+
+      <!-- Filter Hero -->
+      <div class="rpg-panel rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Cari Nama Hero</label>
+          <input type="text" id="hero-search" placeholder="Kamael, Eunha, Knight..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Elemen</label>
+          <select id="hero-element" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="ALL">Semua Elemen</option>
+            <option value="Api">🔥 Api</option>
+            <option value="Air">💧 Air</option>
+            <option value="Tanah">🌿 Tanah</option>
+            <option value="Cahaya">✨ Cahaya</option>
+            <option value="Gelap">🌙 Gelap</option>
+            <option value="Dasar">🛡️ Dasar</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Role</label>
+          <select id="hero-role" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="ALL">Semua Role</option>
+            <option value="Tanker">Tanker</option>
+            <option value="Warrior">Warrior</option>
+            <option value="Range">Range</option>
+            <option value="Support">Support</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Tier Meta</label>
+          <select id="hero-tier" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="ALL">Semua Tier</option>
+            <option value="S+">Tier S+</option>
+            <option value="S">Tier S</option>
+            <option value="A">Tier A</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="hero-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 2. TAB EXWP -->
+    <section id="tab-exwp" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6">
+        <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">EXCLUSIVE WEAPON</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Senjata Eksklusif (Exwp)</h2>
+        <p class="text-sm text-slate-400 mt-1">Senjata khusus yang membuka efek pasif unik dan Weapon Skill khas saat dipakai oleh hero pemiliknya.</p>
+      </div>
+
+      <div class="rpg-panel rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Cari Senjata / Pemilik</label>
+          <input type="text" id="exwp-search" placeholder="Equinox, Libera, Eunha..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Tipe Senjata</label>
+          <select id="exwp-type" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="ALL">Semua Tipe</option>
+            <option value="Staff">Staff</option>
+            <option value="One-handed Sword">One-handed Sword</option>
+            <option value="Two-handed Sword">Two-handed Sword</option>
+            <option value="Bow">Bow</option>
+            <option value="Basket">Basket</option>
+            <option value="Gauntlet">Gauntlet</option>
+            <option value="Claw">Claw</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Elemen</label>
+          <select id="exwp-element" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="ALL">Semua Elemen</option>
+            <option value="Api">🔥 Api</option>
+            <option value="Air">💧 Air</option>
+            <option value="Tanah">🌿 Tanah</option>
+            <option value="Cahaya">✨ Cahaya</option>
+            <option value="Gelap">🌙 Gelap</option>
+            <option value="Dasar">🛡️ Dasar</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="exwp-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 3. TAB RAID -->
+    <section id="tab-raid" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6">
+        <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">GUILD RAID</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Panduan Bos & Tim Guild Raid</h2>
+        <p class="text-sm text-slate-400 mt-1">Daftar bos Guild Raid, kelemahan elemen, komposisi tim terbaik per elemen (termasuk tim Dasar), serta tips rotasi skill.</p>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-bold text-white mb-3">👹 Daftar Bos Raid & Kelemahan</h3>
+        <div id="raid-boss-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-bold text-white mb-3">🛡️ Rekomendasi Komposisi Tim per Elemen</h3>
+        <div id="raid-team-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 4. TAB GUILD -->
+    <section id="tab-guild" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6">
+        <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">FITUR GUILD</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Panduan Guild & Rekrutmen</h2>
+        <p class="text-sm text-slate-400 mt-1">Informasi lengkap Guild Raid, Meteor Excavation, Guild Conquest, Guild Castle, serta tips memilih guild.</p>
+      </div>
+      <div id="guild-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 5. TAB EVENT -->
+    <section id="tab-event" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6">
+        <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">KALENDER EVENT</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Jadwal & Tipe Event Guardian Tales</h2>
+        <p class="text-sm text-slate-400 mt-1">Pantau rotasi event Roadmap, Giant Gachapon, Bingo Board, Guardian Pass, Event Rift, dan Co-op Expedition.</p>
+      </div>
+      <div id="event-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 6. TAB ART GT -->
+    <section id="tab-art" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">GALERI PIKSEL & LORE</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Art GT: Galeri Ilustrasi & Video</h2>
+          <p class="text-sm text-slate-400 mt-1">Klik karya untuk membuka preview lightbox besar beserta deskripsi artist.</p>
+        </div>
+        <div id="art-filters" class="flex flex-wrap gap-1.5">
+          <button type="button" data-artcat="ALL" class="art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">Semua</button>
+          <button type="button" data-artcat="Hero Illustration" class="art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Hero Illustration</button>
+          <button type="button" data-artcat="Pixel Sprite" class="art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Pixel Sprite</button>
+          <button type="button" data-artcat="Heavenhold & Lore Art" class="art-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Heavenhold & Lore</button>
+        </div>
+      </div>
+      <div id="art-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 7. TAB INFO GT -->
+    <section id="tab-info" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="pixel-badge text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">PANDUAN & TIPS</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Info GT: Panduan Pemula & Veteran</h2>
+          <p class="text-sm text-slate-400 mt-1">Ringkasan Tier List, manajemen Diamond & Mileage, Kode Redeem, Evolution Stone, dan tips harian.</p>
+        </div>
+        <button type="button" id="btn-info-add-slot" class="hidden px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shrink-0">
+          ➕ Tambah Slot Info
+        </button>
+      </div>
+      <div id="info-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 8. DYNAMIC CUSTOM SLOT SECTION -->
+    <section id="tab-custom-slot" class="tab-section hidden space-y-5">
+      <div class="rpg-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="pixel-badge text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-md">SLOT INFO KUSTOM</span>
+          <h2 id="custom-slot-title" class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Slot Info</h2>
+          <p id="custom-slot-desc" class="text-sm text-slate-400 mt-1">Deskripsi slot kustom.</p>
+        </div>
+        <div id="custom-slot-admin-actions" class="hidden items-center gap-2 shrink-0">
+          <button type="button" id="btn-edit-slot-meta" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 transition">
+            ✏️ Edit Slot
+          </button>
+          <button type="button" id="btn-delete-slot-meta" class="px-3 py-2 rounded-xl text-xs font-bold bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 transition">
+            🗑️ Hapus Slot
+          </button>
+        </div>
+      </div>
+      <div id="custom-slot-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950/80 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+      Guardian Tales ID • Ensiklopedia & Portal Heavenhold • Dibuat untuk Komunitas Guardian Indonesia
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL HERO -->
+  <div id="hero-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="rpg-panel rpg-gold-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 relative">
+      <button type="button" data-close-modal="hero-modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      <div id="hero-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX ART GT -->
+  <div id="art-modal" class="modal-overlay fixed 
