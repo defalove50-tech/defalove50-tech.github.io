@@ -272,7 +272,7 @@
       return true;
     } catch(e) {
       console.error("Error saving:", e);
-      alert("❌ Gagal menyimpan! Gambar terlalu besar (maks 1MB).");
+      alert("❌ Gagal menyimpan ke Database! Pastikan ukuran gambar di bawah 1MB.");
       return false;
     }
   }
@@ -570,12 +570,15 @@ function applySettings() {
       bgUrl = DEFAULT_BG;
   }
 
-  if (bgUrl.match(/\.(mp4|webm|ogg)$/i) || bgUrl.includes('youtube.com') || bgUrl.includes('youtu.be')) {
+  // Cek apakah link video (.mp4, .webm, dll)
+  if (bgUrl.match(/\.(mp4|webm|ogg)$/i)) {
     bgImg.style.display = 'none';
     bgVideo.style.display = 'block';
     bgVideo.src = bgUrl;
+    bgVideo.load();
     bgVideo.play().catch(e => console.log("Video tidak bisa autoplay:", e));
   } else {
+    // Jika gambar (termasuk link atau base64)
     bgVideo.style.display = 'none';
     bgVideo.pause();
     bgImg.style.display = 'block';
@@ -588,6 +591,7 @@ function applySettings() {
       centerCharImg.style.display = 'none';
       centerCharVid.style.display = 'block';
       centerCharVid.src = charUrl;
+      centerCharVid.load();
       centerCharVid.play().catch(e => console.log("Video tidak bisa autoplay:", e));
     } else {
       centerCharVid.style.display = 'none';
@@ -601,8 +605,8 @@ function applySettings() {
   }
 }
 
-// ================= FUNGSI HAPUS BACKGROUND HIJAU (GREEN SCREEN) =================
-function removeGreenScreen(base64Image) {
+// ================= FUNGSI HAPUS BACKGROUND (CHROMA KEY) =================
+function removeBackground(base64Image, type) {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
@@ -620,8 +624,16 @@ function removeGreenScreen(base64Image) {
         const g = data[i + 1];
         const b = data[i + 2];
         
-        if (g > 80 && g > r * 1.3 && g > b * 1.3) {
-          data[i + 3] = 0; 
+        if (type === 'green') {
+          // Deteksi Hijau
+          if (g > 80 && g > r * 1.3 && g > b * 1.3) {
+            data[i + 3] = 0; 
+          }
+        } else if (type === 'white') {
+          // Deteksi Putih (Toleransi untuk gambar AI/Anime)
+          if (r > 210 && g > 210 && b > 210) {
+            data[i + 3] = 0;
+          }
         }
       }
       
@@ -681,15 +693,15 @@ function compressImage(file, maxSize = 600, quality = 0.6){
 
 // ================= UPLOAD DARI ADMIN =================
 changeBgBtn.onclick = () => {
-  const pilihan = confirm("Klik OK untuk UPLOAD FOTO dari Galeri.\nKlik Batal untuk PAKAI LINK VIDEO (mp4).");
+  const pilihan = confirm("Klik OK untuk UPLOAD FOTO Background.\nKlik Batal untuk memasukkan LINK URL (Gambar/Video .mp4).");
   if(pilihan) bgFileInput.click();
   else {
-    const url = prompt("Masukkan Link Video Background (harus berakhiran .mp4):");
+    const url = prompt("Masukkan Link URL Background (harus berakhiran .jpg, .png, atau .mp4):");
     if(url) {
       if(!data._settings) data._settings = {};
       data._settings.bgUrl = url;
       applySettings();
-      window.saveToCloud(data).then(() => alert("✅ Background Video berhasil dipasang!"));
+      window.saveToCloud(data).then(() => alert("✅ Background URL berhasil dipasang!"));
     }
   }
 };
@@ -697,14 +709,16 @@ changeBgBtn.onclick = () => {
 bgFileInput.onchange = async (e) => {
   const file = e.target.files[0];
   if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { alert("⚠️ File terlalu besar (maks 5MB)."); return; }
+
   try {
-    changeBgBtn.textContent = '⏳...'; changeBgBtn.disabled = true;
-    // Kompres background ke 1000px agar ringan
+    changeBgBtn.textContent = '⏳ Memproses...'; changeBgBtn.disabled = true;
+    // Kompres background ke 1000px, kualitas 0.5 agar ringan
     const base64Img = await compressBgImage(file, 1000, 0.5);
     
     const sizeInBytes = Math.round((base64Img.length * 3) / 4);
-    if(sizeInBytes > 900000) {
-      alert("⚠️ Gambar terlalu besar untuk database. Silakan gunakan gambar lain yang resolusinya lebih kecil.");
+    if(sizeInBytes > 850000) {
+      alert("⚠️ Gambar masih terlalu besar untuk database. Silakan gunakan gambar lain yang lebih kecil.");
       return;
     }
 
@@ -718,15 +732,15 @@ bgFileInput.onchange = async (e) => {
 };
 
 changeCharBtn.onclick = () => {
-  const pilihan = confirm("Klik OK untuk UPLOAD FOTO Karakter Default.\nKlik Batal untuk PAKAI LINK VIDEO Karakter Default.");
+  const pilihan = confirm("Klik OK untuk UPLOAD FOTO Karakter.\nKlik Batal untuk memasukkan LINK URL (Gambar/Video .mp4).");
   if(pilihan) charFileInput.click();
   else {
-    const url = prompt("Masukkan Link Video Karakter (harus .mp4 & background transparan):");
+    const url = prompt("Masukkan Link URL Karakter (harus .png transparan atau .mp4):");
     if(url) {
       if(!data._settings) data._settings = {};
       data._settings.centerChar = url;
       applySettings();
-      window.saveToCloud(data).then(() => alert("✅ Karakter Video berhasil dipasang!"));
+      window.saveToCloud(data).then(() => alert("✅ Karakter URL berhasil dipasang!"));
     }
   }
 };
@@ -734,6 +748,8 @@ changeCharBtn.onclick = () => {
 charFileInput.onchange = async (e) => {
   const file = e.target.files[0];
   if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { alert("⚠️ File terlalu besar (maks 5MB)."); return; }
+
   try {
     changeCharBtn.textContent = '⏳ Memproses...'; changeCharBtn.disabled = true;
     
@@ -742,16 +758,25 @@ charFileInput.onchange = async (e) => {
     reader.onload = async (event) => {
       let base64Result = event.target.result;
       
-      const isGreenScreen = confirm("Apakah foto ini memiliki background hijau (Green Screen) yang ingin dihapus?");
-      if(isGreenScreen) {
-        changeCharBtn.textContent = '⏳ Menghapus Hijau...';
-        base64Result = await removeGreenScreen(base64Result);
+      // Tanya apakah mau hapus background
+      const bgChoice = prompt("Hapus background gambar?\n- Ketik 'putih' (untuk foto Future Princess)\n- Ketik 'hijau' (untuk green screen)\n- Biarkan kosong jika tidak ingin dihapus", "putih");
+      
+      if(bgChoice) {
+        const choice = bgChoice.toLowerCase().trim();
+        if(choice === 'putih') {
+          changeCharBtn.textContent = '⏳ Hapus Putih...';
+          base64Result = await removeBackground(base64Result, 'white');
+        } else if(choice === 'hijau') {
+          changeCharBtn.textContent = '⏳ Hapus Hijau...';
+          base64Result = await removeBackground(base64Result, 'green');
+        }
       }
 
+      // Kompres ukuran akhir
       const img = new Image();
       img.onload = async () => {
           let w = img.width, h = img.height;
-          const maxW = 800;
+          const maxW = 1000; // Resolusi maksimal karakter
           const scale = Math.min(1, maxW / Math.max(w, h));
           w = Math.round(w * scale); h = Math.round(h * scale);
           const cv = document.createElement('canvas');
@@ -759,10 +784,11 @@ charFileInput.onchange = async (e) => {
           const ctx = cv.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
           
-          const finalBase64 = isGreenScreen ? cv.toDataURL('image/png') : cv.toDataURL('image/jpeg', 0.6);
+          // Simpan sebagai PNG (karena transparan)
+          const finalBase64 = cv.toDataURL('image/png');
 
           const sizeInBytes = Math.round((finalBase64.length * 3) / 4);
-          if(sizeInBytes > 900000) {
+          if(sizeInBytes > 850000) {
             alert("⚠️ Gambar masih terlalu besar. Coba gunakan foto dengan resolusi lebih kecil.");
             changeCharBtn.textContent = '🧍 Karakter Tengah'; changeCharBtn.disabled = false;
             return;
@@ -772,7 +798,7 @@ charFileInput.onchange = async (e) => {
           data._settings.centerChar = finalBase64;
           applySettings(); 
           const success = await window.saveToCloud(data);
-          if(success) alert("✅ Karakter Default berhasil diganti!");
+          if(success) alert("✅ Karakter berhasil diganti!");
           
           changeCharBtn.textContent = '🧍 Karakter Tengah'; changeCharBtn.disabled = false; charFileInput.value = '';
       };
