@@ -484,8 +484,9 @@
 <script>
 const ADMIN_CODE  = 'DVN1357gg';
 
-const DEFAULT_BG = 'https://res.cloudinary.com/emtzxljo/image/upload/f_auto,q_auto/129938';
-const DEFAULT_CHAR = 'https://res.cloudinary.com/emtzxljo/image/upload/f_auto,q_auto/129938'; 
+// BACKGROUND DAN KARAKTER DIPISAH (TIDAK SAMA LAGI)
+const DEFAULT_BG = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop'; // Pemandangan
+const DEFAULT_CHAR = 'https://res.cloudinary.com/emtzxljo/image/upload/f_auto,q_auto/129938'; // Foto Karakter
 
 const DEFAULT_CATEGORIES = [
   { key:'hero',  name:'Hero',    icon:'🦸' },
@@ -1121,7 +1122,8 @@ window.addEventListener('firebaseLoaded', async () => {
       
       if(!data._settings) data._settings = { bgUrl: DEFAULT_BG, centerChar: DEFAULT_CHAR };
       
-      if(!data._settings.bgUrl || data._settings.bgUrl.includes('photo-1542751371')) {
+      // Paksa pakai URL yang berbeda jika sebelumnya sama
+      if(!data._settings.bgUrl || data._settings.bgUrl === DEFAULT_CHAR) {
           data._settings.bgUrl = DEFAULT_BG; 
       }
       if(!data._settings.centerChar) {
