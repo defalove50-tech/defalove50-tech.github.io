@@ -4,122 +4,274 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>⚔️ Guardian Tales · INFO GTDV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --gold:#ffcc4d; --gold2:#ffd76a; --cyan:#6ee7ff; --card:#1b2144; --card2:#141834;
-    --text:#e8ecff; --muted:#aab2d6; --danger:#ff5f7e;
+    --gold:#f7d06b; 
+    --gold2:#ffea9e; 
+    --cyan:#6ee7ff; 
+    --dark-bg:rgba(12, 16, 33, 0.85); 
+    --card-bg:rgba(20, 26, 50, 0.65);
+    --text:#f0f3ff; 
+    --muted:#aab2d6; 
+    --danger:#ff5f7e;
   }
   html{scroll-behavior:smooth}
   body{
-    font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif;
-    background:radial-gradient(1100px 560px at 8% -10%, #2a1d5e 0%, transparent 60%),radial-gradient(900px 500px at 108% 6%, #10345e 0%, transparent 55%),#0b0e20;
-    background-attachment:fixed; color:var(--text); min-height:100vh; padding-bottom:70px; overflow-x:hidden;
+    font-family: 'Poppins', sans-serif;
+    color:var(--text); 
+    min-height:100vh; 
+    padding-bottom:70px; 
+    overflow-x:hidden;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
   }
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
-  ::-webkit-scrollbar-thumb { background: rgba(255, 204, 77, 0.4); border-radius: 10px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(255, 204, 77, 0.7); }
+  
+  h1, h2, h3, h4, .brand span, .modal-title {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.5px;
+  }
 
-  header{ position:sticky; top:0; z-index:60; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 20px; background:rgba(11,14,32,.85); backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,204,77,.18); }
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.4px}
-  .brand span{ background:linear-gradient(90deg,var(--gold),#fff1b8,var(--gold)); -webkit-background-clip:text;background-clip:text;color:transparent; font-size:20px; }
-  .brand small{display:block;font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:1.5px}
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: rgba(0,0,0,0.4); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; border: 2px solid rgba(0,0,0,0.5); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold2); }
+
+  /* ===== HEADER (KACA) ===== */
+  header{ 
+    position:sticky; top:0; z-index:60; 
+    display:flex; align-items:center; justify-content:space-between; gap:12px; 
+    padding:15px 20px; 
+    background:var(--dark-bg); 
+    backdrop-filter:blur(12px); 
+    border-bottom:2px solid rgba(247, 208, 107, 0.4);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
+  .brand span{ 
+    background:linear-gradient(180deg, #fff, var(--gold), #b8860b); 
+    -webkit-background-clip:text;background-clip:text;color:transparent; 
+    font-size:22px; text-shadow: 0 0 10px rgba(247, 208, 107, 0.3);
+  }
+  .brand small{display:block;font-size:10.5px;font-weight:500;color:var(--gold2);letter-spacing:2px; font-family:'Poppins',sans-serif;}
   .hbtns{display:flex;gap:8px}
-  #adminBtn{ border:1px solid rgba(255,204,77,.45); background:rgba(255,204,77,.08); color:var(--gold2); padding:9px 15px;border-radius:11px;cursor:pointer; font-size:13.5px;font-weight:700;transition:.2s;white-space:nowrap; font-family:inherit; }
-  #adminBtn:hover{background:rgba(255,204,77,.2);transform:translateY(-1px)}
-  body.admin #adminBtn{ background:var(--danger);border-color:var(--danger);color:#fff; }
+  
+  #adminBtn{ 
+    border:1px solid rgba(247, 208, 107,.6); 
+    background:rgba(247, 208, 107,.1); 
+    color:var(--gold2); 
+    padding:9px 18px;border-radius:8px;cursor:pointer; 
+    font-size:13.5px;font-weight:700;transition:.3s;white-space:nowrap; 
+    font-family:'Poppins',sans-serif;
+    box-shadow: inset 0 0 10px rgba(247,208,107,0.1);
+  }
+  #adminBtn:hover{background:rgba(247, 208, 107,.25);transform:translateY(-2px); box-shadow: 0 0 15px rgba(247, 208, 107, 0.4);}
+  body.admin #adminBtn{ background:var(--danger);border-color:var(--danger);color:#fff; box-shadow: 0 0 15px rgba(255,95,126,0.5);}
 
-  .search-wrap{ max-width:1140px;margin:14px auto 0;padding:0 20px; }
-  .search-wrap input{ width:100%;padding:12px 16px;border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); color:var(--text);font-size:14px;font-family:inherit; outline:none;transition:.2s; }
+  /* ===== SEARCH ===== */
+  .search-wrap{ max-width:1140px;margin:20px auto 0;padding:0 20px; }
+  .search-wrap input{ 
+    width:100%;padding:14px 20px;border-radius:12px; 
+    background:rgba(0,0,0,.5); 
+    border:1px solid rgba(247, 208, 107,.3); 
+    color:var(--text);font-size:15px;font-family:inherit; outline:none;transition:.3s; 
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+  }
   .search-wrap input::placeholder{color:#7a83ae}
-  .search-wrap input:focus{ border-color:var(--gold); background:rgba(255,255,255,.08); box-shadow:0 0 0 3px rgba(255,204,77,.12); }
+  .search-wrap input:focus{ border-color:var(--gold); background:rgba(0,0,0,.7); box-shadow:0 0 0 3px rgba(247, 208, 107,.2); }
 
-  nav#tabs{ display:flex;gap:8px;padding:16px 20px 6px; overflow-x:auto;max-width:1140px;margin:0 auto; scrollbar-width:none; }
+  /* ===== TABS ===== */
+  nav#tabs{ display:flex;gap:10px;padding:20px; overflow-x:auto;max-width:1140px;margin:0 auto; scrollbar-width:none; }
   nav#tabs::-webkit-scrollbar{display:none}
-  .tab{ flex:0 0 auto; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.08); color:var(--muted); padding:9px 15px;border-radius:999px;cursor:pointer; font-size:13.5px;font-weight:600;transition:.18s; display:flex;align-items:center;gap:7px;font-family:inherit; }
-  .tab:hover{color:#fff;background:rgba(255,255,255,.09)}
-  .tab.active{ background:linear-gradient(135deg,rgba(255,204,77,.95),rgba(255,168,54,.95)); color:#251a05;border-color:transparent; box-shadow:0 6px 20px rgba(255,180,60,.28); }
+  .tab{ 
+    flex:0 0 auto; 
+    background:rgba(20, 26, 50, 0.7); 
+    border:1px solid rgba(247, 208, 107,.2); 
+    color:var(--muted); 
+    padding:10px 18px;border-radius:8px;cursor:pointer; 
+    font-size:14px;font-weight:600;transition:.3s; 
+    display:flex;align-items:center;gap:8px;font-family:inherit; 
+    backdrop-filter: blur(5px);
+  }
+  .tab:hover{color:#fff; border-color:rgba(247, 208, 107,.5); transform: translateY(-2px);}
+  .tab.active{ 
+    background:linear-gradient(180deg, rgba(247,208,107,0.9), rgba(184,134,11,0.9)); 
+    color:#1a1005;border-color:var(--gold2); 
+    box-shadow:0 4px 15px rgba(247, 208, 107, 0.4); 
+    font-weight: 800;
+  }
 
-  main{max-width:1140px;margin:0 auto;padding:16px 20px}
-  .cat-head{ display:flex;align-items:baseline;gap:12px;flex-wrap:wrap; margin:6px 0 16px; }
-  .cat-head h2{font-size:21px;letter-spacing:.3px}
-  .count{ font-size:12px;color:var(--muted); background:rgba(255,255,255,.06); padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.07); }
-  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:16px; }
-  .card{ position:relative; background:linear-gradient(160deg,var(--card),var(--card2)); border:1px solid rgba(255,255,255,.07); border-radius:16px;overflow:hidden; display:flex;flex-direction:column; transition:transform .2s, border-color .2s, box-shadow .2s; cursor:pointer; animation:fadeInCard 0.4s ease forwards; }
-  @keyframes fadeInCard { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:translateY(0); } }
-  .card:hover{ transform:translateY(-4px); border-color:rgba(255,204,77,.55); box-shadow:0 14px 34px rgba(0,0,0,.5); }
+  main{max-width:1140px;margin:0 auto;padding:10px 20px}
+  .cat-head{ display:flex;align-items:baseline;gap:12px;flex-wrap:wrap; margin:10px 0 20px; }
+  .cat-head h2{font-size:24px; color: var(--gold2); text-shadow: 0 2px 4px rgba(0,0,0,0.8);}
+  .count{ font-size:13px;color:var(--gold); background:rgba(0,0,0,.6); padding:4px 12px;border-radius:999px;border:1px solid rgba(247,208,107,.3); font-weight:600; }
+  
+  /* ===== GRID & CARDS (KACA) ===== */
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:20px; }
+  .card{ 
+    position:relative; 
+    background:var(--card-bg); 
+    backdrop-filter: blur(10px);
+    border:1px solid rgba(247, 208, 107,.2); 
+    border-radius:14px;overflow:hidden; 
+    display:flex;flex-direction:column; 
+    transition:all .3s ease; cursor:pointer; 
+    animation:fadeInCard 0.6s ease forwards; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  }
+  @keyframes fadeInCard { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .card:hover{ 
+    transform:translateY(-6px); 
+    border-color:var(--gold); 
+    box-shadow:0 12px 25px rgba(0,0,0,.6), 0 0 15px rgba(247, 208, 107, 0.2); 
+  }
   .thumb{ aspect-ratio:16/10; background:linear-gradient(135deg,#131a3d,#0d1230); display:flex;align-items:center;justify-content:center; overflow:hidden;font-size:44px;font-weight:900;color:#39447a; }
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .cbody{padding:14px 16px 18px}
-  .cbody h3{font-size:15.5px;margin-bottom:6px;color:var(--gold2);line-height:1.35}
-  .cbody p{font-size:13.5px;line-height:1.6;color:var(--muted);word-break:break-word; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;}
-  .mini-badge{ display:inline-block;font-size:10.5px;font-weight:700; padding:3px 8px;border-radius:6px;letter-spacing:.2px; background:rgba(110,231,255,.12); color:var(--cyan); border:1px solid rgba(110,231,255,.25); margin-bottom:8px; }
-  .acts{ position:absolute;top:8px;right:8px;display:flex;gap:6px; opacity:0;transition:.18s;z-index:5; }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block; transition: transform 0.5s;}
+  .card:hover .thumb img{transform: scale(1.08);}
+  .cbody{padding:16px; background: linear-gradient(to top, rgba(12,16,33,0.9), rgba(12,16,33,0.5)); border-top: 1px solid rgba(255,255,255,0.05);}
+  .cbody h3{font-size:16.5px;margin-bottom:8px;color:var(--gold2);line-height:1.35; text-shadow: 0 2px 4px rgba(0,0,0,0.5);}
+  .cbody p{font-size:13px;line-height:1.6;color:var(--muted);word-break:break-word; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;}
+  
+  .mini-badge{ display:inline-block;font-size:11px;font-weight:700; padding:4px 10px;border-radius:6px; background:rgba(110,231,255,.15); color:var(--cyan); border:1px solid rgba(110,231,255,.3); margin-bottom:10px; }
+  
+  .acts{ position:absolute;top:10px;right:10px;display:flex;gap:8px; opacity:0;transition:.2s;z-index:5; }
   .card:hover .acts{opacity:1}
-  .acts button{ width:31px;height:31px;border-radius:9px;cursor:pointer; background:rgba(10,12,28,.82); border:1px solid rgba(255,255,255,.16); color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center; transition:.15s;font-family:inherit; }
-  .acts button:hover{background:rgba(255,204,77,.9);color:#241a05;border-color:transparent}
-  .empty{color:var(--muted);font-size:14px;padding:30px 0;text-align:center}
+  .acts button{ width:34px;height:34px;border-radius:8px;cursor:pointer; background:rgba(0,0,0,.7); border:1px solid rgba(247,208,107,.4); color:var(--gold);font-size:15px;display:flex;align-items:center;justify-content:center; transition:.2s;font-family:inherit; backdrop-filter: blur(4px);}
+  .acts button:hover{background:var(--gold);color:#1a1005;transform:scale(1.1)}
+  .empty{color:var(--muted);font-size:15px;padding:40px 0;text-align:center; font-style: italic;}
 
-  .add-card{ border:2px dashed rgba(255,204,77,.4); background:rgba(255,204,77,.04); border-radius:16px;min-height:180px;cursor:pointer; display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px; color:var(--gold2);font-family:inherit;transition:.2s; }
-  .add-card span{font-size:34px;line-height:1;font-weight:300}
-  .add-card small{font-size:13px;font-weight:700}
-  .add-card:hover{background:rgba(255,204,77,.12);border-color:var(--gold);transform:translateY(-4px)}
+  .add-card{ border:2px dashed rgba(247, 208, 107,.4); background:rgba(20, 26, 50, 0.4); border-radius:14px;min-height:180px;cursor:pointer; display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px; color:var(--gold);font-family:inherit;transition:.3s; backdrop-filter: blur(5px); }
+  .add-card span{font-size:36px;line-height:1;font-weight:300; text-shadow: 0 0 10px rgba(247,208,107,0.5);}
+  .add-card small{font-size:14px;font-weight:700}
+  .add-card:hover{background:rgba(247,208,107,.15);border-color:var(--gold);transform:translateY(-4px); box-shadow: 0 0 20px rgba(247, 208, 107, 0.2);}
 
-  .overlay{ position:fixed;inset:0;z-index:100; background:rgba(4,6,18,.72); backdrop-filter:blur(6px); display:none;align-items:center;justify-content:center;padding:18px; }
-  .overlay.show{display:flex; animation:fadeIn 0.25s ease;}
+  /* ===== MODALS ===== */
+  .overlay{ position:fixed;inset:0;z-index:100; background:rgba(4,6,18,.8); backdrop-filter:blur(8px); display:none;align-items:center;justify-content:center;padding:18px; }
+  .overlay.show{display:flex; animation:fadeIn 0.3s ease;}
   @keyframes fadeIn { from{opacity:0} to{opacity:1} }
-  .modal{ width:100%;max-width:520px;max-height:92vh;overflow-y:auto; background:linear-gradient(165deg,#1d2449,#12162f); border:1px solid rgba(255,204,77,.28); border-radius:18px;padding:22px; box-shadow:0 24px 60px rgba(0,0,0,.6); animation:popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+  
+  .modal{ 
+    width:100%;max-width:520px;max-height:92vh;overflow-y:auto; 
+    background:linear-gradient(165deg, rgba(30, 38, 70, 0.95), rgba(15, 20, 40, 0.95)); 
+    backdrop-filter: blur(15px);
+    border:1px solid rgba(247, 208, 107,.4); 
+    border-radius:16px;padding:24px; 
+    box-shadow:0 20px 50px rgba(0,0,0,.8), 0 0 30px rgba(247,208,107,0.1); 
+    animation:popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+  }
   @keyframes popIn { from { transform:translateY(30px) scale(0.95); opacity:0; } to { transform:translateY(0) scale(1); opacity:1; } }
+  
   .modal.small{max-width:380px}
-  .modal h3{font-size:17px;margin-bottom:14px;color:var(--gold2)}
-  .modal label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 6px;letter-spacing:.4px}
-  .modal input[type=text],.modal input[type=password],.modal textarea, .modal select{ width:100%;padding:11px 13px;border-radius:11px; background:rgba(0,0,0,.32); border:1px solid rgba(255,255,255,.12); color:var(--text);font-size:14px;font-family:inherit;outline:none; transition:.15s;resize:vertical; }
-  .modal input:focus,.modal textarea:focus, .modal select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,204,77,.14)}
-  .hint{font-size:13px;color:var(--muted);line-height:1.5}
+  .modal h3{font-size:20px;margin-bottom:18px;color:var(--gold2); text-shadow: 0 2px 4px rgba(0,0,0,0.5); border-bottom: 1px solid rgba(247,208,107,0.2); padding-bottom: 10px;}
+  .modal label{display:block;font-size:13px;font-weight:600;color:var(--gold);margin:16px 0 8px;letter-spacing:.4px}
+  
+  .modal input[type=text],.modal input[type=password],.modal textarea, .modal select{ 
+    width:100%;padding:12px 14px;border-radius:8px; 
+    background:rgba(0,0,0,.5); 
+    border:1px solid rgba(255,255,255,.15); 
+    color:var(--text);font-size:14px;font-family:inherit;outline:none; 
+    transition:.2s;resize:vertical; 
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+  }
+  .modal input:focus,.modal textarea:focus, .modal select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(247, 208, 107,.2)}
+  .hint{font-size:12px;color:var(--muted);line-height:1.5; margin-bottom:8px; background: rgba(0,0,0,0.3); padding: 8px; border-radius: 6px;}
+  
+  /* GRID PREVIEW UNTUK GALERI ADMIN */
+  .admin-gallery-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; margin-top: 10px;
+  }
+  .admin-gallery-item {
+    position: relative; width: 100%; aspect-ratio: 1; border-radius: 6px; overflow: hidden; border: 1px solid rgba(255,255,255,0.2);
+  }
+  .admin-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+  .admin-gallery-item button {
+    position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; background: rgba(255,0,0,0.8); color: #fff; border: none; border-radius: 50%; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+
   .imgrow{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
-  .preview{ width:150px;height:100px;border-radius:11px;overflow:hidden; background:rgba(0,0,0,.35); border:1px dashed rgba(255,255,255,.18); display:flex;align-items:center;justify-content:center; font-size:11.5px;color:#6b74a0;text-align:center;padding:6px;flex:0 0 auto; }
+  .preview{ width:150px;height:100px;border-radius:8px;overflow:hidden; background:rgba(0,0,0,.5); border:1px dashed rgba(247,208,107,.3); display:flex;align-items:center;justify-content:center; font-size:12px;color:var(--muted);text-align:center;padding:6px;flex:0 0 auto; }
   .preview img{width:100%;height:100%;object-fit:cover}
-  .imgbtns{display:flex;flex-direction:column;gap:7px;flex:1;min-width:150px}
-  .imgbtns button{ padding:9px 12px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600; background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13); color:var(--text);font-family:inherit;transition:.15s;text-align:left; }
-  .imgbtns button:hover{background:rgba(255,255,255,.15)}
-  .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
-  .modal-actions button{ padding:11px 20px;border-radius:11px;cursor:pointer;font-size:14px;font-weight:700; font-family:inherit;border:none;transition:.18s; }
-  .primary{background:linear-gradient(135deg,var(--gold),#ffa836);color:#241a05}
-  .primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
-  .ghost{background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.14)!important}
-  .ghost:hover{background:rgba(255,255,255,.16)}
+  .imgbtns{display:flex;flex-direction:column;gap:8px;flex:1;min-width:150px}
+  .imgbtns button{ padding:10px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600; background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1); color:var(--text);font-family:inherit;transition:.2s;text-align:left; }
+  .imgbtns button:hover{background:rgba(247,208,107,.15); border-color:var(--gold); color:var(--gold2);}
+  
+  .modal-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:28px}
+  .modal-actions button{ padding:12px 24px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700; font-family:inherit;border:none;transition:.2s; }
+  .primary{background:linear-gradient(135deg,var(--gold),#d4af37);color:#1a1005; box-shadow: 0 4px 10px rgba(247,208,107,0.3);}
+  .primary:hover{filter:brightness(1.1);transform:translateY(-2px); box-shadow: 0 6px 15px rgba(247,208,107,0.4);}
+  .ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid rgba(255,255,255,.15)!important}
+  .ghost:hover{background:rgba(255,255,255,.15)}
 
-  .detail-modal{ max-width:560px;padding:0; display:flex; flex-direction:column; overflow:hidden; position:relative; max-height: 90vh; animation:detailPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  /* ===== DETAIL MODAL (KOTAK NGAMBANG) ===== */
+  .detail-modal{ max-width:600px;padding:0; display:flex; flex-direction:column; overflow:hidden; position:relative; max-height: 90vh; animation:detailPopIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); border: 1px solid var(--gold);}
   @keyframes detailPopIn { 0% { transform:translateY(50px) scale(0.9); opacity:0; } 100% { transform:translateY(0) scale(1); opacity:1; } }
-  .detail-img{ aspect-ratio:16/10; flex-shrink: 0; background:linear-gradient(135deg,#131a3d,#0d1230); display:flex;align-items:center;justify-content:center; overflow:hidden;font-size:64px;font-weight:900;color:#39447a; position:relative; }
+  
+  .detail-img{ aspect-ratio:16/9; flex-shrink: 0; background:linear-gradient(135deg,#131a3d,#0d1230); display:flex;align-items:center;justify-content:center; overflow:hidden;font-size:74px;font-weight:900;color:#39447a; position:relative; border-bottom: 1px solid rgba(247,208,107,0.3);}
   .detail-img img{width:100%;height:100%;object-fit:cover;display:block}
-  .detail-close{ position:absolute;top:12px;right:12px; width:34px;height:34px;border-radius:50%; background:rgba(10,12,28,.78); border:1px solid rgba(255,255,255,.18); color:#fff;font-size:15px;cursor:pointer; display:flex;align-items:center;justify-content:center; transition:.15s;z-index:2;font-family:inherit; }
-  .detail-close:hover{background:rgba(255,95,126,.9);border-color:transparent}
-  .detail-body{ padding:20px 22px 26px; overflow-y:auto; flex: 1; }
-  .detail-tags{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
-  .cat-badge{ display:inline-block;font-size:11.5px;font-weight:700; padding:4px 11px;border-radius:999px;letter-spacing:.3px; background:rgba(255,204,77,.15);color:var(--gold2); border:1px solid rgba(255,204,77,.3); }
-  .elem-badge{ display:inline-block;font-size:11.5px;font-weight:700; padding:4px 11px;border-radius:999px;letter-spacing:.3px; color:#fff; border:1px solid transparent; }
-  .elem-Light { background:rgba(255,204,77,.2); color:#ffcc4d; border-color:rgba(255,204,77,.4); }
-  .elem-Dark { background:rgba(165,85,255,.2); color:#c99aff; border-color:rgba(165,85,255,.4); }
-  .elem-Fire { background:rgba(255,85,85,.2); color:#ff8888; border-color:rgba(255,85,85,.4); }
-  .elem-Water { background:rgba(85,170,255,.2); color:#88ccff; border-color:rgba(85,170,255,.4); }
-  .elem-Earth { background:rgba(85,204,85,.2); color:#88ee88; border-color:rgba(85,204,85,.4); }
-  .elem-Basic { background:rgba(170,170,170,.2); color:#cccccc; border-color:rgba(170,170,170,.4); }
-  .detail-body h3{font-size:22px;margin-bottom:16px;color:var(--gold2);line-height:1.35; border-bottom:1px solid rgba(255,255,255,.1); padding-bottom:12px;}
-  .detail-section { margin-bottom:16px; }
-  .detail-section h4 { font-size:13px; font-weight:800; color:var(--cyan); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px; display:flex; align-items:center; gap:6px; }
-  .detail-section p { font-size:14px; line-height:1.6; color:var(--muted); white-space:pre-wrap; background:rgba(0,0,0,.2); padding:10px 14px; border-radius:10px; border-left:3px solid rgba(110,231,255,.4); }
+  
+  .detail-close{ position:absolute;top:14px;right:14px; width:36px;height:36px;border-radius:50%; background:rgba(0,0,0,.6); border:1px solid rgba(247,208,107,.5); color:var(--gold);font-size:16px;cursor:pointer; display:flex;align-items:center;justify-content:center; transition:.2s;z-index:2;font-family:inherit; backdrop-filter: blur(4px);}
+  .detail-close:hover{background:var(--danger);color:#fff; border-color:var(--danger); transform: scale(1.1);}
+  
+  .detail-body{ padding:24px; overflow-y:auto; flex: 1; background: rgba(15, 20, 40, 0.95);}
+  .detail-tags{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .cat-badge{ display:inline-block;font-size:12px;font-weight:700; padding:5px 12px;border-radius:999px; background:rgba(247,208,107,.15);color:var(--gold2); border:1px solid rgba(247,208,107,.4); letter-spacing: 0.5px;}
+  
+  .elem-badge{ display:inline-block;font-size:12px;font-weight:700; padding:5px 12px;border-radius:999px; color:#fff; border:1px solid transparent; letter-spacing: 0.5px;}
+  .elem-Light { background:rgba(255,204,77,.2); color:#ffcc4d; border-color:rgba(255,204,77,.5); box-shadow: 0 0 10px rgba(255,204,77,0.2);}
+  .elem-Dark { background:rgba(165,85,255,.2); color:#c99aff; border-color:rgba(165,85,255,.5); box-shadow: 0 0 10px rgba(165,85,255,0.2);}
+  .elem-Fire { background:rgba(255,85,85,.2); color:#ff8888; border-color:rgba(255,85,85,.5); box-shadow: 0 0 10px rgba(255,85,85,0.2);}
+  .elem-Water { background:rgba(85,170,255,.2); color:#88ccff; border-color:rgba(85,170,255,.5); box-shadow: 0 0 10px rgba(85,170,255,0.2);}
+  .elem-Earth { background:rgba(85,204,85,.2); color:#88ee88; border-color:rgba(85,204,85,.5); box-shadow: 0 0 10px rgba(85,204,85,0.2);}
+  .elem-Basic { background:rgba(170,170,170,.2); color:#cccccc; border-color:rgba(170,170,170,.5); box-shadow: 0 0 10px rgba(170,170,170,0.2);}
+  
+  .detail-body h3{font-size:24px;margin-bottom:18px;color:var(--gold2);line-height:1.35; border-bottom:1px solid rgba(255,255,255,.1); padding-bottom:14px; text-shadow: 0 2px 4px rgba(0,0,0,0.5);}
+  
+  .detail-section { margin-bottom:20px; }
+  .detail-section h4 { font-size:14px; font-weight:800; color:var(--cyan); margin-bottom:8px; text-transform:uppercase; letter-spacing:1px; display:flex; align-items:center; gap:8px; }
+  .detail-section p { font-size:14.5px; line-height:1.7; color:var(--muted); white-space:pre-wrap; background:rgba(0,0,0,.3); padding:14px 16px; border-radius:8px; border-left:3px solid var(--gold); }
 
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; margin-top: 12px; }
+  .gallery-grid img { width: 100%; height: 100px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(247,208,107,.3); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+  .gallery-grid img:hover { transform: scale(1.05); border-color: var(--gold); box-shadow: 0 0 10px rgba(247,208,107,0.4); }
+
+  /* ADMIN BAR & TOMBOL GANTI BG */
   .adminbar{ display:none;max-width:1140px;margin:10px auto 0;padding:10px 20px; }
   body.admin .adminbar{display:block}
-  .adminbar div{ background:rgba(255,95,126,.1); border:1px solid rgba(255,95,126,.4); color:#ffb3c1;font-size:12.5px;font-weight:600; padding:10px 14px;border-radius:11px; display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center; }
-  .adminbar button{ background:rgba(255,95,126,.2);border:1px solid rgba(255,95,126,.5); color:#ffd0d9;padding:6px 12px;border-radius:8px;cursor:pointer; font-size:12px;font-weight:700;font-family:inherit; }
+  .adminbar div{ 
+    background:rgba(255,95,126,.15); border:1px solid rgba(255,95,126,.5); color:#ffb3c1;
+    font-size:13px;font-weight:600; padding:12px 16px;border-radius:8px; 
+    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center; 
+    backdrop-filter: blur(5px); 
+  }
+  .admin-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .adminbar button{ 
+    background:rgba(255,95,126,.2);border:1px solid rgba(255,95,126,.6); 
+    color:#ffd0d9;padding:8px 14px;border-radius:6px;cursor:pointer; 
+    font-size:12px;font-weight:700;font-family:inherit; transition:.2s;
+  }
+  .adminbar button:hover{background: var(--danger); color: #fff;}
+  .adminbar #changeBgBtn {
+    background: rgba(110, 231, 255, 0.2); 
+    border-color: rgba(110, 231, 255, 0.6); 
+    color: var(--cyan);
+  }
+  .adminbar #changeBgBtn:hover {
+    background: var(--cyan); 
+    color: #000;
+  }
+
   @media (hover:none){ .acts{opacity:1} }
   @media (max-width:480px){
-    .brand{font-size:16px} .brand span{font-size:17px}
-    .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-    .detail-body { padding: 16px; } .detail-body h3 { font-size: 19px; } .detail-img { aspect-ratio: 4/3; }
+    .brand{font-size:16px} .brand span{font-size:18px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+    .detail-body { padding: 18px; } .detail-body h3 { font-size: 20px; } .detail-img { aspect-ratio: 4/3; }
+    .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+    .gallery-grid img { height: 80px; }
   }
 </style>
 
@@ -147,7 +299,7 @@
       return true;
     } catch(e) {
       console.error("Error saving:", e);
-      alert("❌ Gagal menyimpan ke Cloud! Pastikan Firestore Database sudah dibuat dan diatur ke 'Test Mode'.");
+      alert("❌ Gagal menyimpan ke Cloud! Kemungkinan ukuran gambar terlalu besar untuk database Firebase (maks 1MB). Coba kurangi jumlah foto galeri.");
       return false;
     }
   }
@@ -166,7 +318,6 @@
     }
   }
 
-  // Fungsi untuk memberitahu script utama bahwa Firebase siap
   window.firebaseReady = true;
   window.dispatchEvent(new Event('firebaseLoaded'));
 </script>
@@ -183,15 +334,20 @@
   </div>
 </header>
 
+<!-- AREA ADMIN -->
 <div class="adminbar">
   <div>
-    <span>🛠️ Mode Admin aktif — Data akan langsung tersimpan ke Cloud (Firebase).</span>
-    <button id="logoutBtn">Keluar Admin</button>
+    <span>🛠️ Mode Admin Aktif</span>
+    <div class="admin-btns">
+      <input id="bgFileInput" type="file" accept="image/*" hidden>
+      <button id="changeBgBtn">🖼️ Ganti Background</button>
+      <button id="logoutBtn">Keluar Admin</button>
+    </div>
   </div>
 </div>
 
 <div class="search-wrap">
-  <input id="searchInput" type="text" placeholder="🔍 Cari hero, weapon, event, info...">
+  <input id="searchInput" type="text" placeholder="🔍 Cari hero, weapon, event, info, story...">
 </div>
 
 <nav id="tabs"></nav>
@@ -207,10 +363,12 @@
         <span class="elem-badge" id="detailElem" style="display:none;"></span>
       </div>
       <h3 id="detailTitle"></h3>
+      
       <div class="detail-section" id="secDesc">
-        <h4>📝 Deskripsi Hero</h4>
+        <h4>📝 Deskripsi</h4>
         <p id="detailDesc"></p>
       </div>
+      
       <div class="detail-section" id="secTeam" style="display:none;">
         <h4>🤝 Rekomendasi Kelompok</h4>
         <p id="detailTeam"></p>
@@ -218,6 +376,11 @@
       <div class="detail-section" id="secStory" style="display:none;">
         <h4>📖 Cerita Hero</h4>
         <p id="detailStory"></p>
+      </div>
+
+      <div class="detail-section" id="secGallery" style="display:none;">
+        <h4>🖼️ Galeri Foto</h4>
+        <div class="gallery-grid" id="detailGallery"></div>
       </div>
     </div>
   </div>
@@ -227,7 +390,8 @@
   <div class="modal">
     <h3 id="modalTitle">Edit Item</h3>
     <label>Judul</label>
-    <input id="fTitle" type="text" placeholder="Nama hero / item / event...">
+    <input id="fTitle" type="text" placeholder="Nama hero / item / event / story...">
+    
     <div id="heroFields" style="display:none;">
       <label>Elemen Hero</label>
       <select id="fElement">
@@ -244,18 +408,30 @@
       <label>Cerita Hero (Lore)</label>
       <textarea id="fStory" rows="3" placeholder="Cerita latar belakang hero..."></textarea>
     </div>
+
+    <!-- FORM UPLOAD GALERI (STORY) -->
+    <div id="storyFields" style="display:none;">
+      <label>Foto Galeri (Maksimal 10 Foto)</label>
+      <p class="hint">Upload langsung dari galeri HP. Sistem akan otomatis mengecilkan ukuran foto agar tidak melebihi batas database.</p>
+      <input id="fGalleryFiles" type="file" accept="image/*" multiple hidden>
+      <button id="btnGalleryUpload" type="button" style="width:100%; padding:10px; border-radius:8px; background:rgba(247,208,107,0.1); border:1px dashed var(--gold); color:var(--gold2); cursor:pointer; margin-bottom:10px;">📁 Pilih Beberapa Foto dari Galeri</button>
+      
+      <div class="admin-gallery-grid" id="adminGalleryPreview"></div>
+    </div>
+
     <label>Deskripsi Singkat</label>
     <textarea id="fDesc" rows="3" placeholder="Penjelasan singkat..."></textarea>
-    <label>Foto</label>
+    
+    <label>Foto Utama / Cover (Opsional)</label>
     <div class="imgrow">
       <div class="preview" id="preview">Belum ada foto</div>
       <div class="imgbtns">
         <input id="fFile" type="file" accept="image/*" hidden>
-        <button id="btnUpload" type="button">📁 Pilih dari Galeri</button>
-        <button id="btnUrl" type="button">🔗 Ambil dari URL</button>
-        <button id="btnRemoveImg" type="button">✖ Hapus Foto</button>
+        <button id="btnUpload" type="button">📁 Upload Cover dari Galeri</button>
+        <button id="btnRemoveImg" type="button">✖ Hapus Cover</button>
       </div>
     </div>
+
     <div class="modal-actions">
       <button class="ghost" id="btnCancel">Batal</button>
       <button class="primary" id="btnSave">Simpan</button>
@@ -285,23 +461,34 @@ const CATS = [
   { key:'guild', name:'Guild',   icon:'🏰' },
   { key:'event', name:'Event',   icon:'🎉' },
   { key:'art',   name:'Art GT',  icon:'🎨' },
+  { key:'story', name:'Story',   icon:'📜' },
   { key:'info',  name:'Info GT', icon:'📖' }
 ];
 
+const DEFAULT_BG = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop';
+
 const DEFAULT_DATA = {
   hero: [
-    { title:'Future Princess', element:'Light', desc:'Hero legendaris dengan damage besar dan survivability tinggi. Sangat kuat di Arena maupun PvE.', team:'Sangat cocok dipadukan dengan hero support seperti Gabriel atau Miya. Bisa juga menjadi tank utama di tim PvP.', story:'Putri dari masa depan yang kembali untuk menyelamatkan dunia. Kehilangan banyak hal di masa depannya, ia berjuang keras untuk mencegah tragedi terjadi lagi.', img:'' },
-    { title:'Eunha', element:'Water', desc:'Hero sniper dengan serangan jarak jauh dan kemampuan mengontrol area. Sangat berguna di PvP maupun PvE.', team:'Cocok dengan tim yang berfokus pada jarak jauh (Ranged). Gunakan tank seperti Craig untuk melindunginya.', story:'Seorang penembak jitu dari dunia lain yang mencari adiknya. Eunha memiliki kepribadian yang tegas dan tidak ragu mengambil tindakan.', img:'' }
+    { title:'Future Princess', element:'Light', desc:'Hero legendaris dengan damage besar dan survivability tinggi. Sangat kuat di Arena maupun PvE.', team:'Sangat cocok dipadukan dengan hero support seperti Gabriel atau Miya. Bisa juga menjadi tank utama di tim PvP.', story:'Putri dari masa depan yang kembali untuk menyelamatkan dunia.', img:'' },
+    { title:'Eunha', element:'Water', desc:'Hero sniper dengan serangan jarak jauh dan kemampuan mengontrol area.', team:'Cocok dengan tim yang berfokus pada jarak jauh (Ranged).', story:'Seorang penembak jitu dari dunia lain yang mencari adiknya.', img:'' }
   ],
-  exwp: [ { title:'Libera Type.B',  desc:'Exclusive Weapon untuk Knight. Memberikan bonus besar saat memakai skill.', img:'' } ],
-  road: [ { title:'World 1 — Kanterbury Forest', desc:'Area awal petualangan. Tempat belajar mekanik dasar dan mengenal karakter.', img:'' } ],
-  guild: [ { title:'Cara Join Guild', desc:'Buka menu Guild, cari guild aktif, lalu kirim permintaan bergabung. Guild aktif memberi banyak hadiah.', img:'' } ],
-  event: [ { title:'Event Mingguan', desc:'Event rutin dengan hadiah gem, stamina, dan resource. Selalu cek menu Event.', img:'' } ],
-  art: [ { title:'Official Art', desc:'Kumpulan artwork resmi karakter dan dunia Guardian Tales.', img:'' } ],
-  info: [ { title:'Tentang Guardian Tales', desc:'Guardian Tales adalah Action RPG pixel-art dengan cerita seru, puzzle, dan mode PvP.', img:'' } ]
+  exwp: [ { title:'Libera Type.B',  desc:'Exclusive Weapon untuk Knight.', img:'' } ],
+  road: [ { title:'World 1 — Kanterbury Forest', desc:'Area awal petualangan.', img:'' } ],
+  guild: [ { title:'Cara Join Guild', desc:'Buka menu Guild, cari guild aktif, lalu kirim permintaan.', img:'' } ],
+  event: [ { title:'Event Mingguan', desc:'Event rutin dengan hadiah gem, stamina, dan resource.', img:'' } ],
+  art: [ { title:'Official Art', desc:'Kumpulan artwork resmi karakter.', img:'' } ],
+  story: [ 
+    { 
+      title:'Chapter 1: Kanterbury Forest', 
+      desc:'Awal mula petualangan Knight.', 
+      gallery: [], // Kosongkan default galeri agar tidak berat
+      img:'' 
+    } 
+  ],
+  info: [ { title:'Tentang Guardian Tales', desc:'Guardian Tales adalah Action RPG pixel-art.', img:'' } ],
+  _settings: { bgUrl: DEFAULT_BG }
 };
 
-// LANGSUNG TAMPILKAN DATA DEFAULT (ANTI LOADING)
 let data        = JSON.parse(JSON.stringify(DEFAULT_DATA)); 
 let isAdmin     = sessionStorage.getItem('gtAdmin') === '1';
 let activeCat   = 'hero';
@@ -309,12 +496,15 @@ let searchQuery = '';
 let editIndex   = null;
 let editCat     = 'hero';
 let tempImg     = '';
+let tempGallery = []; // Array penampung foto galeri sementara
 
 const tabsEl        = document.getElementById('tabs');
 const contentEl     = document.getElementById('content');
 const adminBtn      = document.getElementById('adminBtn');
 const logoutBtn     = document.getElementById('logoutBtn');
 const searchInput   = document.getElementById('searchInput');
+const changeBgBtn   = document.getElementById('changeBgBtn');
+const bgFileInput   = document.getElementById('bgFileInput');
 
 const overlay       = document.getElementById('overlay');
 const modalTitle    = document.getElementById('modalTitle');
@@ -323,7 +513,6 @@ const fDesc         = document.getElementById('fDesc');
 const preview       = document.getElementById('preview');
 const fFile         = document.getElementById('fFile');
 const btnUpload     = document.getElementById('btnUpload');
-const btnUrl        = document.getElementById('btnUrl');
 const btnRemoveImg  = document.getElementById('btnRemoveImg');
 const btnCancel     = document.getElementById('btnCancel');
 const btnSave       = document.getElementById('btnSave');
@@ -332,6 +521,11 @@ const heroFields    = document.getElementById('heroFields');
 const fElement      = document.getElementById('fElement');
 const fTeam         = document.getElementById('fTeam');
 const fStory        = document.getElementById('fStory');
+
+const storyFields   = document.getElementById('storyFields');
+const fGalleryFiles = document.getElementById('fGalleryFiles');
+const btnGalleryUpload = document.getElementById('btnGalleryUpload');
+const adminGalleryPreview = document.getElementById('adminGalleryPreview');
 
 const authOverlay   = document.getElementById('authOverlay');
 const authCode      = document.getElementById('authCode');
@@ -349,10 +543,70 @@ const secTeam       = document.getElementById('secTeam');
 const detailTeam    = document.getElementById('detailTeam');
 const secStory      = document.getElementById('secStory');
 const detailStory   = document.getElementById('detailStory');
+const secGallery    = document.getElementById('secGallery');
+const detailGallery = document.getElementById('detailGallery');
 const detailClose   = document.getElementById('detailClose');
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m])); }
 
+// FUNGSI BACKGROUND
+function applyBackground() {
+  const bgUrl = (data._settings && data._settings.bgUrl) ? data._settings.bgUrl : DEFAULT_BG;
+  document.body.style.backgroundImage = `linear-gradient(rgba(8, 10, 20, 0.75), rgba(8, 10, 20, 0.9)), url('${bgUrl}')`;
+}
+
+function compressBgImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = ev => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        const maxW = 1600;
+        const scale = Math.min(1, maxW / Math.max(w, h));
+        w = Math.round(w * scale); h = Math.round(h * scale);
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(cv.toDataURL('image/jpeg', 0.6));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+changeBgBtn.onclick = () => bgFileInput.click();
+
+bgFileInput.onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    changeBgBtn.textContent = '⏳ Memproses...';
+    changeBgBtn.disabled = true;
+    const base64Img = await compressBgImage(file);
+    
+    if (!data._settings) data._settings = {};
+    data._settings.bgUrl = base64Img;
+    applyBackground(); 
+    
+    if(window.saveToCloud) {
+      const success = await window.saveToCloud(data);
+      if(success) alert("✅ Background berhasil diganti dan disimpan!");
+    }
+  } catch (err) {
+    alert("Gagal memproses gambar background.");
+  } finally {
+    changeBgBtn.textContent = '🖼️ Ganti Background';
+    changeBgBtn.disabled = false;
+    bgFileInput.value = '';
+  }
+};
+
+// FUNGSI KOMPRESI GAMBAR BIASA & GALERI
 function compressImage(file, maxSize = 900, quality = 0.75){
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -376,6 +630,63 @@ function compressImage(file, maxSize = 900, quality = 0.75){
   });
 }
 
+// FUNGSI RENDER PREVIEW GALERI DI ADMIN
+function renderAdminGalleryPreview() {
+  adminGalleryPreview.innerHTML = '';
+  tempGallery.forEach((imgBase64, index) => {
+    const div = document.createElement('div');
+    div.className = 'admin-gallery-item';
+    
+    const img = document.createElement('img');
+    img.src = imgBase64;
+    
+    const btnDel = document.createElement('button');
+    btnDel.innerHTML = '✕';
+    btnDel.onclick = () => {
+      tempGallery.splice(index, 1);
+      renderAdminGalleryPreview();
+    };
+    
+    div.appendChild(img);
+    div.appendChild(btnDel);
+    adminGalleryPreview.appendChild(div);
+  });
+}
+
+// UPLOAD BANYAK FOTO UNTUK GALERI
+btnGalleryUpload.onclick = () => fGalleryFiles.click();
+
+fGalleryFiles.onchange = async (e) => {
+  const files = e.target.files;
+  if(!files || files.length === 0) return;
+
+  // Batasi maksimal 10 foto agar tidak error Firebase
+  if (tempGallery.length + files.length > 10) {
+    alert("⚠️ Maksimal 10 foto dalam satu galeri untuk mencegah error database. Sisa foto tidak akan diupload.");
+  }
+
+  btnGalleryUpload.textContent = '⏳ Memproses Foto...';
+  btnGalleryUpload.disabled = true;
+
+  for (let i = 0; i < files.length; i++) {
+    if (tempGallery.length >= 10) break; // Stop jika sudah 10
+    
+    try {
+      // Kompresi lebih kecil untuk galeri (max 600px, quality 0.5)
+      const base64 = await compressImage(files[i], 600, 0.5);
+      tempGallery.push(base64);
+    } catch (err) {
+      console.error("Gagal kompres foto", err);
+    }
+  }
+
+  renderAdminGalleryPreview();
+  btnGalleryUpload.textContent = '📁 Pilih Beberapa Foto dari Galeri';
+  btnGalleryUpload.disabled = false;
+  fGalleryFiles.value = ''; // Reset input
+};
+
+// FUNGSI DETAIL & CRUD
 function openDetail(item, category){
   detailCat.textContent = category.icon + '  ' + category.name;
   detailTitle.textContent = item.title || 'Tanpa judul';
@@ -390,9 +701,35 @@ function openDetail(item, category){
   if(item.story) { secStory.style.display = 'block'; detailStory.textContent = item.story; } 
   else { secStory.style.display = 'none'; }
 
+  detailGallery.innerHTML = '';
+  if(item.gallery && Array.isArray(item.gallery) && item.gallery.length > 0){
+    secGallery.style.display = 'block';
+    item.gallery.forEach(imgSrc => {
+      if(imgSrc) {
+        const im = document.createElement('img');
+        im.src = imgSrc;
+        im.loading = 'lazy';
+        im.onclick = () => window.open(imgSrc, '_blank'); 
+        detailGallery.appendChild(im);
+      }
+    });
+  } else {
+    secGallery.style.display = 'none';
+  }
+
   detailImg.innerHTML = '';
-  if(item.img){ const im = document.createElement('img'); im.src = item.img; im.alt = item.title || ''; detailImg.appendChild(im); }
-  else{ detailImg.textContent = (item.title || '?').trim().charAt(0).toUpperCase() || '?'; }
+  if(item.img){ 
+    const im = document.createElement('img'); im.src = item.img; im.alt = item.title || ''; detailImg.appendChild(im); 
+    detailImg.style.display = 'flex';
+  }
+  else{ 
+    if(item.gallery && item.gallery.length > 0) {
+        detailImg.style.display = 'none';
+    } else {
+        detailImg.style.display = 'flex';
+        detailImg.textContent = (item.title || '?').trim().charAt(0).toUpperCase() || '?'; 
+    }
+  }
   
   detailOverlay.classList.add('show');
 }
@@ -417,7 +754,6 @@ function renderTabs(){
 
 function renderContent(){
   contentEl.innerHTML = '';
-
   if(searchQuery) { renderSearchResults(); return; }
 
   const cat  = CATS.find(c => c.key === activeCat);
@@ -496,8 +832,8 @@ function makeCard(item, index, catKey, showBadge){
       e.stopPropagation();
       if(confirm('Hapus item "' + (item.title || '') + '" ?')){
         data[catKey].splice(index, 1);
-        renderContent(); // Update layar langsung
-        if(window.saveToCloud) await window.saveToCloud(data); // Simpan ke cloud di belakang layar
+        renderContent(); 
+        if(window.saveToCloud) await window.saveToCloud(data); 
       }
     };
     acts.appendChild(ed); acts.appendChild(del); el.appendChild(acts);
@@ -513,22 +849,27 @@ function updatePreview(){
 
 function openEditor(index, catKey){
   editIndex = index; editCat = catKey || activeCat;
-  const item = (index === null) ? { title:'', desc:'', img:'' } : data[editCat][index];
+  const item = (index === null) ? { title:'', desc:'', img:'', gallery:[] } : data[editCat][index];
 
   modalTitle.textContent = (index === null) ? '➕ Tambah Item Baru' : '✏️ Edit Item';
   fTitle.value = item.title || ''; fDesc.value = item.desc || ''; tempImg = item.img || '';
+  
+  // Siapkan galeri sementara
+  tempGallery = (item.gallery && Array.isArray(item.gallery)) ? [...item.gallery] : [];
+  renderAdminGalleryPreview();
+
+  heroFields.style.display = (editCat === 'hero') ? 'block' : 'none';
+  storyFields.style.display = (editCat === 'story') ? 'block' : 'none';
 
   if(editCat === 'hero'){
-    heroFields.style.display = 'block';
     fElement.value = item.element || ''; fTeam.value = item.team || ''; fStory.value = item.story || '';
-  } else {
-    heroFields.style.display = 'none'; fElement.value = ''; fTeam.value = ''; fStory.value = '';
   }
+
   updatePreview(); overlay.classList.add('show'); setTimeout(() => fTitle.focus(), 60);
 }
 
 function closeEditor(){
-  overlay.classList.remove('show'); editIndex = null; tempImg = '';
+  overlay.classList.remove('show'); editIndex = null; tempImg = ''; tempGallery = [];
   fTitle.value = ''; fDesc.value = ''; fFile.value = '';
 }
 btnCancel.onclick = closeEditor;
@@ -539,19 +880,28 @@ btnSave.onclick = async () => {
   if(!title){ alert('Judul tidak boleh kosong.'); fTitle.focus(); return; }
 
   const item = { title, desc, img: tempImg };
-  if(editCat === 'hero'){ item.element = fElement.value; item.team = fTeam.value.trim(); item.story = fStory.value.trim(); }
+  
+  if(editCat === 'hero'){ 
+    item.element = fElement.value; 
+    item.team = fTeam.value.trim(); 
+    item.story = fStory.value.trim(); 
+  } else if (editCat === 'story') {
+    item.gallery = tempGallery; // Simpan hasil upload galeri
+  }
 
   if(editIndex === null) data[editCat].push(item);
   else data[editCat][editIndex] = item;
 
   closeEditor(); 
-  renderContent(); // Tampilkan langsung di layar!
+  renderContent(); 
 
   if(window.saveToCloud) {
+    btnSave.textContent = '⏳ Menyimpan...';
+    btnSave.disabled = true;
     const success = await window.saveToCloud(data);
-    if(!success) alert("⚠️ Data tampil di layar, tapi gagal tersimpan ke internet. Cek koneksi atau aturan database Firebase.");
-  } else {
-    alert("⚠️ Firebase belum siap. Data hanya tersimpan sementara di HP ini.");
+    btnSave.textContent = 'Simpan';
+    btnSave.disabled = false;
+    if(!success) alert("⚠️ Data tampil di layar, tapi gagal tersimpan ke internet. Coba kurangi jumlah foto galeri.");
   }
 };
 
@@ -562,9 +912,8 @@ fFile.onchange = async e => {
     btnUpload.textContent = '⏳ Memproses...';
     tempImg = await compressImage(file, 900, 0.75); updatePreview();
   } catch(err) { alert('Gagal memuat gambar.'); }
-  finally{ btnUpload.textContent = '📁 Pilih dari Galeri'; fFile.value = ''; }
+  finally{ btnUpload.textContent = '📁 Upload Cover dari Galeri'; fFile.value = ''; }
 };
-btnUrl.onclick = () => { const u = prompt('Masukkan URL gambar (https://...)'); if(u && u.trim()){ tempImg = u.trim(); updatePreview(); } };
 btnRemoveImg.onclick = () => { tempImg = ''; updatePreview(); };
 
 function updateAdminUI(){
@@ -599,27 +948,26 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// --- JALANKAN WEB LANGSUNG ---
-// 1. Tampilkan data default secara instan
+// --- INISIALISASI ---
 updateAdminUI();
 renderTabs();
 renderContent();
+applyBackground(); 
 
-// 2. Di belakang layar, coba ambil data dari Firebase
 window.addEventListener('firebaseLoaded', async () => {
   try {
     const cloudData = await window.loadFromCloud();
     if (cloudData) {
-      data = cloudData; // Jika ada data di Firebase, ganti data di layar
+      data = cloudData; 
+      if(!data._settings) data._settings = { bgUrl: DEFAULT_BG };
+      
+      applyBackground(); 
       renderContent();
-      console.log("✅ Data berhasil dimuat dari Firebase Cloud.");
     } else {
-      // Jika Firebase kosong, simpan data default ke Firebase
       await window.saveToCloud(data);
-      console.log("☁️ Database kosong, data awal berhasil diunggah.");
     }
   } catch(e) {
-    console.warn("⚠️ Gagal sinkronisasi dengan Firebase. Web tetap berjalan menggunakan data lokal.");
+    console.warn("Gagal sinkronisasi.");
   }
 });
 </script>
