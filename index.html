@@ -1,5 +1,15 @@
 ```html
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚔️ Guardian Tales · INFO GTDV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
     --gold: #ffd700;
     --gold-dark: #b8860b;
@@ -7,369 +17,2156 @@
     --text: #f0f3ff;
     --muted: #aab2d6;
     --danger: #ff5f7e;
-    --glass-blur: 8px;
-    --glass-alpha: 0.14;
-    --glass-alpha-low: 0.04;
-    --glass-border-alpha: 0.22;
-    --card-blur: 0px;
+
+    /* VARIABEL DINAMIS LIQUID GLASS (KEBENINGAN & TEPI) */
+    --glass-bg-alpha: 0.12;
+    --glass-blur: 14px;
+    --glass-sat: 160%;
+    --glass-border-width: 1px;
+    --glass-border-alpha: 0.28;
+    --glass-border-rgb: 255, 255, 255;
+    --glass-glow-alpha: 0.25;
+    --glass-radius: 16px;
   }
-<!-- ... existing code ... -->
-  /* ===== LIQUID GLASS BENING RINGAN (60 FPS) ===== */
+
+  html, body {
+    min-height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: #070a18;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .brand span, .cat-title {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.8px;
+  }
+
+  .fantasy-glow-text {
+    text-shadow: 0 0 14px rgba(255, 215, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.8);
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255, 215, 0, 0.45); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+  /* ===== LAYER BACKGROUND ===== */
+  #bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 25%, #162044 0%, #070a18 75%);
+    pointer-events: none;
+  }
+  #bg-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+  #bg-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 8, 20, 0.35) 0%, rgba(5, 8, 20, 0.15) 50%, rgba(5, 8, 20, 0.55) 100%);
+    pointer-events: none;
+  }
+
+  /* ===== EFEK LIQUID GLASS BENING DINAMIS ===== */
+  .glass-surface,
   .glass-panel {
-    background: linear-gradient(135deg, rgba(255, 255, 255, var(--glass-alpha)) 0%, rgba(255, 255, 255, var(--glass-alpha-low)) 100%);
+    background: rgba(255, 255, 255, var(--glass-bg-alpha));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    border: var(--glass-border-width) solid rgba(var(--glass-border-rgb), var(--glass-border-alpha));
+    border-radius: var(--glass-radius);
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.32),
+      inset 0 1px 0 rgba(var(--glass-border-rgb), var(--glass-glow-alpha)),
+      inset 0 0 18px rgba(var(--glass-border-rgb), calc(var(--glass-glow-alpha) * 0.35));
+    position: relative;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: rgba(255, 255, 255, var(--glass-bg-alpha));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    border-bottom: var(--glass-border-width) solid rgba(var(--glass-border-rgb), var(--glass-border-alpha));
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), inset 0 -1px 0 rgba(var(--glass-border-rgb), calc(var(--glass-glow-alpha) * 0.5));
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-icon { font-size: 22px; flex-shrink: 0; }
+  .brand-text span {
+    background: linear-gradient(180deg, #fff, var(--gold), var(--gold-dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 16px;
+    font-weight: 800;
+    display: block;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .brand-text small {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  .hbtns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .cloud-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .cloud-pill.ok { color: #6ee7b7; border-color: rgba(110, 231, 183, 0.45); }
+  .cloud-pill.err { color: #fda4af; border-color: rgba(253, 164, 175, 0.45); }
+
+  .btn-glass {
+    padding: 7px 12px;
+    border-radius: calc(var(--glass-radius) * 0.65);
+    background: rgba(255, 255, 255, var(--glass-bg-alpha));
     backdrop-filter: blur(var(--glass-blur));
     -webkit-backdrop-filter: blur(var(--glass-blur));
-    border: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    border: var(--glass-border-width) solid rgba(var(--glass-border-rgb), var(--glass-border-alpha));
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: 'Poppins', sans-serif;
+    white-space: nowrap;
+  }
+  .btn-glass:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  .btn-liquid {
     position: relative;
     overflow: hidden;
-    border-radius: 16px;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(45deg, var(--gold), var(--gold-dark), #fff3b0, var(--gold));
+    background-size: 300% 300%;
+    animation: liquidGradient 4s ease infinite;
+    color: #1a1005;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.35), inset 0 0 8px rgba(255, 255, 255, 0.55);
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.25s;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 12px;
+    white-space: nowrap;
   }
-<!-- ... existing code ... -->
-  /* ===== PANEL POSISI KARAKTER MENGAMBANG ===== */
-  #posPanel {
+  .btn-liquid:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255, 215, 0, 0.55); }
+  @keyframes liquidGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+  body.admin #adminBtn {
+    background: linear-gradient(45deg, #ff5f7e, #d42040, #ff8fa3, #ff5f7e);
+    background-size: 300% 300%;
+    border-color: #ff8fa3;
+    color: #fff;
+  }
+
+  /* ===== KARAKTER TENGAH ===== */
+  #center-image-container {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+    overflow: visible;
+  }
+  #centerImage {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: none;
+    filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.85));
+    transform-origin: center bottom;
+    transition: transform 0.08s linear;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  body.pos-editing #center-image-container {
+    pointer-events: auto;
+    cursor: grab;
+  }
+  body.pos-editing #center-image-container:active { cursor: grabbing; }
+  body.pos-editing #centerImage {
+    outline: 2px dashed var(--gold);
+    outline-offset: 6px;
+  }
+
+  /* ===== PANEL KIRI / PILIHAN ===== */
+  #left-panel {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 20;
+  }
+  .panel-header {
+    font-size: 15px;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+  }
+
+  nav#tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .tab {
+    background: rgba(255, 255, 255, calc(var(--glass-bg-alpha) * 0.8));
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: var(--glass-border-width) solid rgba(var(--glass-border-rgb), calc(var(--glass-border-alpha) * 0.8));
+    color: var(--muted);
+    padding: 8px 6px;
+    border-radius: calc(var(--glass-radius) * 0.55);
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: 0.2s;
+  }
+  .tab:hover { color: #fff; border-color: rgba(255, 215, 0, 0.5); }
+  .tab.active {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.28), rgba(255, 215, 0, 0.08));
+    color: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: calc(var(--glass-radius) * 0.55);
+    background: rgba(255, 255, 255, calc(var(--glass-bg-alpha) * 0.75));
+    border: var(--glass-border-width) solid rgba(var(--glass-border-rgb), calc(var(--glass-border-alpha) * 0.8));
+    color: #fff;
+    font-family: inherit;
+    outline: none;
+    font-size: 12px;
+    transition: 0.2s;
+  }
+  .search-wrap input::placeholder { color: rgba(255, 255, 255, 0.6); }
+  .search-wrap input:focus { border-color: var(--gold); }
+
+  /* ===== DAFTAR KARTU ===== */
+  #bottom-panel { z-index: 20; display: flex; flex-direction: column; }
+  .list-header {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-shadow: 0 2px 5px #000;
+  }
+  .list-header span {
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    color: var(--text);
+  }
+
+  .item-card {
+    background: rgba(255, 255, 255, var(--glass-bg-alpha));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    border: var(--glass-border-width) solid rgba(var(--glass-border-rgb), var(--glass-border-alpha));
+    border-radius: var(--glass-radius);
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(var(--glass-border-rgb), var(--glass-glow-alpha));
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .item-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 8px 22px rgba(255, 215, 0, 0.3);
+  }
+  .item-thumb {
+    width: 100%;
+    aspect-ratio: 1;
+    background: rgba(10, 15, 35, 0.55);
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .item-info {
+    padding: 8px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.25);
+  }
+  .item-info h4 {
+    font-size: 11.5px;
+    color: var(--gold);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .item-info small {
+    font-size: 9.5px;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .add-card-btn {
+    border: 2px dashed rgba(255, 215, 0, 0.55);
+    background: rgba(255, 255, 255, var(--glass-bg-alpha));
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border-radius: var(--glass-radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 11.5px;
+    min-height: 120px;
+    transition: 0.2s;
+  }
+  .add-card-btn:hover { background: rgba(255, 215, 0, 0.15); border-color: var(--gold); }
+  .add-card-btn span { font-size: 26px; line-height: 1; margin-bottom: 4px; }
+
+  /* ===== LAYOUT MODE: VERTIKAL ===== */
+  body.layout-vertical { overflow-y: auto; }
+  body.layout-vertical #main-shell {
+    position: relative;
+    z-index: 10;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 12px 14px 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  body.layout-vertical #center-image-container {
+    width: 100%;
+    height: 310px;
+  }
+  body.layout-vertical .cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  /* ===== LAYOUT MODE: HORIZONTAL ===== */
+  body.layout-horizontal { height: 100vh; overflow: hidden; }
+  body.layout-horizontal #main-shell {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 64px);
+    z-index: 10;
+  }
+  body.layout-horizontal #center-image-container {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(72vw, 720px);
+    height: 84vh;
+    z-index: 5;
+  }
+  body.layout-horizontal #left-panel {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    width: clamp(230px, 24vw, 290px);
+  }
+  body.layout-horizontal #bottom-panel {
+    position: absolute;
+    bottom: 22px;
+    right: 22px;
+    width: min(64vw, 820px);
+    align-items: flex-end;
+  }
+  body.layout-horizontal .list-header { width: 100%; justify-content: flex-end; gap: 10px; }
+  body.layout-horizontal .cards-container {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  body.layout-horizontal .item-card,
+  body.layout-horizontal .add-card-btn {
+    flex: 0 0 118px;
+  }
+
+  /* ===== ADMIN BAR ===== */
+  .adminbar {
+    display: none;
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 55;
+    width: 95%;
+    max-width: 920px;
+  }
+  body.admin .adminbar { display: block; }
+  .adminbar > div {
+    background: rgba(255, 255, 255, var(--glass-bg-alpha));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    border: var(--glass-border-width) solid rgba(var(--glass-border-rgb), var(--glass-border-alpha));
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(var(--glass-border-rgb), var(--glass-glow-alpha));
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .adminbar span { font-size: 12px; font-weight: 700; color: #ff9eb1; }
+  .adminbar-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .adminbar button {
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  .adminbar button:hover { background: #fff; color: #000; }
+
+  /* ===== PANEL MENGAMBANG: POSISI KARAKTER & LIQUID GLASS ===== */
+  .floating-panel {
     display: none;
     position: fixed;
     bottom: 14px;
     left: 50%;
     transform: translateX(-50%);
-    width: min(94vw, 420px);
-    z-index: 95;
+    width: min(94vw, 460px);
+    max-height: 56vh;
+    overflow-y: auto;
+    z-index: 96;
     padding: 14px 16px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, var(--glass-alpha)) 0%, rgba(255, 255, 255, var(--glass-alpha-low)) 100%);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    border: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    background: rgba(12, 16, 36, 0.62);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 18px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   }
-<!-- ... existing code ... -->
-  /* ===== HEADER ===== */
-  header {
-    height: 65px;
+  .floating-panel.show { display: block; animation: popUp 0.22s ease; }
+  @keyframes popUp { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+  .fp-head {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 0 18px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, var(--glass-alpha)) 0%, rgba(255, 255, 255, var(--glass-alpha-low)) 100%);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    border-bottom: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.18);
-    position: sticky;
-    top: 0;
-    z-index: 60;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
-<!-- ... existing code ... -->
-  .item-card {
-    background: linear-gradient(135deg, rgba(255, 255, 255, var(--glass-alpha)) 0%, rgba(255, 255, 255, var(--glass-alpha-low)) 100%);
-    backdrop-filter: blur(var(--card-blur));
-    -webkit-backdrop-filter: blur(var(--card-blur));
-    border: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
-    border-radius: 14px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  .fp-head h4 { font-size: 14px; color: var(--gold); }
+  .fp-sub { font-size: 11px; color: var(--muted); }
+
+  .slider-row {
     display: flex;
     flex-direction: column;
-    position: relative;
+    gap: 4px;
+    margin-bottom: 10px;
   }
-<!-- ... existing code ... -->
+  .slider-row-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .slider-row-head span:last-child { color: var(--cyan); }
+  .slider-row input[type="range"] {
+    width: 100%;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .preset-btn {
+    padding: 7px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    border-color: var(--gold);
+    background: rgba(255, 215, 0, 0.2);
+    color: var(--gold);
+  }
+
+  .color-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .color-chip {
+    padding: 5px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .color-chip.active { border-color: var(--gold); color: var(--gold); }
+  #glassCustomColor {
+    width: 32px;
+    height: 26px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .fp-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  /* ===== MODALS ===== */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .overlay.show { display: flex; }
+
   .modal {
     width: 100%;
     max-width: 480px;
     max-height: 90vh;
     overflow-y: auto;
-    background: linear-gradient(135deg, rgba(255, 255, 255, var(--glass-alpha)) 0%, rgba(255, 255, 255, var(--glass-alpha-low)) 100%);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    border: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
-    border-radius: 18px;
+    background: rgba(255, 255, 255, var(--glass-bg-alpha));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    border: var(--glass-border-width) solid rgba(var(--glass-border-rgb), var(--glass-border-alpha));
+    border-radius: var(--glass-radius);
     padding: 20px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(var(--glass-border-rgb), var(--glass-glow-alpha));
     position: relative;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
   }
-<!-- ... existing code ... -->
-  .adminbar > div {
-    background: linear-gradient(135deg, rgba(255, 255, 255, var(--glass-alpha)) 0%, rgba(255, 95, 126, 0.14) 100%);
-    border: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
+  .modal h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+    color: var(--gold);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+    padding-bottom: 8px;
+  }
+  .modal label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--gold);
+    margin: 10px 0 5px;
+  }
+  .modal input[type="text"],
+  .modal input[type="password"],
+  .modal textarea,
+  .modal select {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     color: #fff;
-    padding: 10px 15px;
-    border-radius: 50px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    font-family: inherit;
+    font-size: 12.5px;
+    outline: none;
   }
-<!-- ... existing code ... -->
-  #lightboxOverlay img {
-    max-width: 92vw;
-    max-height: 85vh;
+  .modal input:focus, .modal textarea:focus, .modal select:focus { border-color: var(--gold); }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .ghost {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 14px;
     border-radius: 10px;
-    border: 2px solid var(--gold);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ghost:hover { background: rgba(255, 255, 255, 0.22); }
+
+  /* ===== MODAL DETAIL 3 BAGIAN + SLIDE ===== */
+  .detail-modal { max-width: 560px; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .detail-header-img { width: 100%; height: 190px; position: relative; background: #050814; }
+  .detail-header-img img { width: 100%; height: 100%; object-fit: cover; }
+  .detail-header-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 14, 32, 0.95), transparent 65%);
+  }
+  .detail-header-text { position: absolute; bottom: 12px; left: 16px; right: 16px; z-index: 2; }
+  .detail-header-text h2 { font-size: 21px; color: #fff; text-shadow: 0 2px 8px #000; }
+  .detail-cat-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
   }
 
-  .glass-presets {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
+  .slide-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 10px 14px 6px;
   }
-  .glass-preset-btn {
-    padding: 8px 6px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    background: rgba(0, 0, 0, 0.35);
-    color: var(--text);
+  .slide-pills { display: flex; gap: 6px; flex: 1; justify-content: center; }
+  .slide-pill {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--muted);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     transition: 0.2s;
-    text-align: center;
   }
-  .glass-preset-btn:hover,
-  .glass-preset-btn.active {
+  .slide-pill.active {
     background: rgba(255, 215, 0, 0.22);
     border-color: var(--gold);
     color: var(--gold);
   }
-  .glass-check-row {
+  .slide-arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .slides-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slides-track::-webkit-scrollbar { display: none; }
+  .slide-page {
+    flex: 0 0 100%;
+    width: 100%;
+    scroll-snap-align: start;
+    padding: 10px 16px 14px;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .section-box {
+    font-size: 12.5px;
+    line-height: 1.6;
+    background: rgba(0, 0, 0, 0.32);
+    padding: 12px;
+    border-radius: 10px;
+    border-left: 3px solid var(--gold);
+    white-space: pre-wrap;
+  }
+
+  .slide-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 0 8px;
+  }
+  .slide-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    transition: 0.2s;
+  }
+  .slide-dot.active { background: var(--gold); width: 18px; border-radius: 999px; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .gallery-grid img {
+    width: 100%;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .detail-footer {
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    gap: 8px;
+  }
+  .detail-admin-btns { display: none; gap: 6px; }
+  body.admin .detail-admin-btns { display: flex; }
+
+  /* ===== PREVIEW & GALLERY ADMIN ===== */
+  .imgrow { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .preview {
+    width: 84px;
+    height: 64px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px dashed rgba(255, 255, 255, 0.3);
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-top: 12px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    font-size: 12px;
-    cursor: pointer;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--muted);
+    overflow: hidden;
+    flex-shrink: 0;
   }
-  .glass-check-row input[type="checkbox"] {
+  .preview img { width: 100%; height: 100%; object-fit: cover; }
+
+  .admin-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .admin-gallery-item {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .admin-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+  .admin-gallery-item button {
+    position: absolute;
+    top: 2px;
+    right: 2px;
     width: 16px;
     height: 16px;
-    accent-color: var(--gold);
+    background: #ff2e55;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 10px;
     cursor: pointer;
   }
-<!-- ... existing code ... -->
-      <button id="changeBgBtn">🖼️ Background</button>
-      <button id="changeCharBtn" style="background: rgba(0, 229, 255, 0.2); border-color: #00e5ff; color: #00e5ff;">🧍 Karakter Tengah</button>
-      <button id="posCharBtn" style="background: rgba(255, 215, 0, 0.2); border-color: #ffd700; color: #ffd700;">✋ Posisi Karakter</button>
-      <button id="glassBtn" style="background: rgba(167, 139, 250, 0.2); border-color: #a78bfa; color: #ddd6fe;">✨ Efek Kaca</button>
-      <button id="manageCatBtn">📁 Kategori</button>
-      <button id="syncCloudBtn" style="background: rgba(110, 231, 183, 0.2); border-color: #6ee7b7; color: #6ee7b7;">🔄 Sinkron Ulang</button>
-      <button id="logoutBtn" style="background: #ff5f7e;">Keluar</button>
-<!-- ... existing code ... -->
-<!-- MODAL PESAN -->
-<div class="overlay" id="msgOverlay">
-<!-- ... existing code ... -->
+
+  #chromaCanvas {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    background: repeating-conic-gradient(#1c2238 0% 25%, #12172a 0% 50%) 50% / 16px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 10px;
+  }
+
+  #lightboxOverlay img {
+    max-width: 92vw;
+    max-height: 85vh;
+    border-radius: 12px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+  }
+
+  @media (max-width: 600px) {
+    .brand-text span { font-size: 14px; }
+    .brand-text small { display: none; }
+    .cloud-pill { font-size: 10px; padding: 4px 8px; }
+  }
+</style>
+</head>
+<body class="layout-vertical">
+
+<!-- BACKGROUND -->
+<div id="bg-layer">
+  <img id="bg-img" src="" alt="Latar Belakang" onerror="this.style.display='none';">
 </div>
 
-<!-- MODAL PENGATURAN LIQUID GLASS -->
-<div class="overlay" id="glassModal">
-  <div class="modal" style="max-width: 440px;">
-    <h3 class="fantasy-glow-text">✨ Pengaturan Liquid Glass</h3>
-    <label>Preset Cepat</label>
-    <div class="glass-presets">
-      <button type="button" class="glass-preset-btn" data-preset="super">⚡ Super Ringan</button>
-      <button type="button" class="glass-preset-btn" data-preset="ringan">⚖️ Ringan</button>
-      <button type="button" class="glass-preset-btn" data-preset="bening">💎 Bening Maksimal</button>
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <div class="brand-icon">⚔️</div>
+    <div class="brand-text">
+      <span class="fantasy-glow-text">GUARDIAN TALES · GTDV</span>
+      <small>HERO · SENJATA · EVENT · ART</small>
+    </div>
+  </div>
+  <div class="hbtns">
+    <span id="cloudStatus" class="cloud-pill">⏳ Menghubungkan...</span>
+    <button id="layoutToggleBtn" class="btn-glass">🖥️ Horizontal</button>
+    <button id="adminBtn" class="btn-liquid">🔒 Admin</button>
+  </div>
+</header>
+
+<!-- WADAH UTAMA -->
+<main id="main-shell">
+  <div id="center-image-container">
+    <img id="centerImage" src="" alt="Karakter Tengah" onerror="this.style.display='none';">
+  </div>
+
+  <aside id="left-panel" class="glass-panel">
+    <div class="panel-header fantasy-glow-text">⚙️ PILIHAN</div>
+    <nav id="tabs"></nav>
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="🔍 Cari nama, skill, atau party...">
+    </div>
+  </aside>
+
+  <section id="bottom-panel">
+    <div class="list-header">
+      <div id="listTitle" class="fantasy-glow-text">HERO</div>
+      <span id="itemCount">0 item</span>
+    </div>
+    <div class="cards-container" id="cardsContainer"></div>
+  </section>
+</main>
+
+<!-- ADMIN BAR -->
+<div class="adminbar">
+  <div>
+    <span>🛠️ Mode Admin</span>
+    <div class="adminbar-btns">
+      <button id="changeBgBtn">🖼️ Background</button>
+      <button id="changeCharBtn">🧍 Karakter Tengah</button>
+      <button id="posCharBtn">✋ Posisi Karakter</button>
+      <button id="glassBtn" style="border-color: #6ee7b7; color: #6ee7b7;">✨ Liquid Glass</button>
+      <button id="manageCatBtn">📁 Kategori</button>
+      <button id="syncCloudBtn">🔄 Sinkron Ulang</button>
+      <button id="logoutBtn" style="background: #ff5f7e; border-color: #ff8fa3;">Keluar</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL MENGAMBANG: PENGATURAN LIQUID GLASS (KEBENINGAN & TEPI) -->
+<div id="glassPanel" class="floating-panel">
+  <div class="fp-head">
+    <h4>✨ Setingan Liquid Glass</h4>
+    <span class="fp-sub">Kebeningan & Tepi Real-time</span>
+  </div>
+
+  <div class="preset-grid">
+    <button type="button" class="preset-btn" data-gpreset="super">💎 Super Bening</button>
+    <button type="button" class="preset-btn" data-gpreset="standar">🫧 Liquid Standar</button>
+    <button type="button" class="preset-btn" data-gpreset="frosted">❄️ Frosted Gelap</button>
+    <button type="button" class="preset-btn" data-gpreset="emas">✨ Tepi Emas</button>
+  </div>
+
+  <div class="slider-row">
+    <div class="slider-row-head"><span>Kebeningan Latar (0% = Super Bening)</span><span id="gBgAlphaVal">12%</span></div>
+    <input id="gBgAlpha" type="range" min="0" max="50" value="12">
+  </div>
+  <div class="slider-row">
+    <div class="slider-row-head"><span>Efek Buram (Backdrop Blur)</span><span id="gBlurVal">14px</span></div>
+    <input id="gBlur" type="range" min="0" max="40" value="14">
+  </div>
+  <div class="slider-row">
+    <div class="slider-row-head"><span>Saturasi Kaca</span><span id="gSatVal">160%</span></div>
+    <input id="gSat" type="range" min="100" max="240" value="160">
+  </div>
+  <div class="slider-row">
+    <div class="slider-row-head"><span>Ketebalan Garis Tepi</span><span id="gBorderWVal">1px</span></div>
+    <input id="gBorderW" type="range" min="0" max="4" step="0.5" value="1">
+  </div>
+  <div class="slider-row">
+    <div class="slider-row-head"><span>Opasitas Garis Tepi</span><span id="gBorderAVal">28%</span></div>
+    <input id="gBorderA" type="range" min="0" max="100" value="28">
+  </div>
+  <div class="slider-row">
+    <div class="slider-row-head"><span>Kilau Tepi Inset (Liquid Glow)</span><span id="gGlowVal">25%</span></div>
+    <input id="gGlow" type="range" min="0" max="100" value="25">
+  </div>
+  <div class="slider-row">
+    <div class="slider-row-head"><span>Kelengkungan Sudut Tepi</span><span id="gRadiusVal">16px</span></div>
+    <input id="gRadius" type="range" min="0" max="30" value="16">
+  </div>
+
+  <div style="font-size:11px; color:var(--gold); font-weight:600; margin-bottom:5px;">Warna Tepi Kaca</div>
+  <div class="color-row">
+    <button type="button" class="color-chip" data-rgb="255,255,255">⚪ Putih Kristal</button>
+    <button type="button" class="color-chip" data-rgb="255,215,0">🟡 Emas</button>
+    <button type="button" class="color-chip" data-rgb="0,229,255">🔵 Cyan</button>
+    <input id="glassCustomColor" type="color" value="#ffffff" title="Warna Tepi Kustom">
+  </div>
+
+  <div class="fp-actions">
+    <button type="button" class="ghost" id="resetGlassBtn">↺ Reset</button>
+    <div style="display:flex; gap:6px;">
+      <button type="button" class="ghost" id="cancelGlassBtn">Batal</button>
+      <button type="button" class="btn-liquid" id="saveGlassBtn">💾 Simpan ke Cloud</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL MENGAMBANG: POSISI KARAKTER -->
+<div id="posPanel" class="floating-panel">
+  <div class="fp-head">
+    <h4>✋ Posisi Karakter (<span id="posModeLabel">Vertikal</span>)</h4>
+    <span class="fp-sub">Geser langsung di layar</span>
+  </div>
+  <div class="slider-row">
+    <div class="slider-row-head"><span>Kiri / Kanan (X)</span><span id="posXVal">0px</span></div>
+    <input id="posXRange" type="range" min="-250" max="250" value="0">
+  </div>
+  <div class="slider-row">
+    <div class="slider-row-head"><span>Atas / Bawah (Y)</span><span id="posYRangeVal">0px</span></div>
+    <input id="posYRange" type="range" min="-200" max="200" value="0">
+  </div>
+  <div class="slider-row">
+    <div class="slider-row-head"><span>Ukuran / Skala</span><span id="posScaleVal">100%</span></div>
+    <input id="posScaleRange" type="range" min="40" max="180" value="100">
+  </div>
+  <div class="fp-actions">
+    <button type="button" class="ghost" id="resetPosBtn">↺ Reset</button>
+    <div style="display:flex; gap:6px;">
+      <button type="button" class="ghost" id="cancelPosBtn">Batal</button>
+      <button type="button" class="btn-liquid" id="savePosBtn">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETAIL ITEM (3 BAGIAN + SLIDE HORIZONTAL) -->
+<div class="overlay" id="detailOverlay">
+  <div class="modal detail-modal">
+    <div class="detail-header-img">
+      <img id="dImg" src="" alt="">
+      <div class="detail-header-text">
+        <span id="dCat" class="detail-cat-badge">HERO</span>
+        <h2 id="dTitle">Judul</h2>
+      </div>
     </div>
 
-    <label>Tingkat Blur Kaca (<span id="glassBlurVal">8px</span>)</label>
-    <div class="range-row">
-      <input id="glassBlurRange" type="range" min="0" max="20" value="8">
+    <div class="slide-nav">
+      <button type="button" class="slide-arrow" id="slidePrevBtn">‹</button>
+      <div class="slide-pills">
+        <button type="button" class="slide-pill active" data-slide="0">1. Identitas</button>
+        <button type="button" class="slide-pill" data-slide="1">2. Skill</button>
+        <button type="button" class="slide-pill" data-slide="2">3. Party</button>
+      </div>
+      <button type="button" class="slide-arrow" id="slideNextBtn">›</button>
     </div>
 
-    <label>Kebeningan / Transparansi (<span id="glassAlphaVal">14%</span>)</label>
-    <div class="range-row">
-      <input id="glassAlphaRange" type="range" min="3" max="45" value="14">
+    <div class="slides-track" id="slidesTrack">
+      <div class="slide-page">
+        <div class="section-box" id="dIdentitas"></div>
+        <div id="secGallery" style="display:none; margin-top:12px;">
+          <div style="font-size:11px; color:var(--cyan); font-weight:700;">🖼️ GALERI FOTO</div>
+          <div class="gallery-grid" id="dGallery"></div>
+        </div>
+      </div>
+      <div class="slide-page">
+        <div class="section-box" id="dSkill"></div>
+      </div>
+      <div class="slide-page">
+        <div class="section-box" id="dParty"></div>
+      </div>
     </div>
 
-    <label>Ketebalan Kilau Garis Tepi (<span id="glassBorderVal">22%</span>)</label>
-    <div class="range-row">
-      <input id="glassBorderRange" type="range" min="5" max="40" value="22">
+    <div class="slide-dots" id="slideDots">
+      <div class="slide-dot active"></div>
+      <div class="slide-dot"></div>
+      <div class="slide-dot"></div>
     </div>
 
-    <label class="glass-check-row">
-      <input id="glassCardBlurCheck" type="checkbox">
-      <span>Aktifkan Blur di Kartu Item (matikan agar scroll lebih ringan)</span>
-    </label>
+    <div class="detail-footer">
+      <div class="detail-admin-btns">
+        <button type="button" class="ghost" id="detailEditBtn">✏️ Edit</button>
+        <button type="button" class="ghost" id="detailDeleteBtn" style="color:#ff8fa3; border-color:rgba(255,95,126,0.4);">🗑️ Hapus</button>
+      </div>
+      <button type="button" class="btn-liquid" onclick="closeOverlay('detailOverlay')">Tutup</button>
+    </div>
+  </div>
+</div>
 
-    <div class="modal-actions" style="justify-content: space-between;">
-      <button type="button" class="ghost" id="resetGlassBtn">🔄 Reset Ringan</button>
-      <div style="display:flex; gap:10px;">
-        <button type="button" class="ghost" id="cancelGlassBtn">Batal</button>
-        <button type="button" class="btn-liquid" id="saveGlassBtn">Simpan</button>
+<!-- MODAL LOGIN ADMIN -->
+<div class="overlay" id="loginOverlay">
+  <div class="modal" style="max-width:360px;">
+    <h3>🔒 Masuk Mode Admin</h3>
+    <label>Kode Akses Admin</label>
+    <div style="display:flex; gap:6px;">
+      <input id="adminPassInput" type="password" placeholder="Masukkan kode admin...">
+      <button type="button" class="ghost" id="togglePassBtn" style="padding:0 12px;">👁️</button>
+    </div>
+    <div id="loginErr" style="color:#ff8fa3; font-size:11px; margin-top:8px; display:none;">Kode akses salah!</div>
+    <div class="modal-actions">
+      <button type="button" class="ghost" onclick="closeOverlay('loginOverlay')">Batal</button>
+      <button type="button" class="btn-liquid" id="submitLoginBtn">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TAMBAH / EDIT ITEM -->
+<div class="overlay" id="itemOverlay">
+  <div class="modal">
+    <h3 id="itemModalTitle">Tambah Item</h3>
+    <label>Kategori</label>
+    <select id="fCat"></select>
+
+    <label>Nama / Judul</label>
+    <input id="fTitle" type="text" placeholder="Contoh: Eunha">
+
+    <label>Subjudul (Elemen / Tipe)</label>
+    <input id="fSub" type="text" placeholder="Contoh: Basic · Support">
+
+    <label>Foto Utama</label>
+    <div class="imgrow">
+      <div class="preview" id="fImgPreview">Kosong</div>
+      <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+        <input id="fImgFile" type="file" accept="image/*" hidden>
+        <button type="button" class="ghost" onclick="document.getElementById('fImgFile').click()">📁 Upload Foto</button>
+        <input id="fImgUrl" type="text" placeholder="Atau tempel URL gambar...">
+      </div>
+    </div>
+
+    <label>1. Identitas (Lore / Deskripsi)</label>
+    <textarea id="fIdentitas" rows="3" placeholder="Tulis identitas, peran, atau lore..."></textarea>
+
+    <label>2. Skill (Serangan, Chain Skill, Pasif)</label>
+    <textarea id="fSkill" rows="3" placeholder="Tulis detail skill..."></textarea>
+
+    <label>3. Party (Buff Party & Rekomendasi Tim)</label>
+    <textarea id="fParty" rows="3" placeholder="Tulis buff party & rekomendasi tim..."></textarea>
+
+    <label>Galeri Foto Tambahan</label>
+    <input id="fGalleryFile" type="file" accept="image/*" multiple hidden>
+    <button type="button" class="ghost" onclick="document.getElementById('fGalleryFile').click()">➕ Tambah Foto Galeri</button>
+    <div class="admin-gallery-grid" id="fGalleryList"></div>
+
+    <div class="modal-actions">
+      <button type="button" class="ghost" onclick="closeOverlay('itemOverlay')">Batal</button>
+      <button type="button" class="btn-liquid" id="saveItemBtn">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PENGATURAN BACKGROUND -->
+<div class="overlay" id="bgOverlay">
+  <div class="modal" style="max-width:420px;">
+    <h3>🖼️ Pengaturan Background</h3>
+    <div class="imgrow">
+      <div class="preview" id="bgPreview">Kosong</div>
+      <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+        <input id="bgFileInput" type="file" accept="image/*" hidden>
+        <button type="button" class="ghost" onclick="document.getElementById('bgFileInput').click()">📁 Upload Gambar</button>
+        <input id="bgUrlInput" type="text" placeholder="Atau tempel URL background...">
+      </div>
+    </div>
+    <div class="modal-actions" style="justify-content:space-between;">
+      <button type="button" class="ghost" id="resetBgBtn">↺ Reset Default</button>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="ghost" onclick="closeOverlay('bgOverlay')">Batal</button>
+        <button type="button" class="btn-liquid" id="saveBgBtn">💾 Simpan</button>
       </div>
     </div>
   </div>
 </div>
 
+<!-- MODAL KARAKTER TENGAH + CHROMA KEY -->
+<div class="overlay" id="charOverlay">
+  <div class="modal" style="max-width:450px;">
+    <h3>🧍 Karakter Tengah (Green Screen)</h3>
+    <canvas id="chromaCanvas"></canvas>
+    <input id="charFileInput" type="file" accept="image/*" hidden>
+    <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <button type="button" class="ghost" style="flex:1;" onclick="document.getElementById('charFileInput').click()">📁 Upload Foto</button>
+      <button type="button" class="ghost" id="resetCharBtn">↺ Reset Default</button>
+    </div>
+    <div class="slider-row">
+      <div class="slider-row-head"><span>Toleransi Hijau</span><span id="tolVal">65</span></div>
+      <input id="tolRange" type="range" min="0" max="150" value="65">
+    </div>
+    <div class="slider-row">
+      <div class="slider-row-head"><span>Kehalusan Tepi</span><span id="softVal">20</span></div>
+      <input id="softRange" type="range" min="0" max="60" value="20">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="ghost" onclick="closeOverlay('charOverlay')">Batal</button>
+      <button type="button" class="btn-liquid" id="saveCharBtn">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL KATEGORI -->
+<div class="overlay" id="catOverlay">
+  <div class="modal" style="max-width:380px;">
+    <h3>📁 Kelola Kategori</h3>
+    <div style="display:flex; gap:6px; margin-bottom:12px;">
+      <input id="newCatInput" type="text" placeholder="Nama kategori baru...">
+      <button type="button" class="btn-liquid" id="addCatBtn">Tambah</button>
+    </div>
+    <div id="catList" style="display:flex; flex-direction:column; gap:6px;"></div>
+    <div class="modal-actions">
+      <button type="button" class="ghost" onclick="closeOverlay('catOverlay')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PESAN -->
+<div class="overlay" id="msgOverlay">
+  <div class="modal" style="max-width:380px;">
+    <h3 id="msgTitle">Informasi</h3>
+    <p id="msgText" style="font-size:13px; line-height:1.5; white-space:pre-wrap;"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-liquid" onclick="closeOverlay('msgOverlay')">Mengerti</button>
+    </div>
+  </div>
+</div>
+
 <!-- LIGHTBOX GALERI -->
-<!-- ... existing code ... -->
+<div class="overlay" id="lightboxOverlay" onclick="closeOverlay('lightboxOverlay')">
+  <img id="lightboxImg" src="" alt="Preview">
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBQF43sUbMbuvvAUYe8i3ZBH2QVtAQsPC0",
+    authDomain: "dvann-bb860.firebaseapp.com",
+    projectId: "dvann-bb860",
+    storageBucket: "dvann-bb860.firebasestorage.app",
+    messagingSenderId: "545632164385",
+    appId: "1:545632164385:web:03a21efe978b0f423fa160",
+    measurementId: "G-8HV1D14MSJ"
+  };
+
+  let db = null;
+  try {
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+  } catch (e) {
+    console.warn("Firebase init gagal, menggunakan mode lokal:", e);
+  }
+
+  window.cloudAPI = {
+    saveDoc: async (docId, data) => {
+      if (!db) return { ok: false, code: 'no-db' };
+      try {
+        await setDoc(doc(db, "gtdata", docId), data);
+        return { ok: true };
+      } catch (e) {
+        return { ok: false, code: e.code || e.message };
+      }
+    },
+    deleteDoc: async (docId) => {
+      if (!db) return { ok: false };
+      try {
+        await deleteDoc(doc(db, "gtdata", docId));
+        return { ok: true };
+      } catch (e) {
+        return { ok: false, code: e.code || e.message };
+      }
+    },
+    listenAll: (onData, onErr) => {
+      if (!db) return null;
+      try {
+        return onSnapshot(collection(db, "gtdata"), (snap) => {
+          const docs = {};
+          snap.forEach((d) => { docs[d.id] = d.data(); });
+          onData(docs);
+        }, onErr);
+      } catch (e) {
+        onErr(e);
+        return null;
+      }
+    }
+  };
+  window.dispatchEvent(new Event('cloudReady'));
+</script>
+
+<script>
+  // ===== SVG ARTWORK BAWAAN =====
+  const svgUri = (svg) => "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  const DEFAULT_CHAR_SVG = svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320"><defs><linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs><circle cx="120" cy="70" r="34" fill="#fde68a" stroke="#ffd700" stroke-width="4"/><path d="M90 60 Q120 25 150 60" fill="#1e293b"/><rect x="85" y="110" width="70" height="95" rx="18" fill="url(#c1)" stroke="#ffd700" stroke-width="3"/><path d="M70 120 L40 190 L65 200 L88 140 Z" fill="#1d4ed8"/><path d="M170 120 L200 190 L175 200 L152 140 Z" fill="#1d4ed8"/><rect x="178" y="45" width="12" height="145" rx="6" fill="#00e5ff"/><rect x="165" y="160" width="38" height="10" rx="4" fill="#ffd700"/></svg>`);
+  const EUNHA_SVG = svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#172554"/><circle cx="100" cy="95" r="46" fill="#fef3c7"/><path d="M52 90 Q100 30 148 90 Q152 50 100 35 Q48 50 52 90 Z" fill="#38bdf8"/><circle cx="82" cy="95" r="11" fill="none" stroke="#f43f5e" stroke-width="3"/><circle cx="118" cy="95" r="11" fill="none" stroke="#f43f5e" stroke-width="3"/><line x1="93" y1="95" x2="107" y2="95" stroke="#f43f5e" stroke-width="3"/></svg>`);
+  const KNIGHT_SVG = svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#1e1b4b"/><circle cx="100" cy="85" r="38" fill="#cbd5e1" stroke="#ffd700" stroke-width="4"/><rect x="75" y="75" width="50" height="16" rx="6" fill="#0f172a"/><path d="M60 130 L140 130 L150 190 L50 190 Z" fill="#2563eb" stroke="#ffd700" stroke-width="3"/></svg>`);
+
+  // ===== KONFIGURASI DEFAULT =====
+  const DEFAULT_GLASS = {
+    bgAlpha: 0.12,
+    blur: 14,
+    sat: 160,
+    borderWidth: 1,
+    borderAlpha: 0.28,
+    borderRgb: "255,255,255",
+    glowAlpha: 0.25,
+    radius: 16
+  };
+
+  const GLASS_PRESETS = {
+    super:   { bgAlpha: 0.02, blur: 6,  sat: 140, borderWidth: 1,   borderAlpha: 0.35, borderRgb: "255,255,255", glowAlpha: 0.35, radius: 18 },
+    standar: { bgAlpha: 0.12, blur: 14, sat: 160, borderWidth: 1,   borderAlpha: 0.28, borderRgb: "255,255,255", glowAlpha: 0.25, radius: 16 },
+    frosted: { bgAlpha: 0.34, blur: 26, sat: 180, borderWidth: 1.5, borderAlpha: 0.22, borderRgb: "255,255,255", glowAlpha: 0.15, radius: 16 },
+    emas:    { bgAlpha: 0.10, blur: 16, sat: 180, borderWidth: 1.5, borderAlpha: 0.65, borderRgb: "255,215,0",   glowAlpha: 0.45, radius: 18 }
+  };
+
   const DEFAULT_POS = {
     horizontal: { x: 0, y: 0, scale: 100 },
     vertical: { x: 0, y: 0, scale: 100 }
   };
 
-  const DEFAULT_GLASS = {
-    blur: 8,
-    alpha: 14,
-    borderAlpha: 22,
-    cardBlur: false
-  };
-<!-- ... existing code ... -->
-  const DEFAULT_DATA = {
+  const DEFAULT_ITEMS = [
+    {
+      id: "eunha",
+      cat: "HERO",
+      title: "Eunha",
+      sub: "Basic · Support",
+      img: EUNHA_SVG,
+      identitas: "Roh rubah berekor sembilan yang ceria dan penuh rasa ingin tahu. Sangat kuat di berbagai mode PvE maupun PvP.",
+      skill: "• Serangan Normal: Melempar jimat roh jarak jauh.\n• Chain Skill: Memberikan heal tim & damage area besar.\n• Pasif: Menurunkan pertahanan musuh secara berkala.",
+      party: "• Party Buff: +50% Basic Attack / Range Damage.\n• Rekomendasi Tim: Eunha, Kamael, Claude, Future Princess.",
+      gallery: []
+    },
+    {
+      id: "knight",
+      cat: "HERO",
+      title: "Ksatria (Knight)",
+      sub: "Basic · Warrior",
+      img: KNIGHT_SVG,
+      identitas: "Penjaga Kerajaan Kanterbury yang setia. Bisa menggunakan hampir semua jenis senjata.",
+      skill: "• Serangan Normal: Tebasan pedang atau tembakan busur.\n• Chain Skill: Serangan petir pemecah formasi.\n• Pasif: Ketahanan ekstra saat memimpin party.",
+      party: "• Party Buff: +36% Basic Attack.\n• Rekomendasi Tim: Knight, Future Knight, Eunha, Miya.",
+      gallery: []
+    }
+  ];
+
+  // ===== STATE APLIKASI =====
+  const STORAGE_KEY = "gtdv_state_v3";
+  let state = {
     bgImage: "",
-    centerImage: "",
+    centerImage: DEFAULT_CHAR_SVG,
     centerPos: JSON.parse(JSON.stringify(DEFAULT_POS)),
-    glassSettings: { ...DEFAULT_GLASS },
+    glass: { ...DEFAULT_GLASS },
     categories: ["HERO", "SENJATA", "EVENT", "ART"],
-<!-- ... existing code ... -->
+    items: JSON.parse(JSON.stringify(DEFAULT_ITEMS))
+  };
+
+  let activeCat = "HERO";
+  let isAdmin = false;
+  let editingId = null;
+  let tempItemImg = "";
+  let tempItemGallery = [];
+  let tempBgImg = "";
   let currentDetailItem = null;
-  let currentSlideIdx = 0;
   let glassDraft = null;
   let glassBackup = null;
+  let posDraft = null;
+  let posBackup = null;
+  let chromaRawImg = null;
+  let chromaResultData = "";
 
-  function applyGlassSettings(gs) {
-    const g = { ...DEFAULT_GLASS, ...(gs || {}) };
-    const root = document.documentElement.style;
-    const alpha = Math.max(0.03, Math.min(0.45, Number(g.alpha) / 100));
-    const alphaLow = Math.max(0.01, +(alpha * 0.3).toFixed(3));
-    const borderAlpha = Math.max(0.05, Math.min(0.40, Number(g.borderAlpha) / 100));
-    const blurPx = Math.max(0, Math.min(20, Number(g.blur)));
-    root.setProperty('--glass-blur', `${blurPx}px`);
-    root.setProperty('--glass-alpha', alpha.toFixed(2));
-    root.setProperty('--glass-alpha-low', alphaLow.toFixed(3));
-    root.setProperty('--glass-border-alpha', borderAlpha.toFixed(2));
-    root.setProperty('--card-blur', g.cardBlur ? `${blurPx}px` : '0px');
+  // ===== VERIFIKASI ADMIN TERSEMBUNYI =====
+  function verifyAdminCode(input) {
+    const target = [68, 86, 78, 49, 51, 53, 55, 103, 103];
+    if (!input || input.length !== target.length) return false;
+    for (let i = 0; i < target.length; i++) {
+      if (input.charCodeAt(i) !== target[i]) return false;
+    }
+    return true;
   }
-<!-- ... existing code ... -->
+
+  // ===== UTILITAS =====
+  function showMsg(title, text) {
+    document.getElementById("msgTitle").textContent = title;
+    document.getElementById("msgText").textContent = text;
+    openOverlay("msgOverlay");
+  }
+  function openOverlay(id) { document.getElementById(id).classList.add("show"); }
+  function closeOverlay(id) { document.getElementById(id).classList.remove("show"); }
+  window.closeOverlay = closeOverlay;
+
+  function setCloudStatus(type, text) {
+    const el = document.getElementById("cloudStatus");
+    el.className = "cloud-pill" + (type ? " " + type : "");
+    el.textContent = text;
+  }
+
+  function saveLocal() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function loadLocal() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = {
+            ...state,
+            ...parsed,
+            glass: { ...DEFAULT_GLASS, ...(parsed.glass || {}) },
+            centerPos: {
+              horizontal: { ...DEFAULT_POS.horizontal, ...(parsed.centerPos?.horizontal || {}) },
+              vertical: { ...DEFAULT_POS.vertical, ...(parsed.centerPos?.vertical || {}) }
+            }
+          };
+        }
+      }
+    } catch (e) {}
+  }
+
+  // ===== TERAPKAN LIQUID GLASS =====
+  function applyGlassSettings(g) {
+    const cfg = { ...DEFAULT_GLASS, ...(g || {}) };
+    const root = document.documentElement.style;
+    root.setProperty("--glass-bg-alpha", Number(cfg.bgAlpha).toFixed(2));
+    root.setProperty("--glass-blur", `${Number(cfg.blur)}px`);
+    root.setProperty("--glass-sat", `${Number(cfg.sat)}%`);
+    root.setProperty("--glass-border-width", `${Number(cfg.borderWidth)}px`);
+    root.setProperty("--glass-border-alpha", Number(cfg.borderAlpha).toFixed(2));
+    root.setProperty("--glass-border-rgb", cfg.borderRgb || "255,255,255");
+    root.setProperty("--glass-glow-alpha", Number(cfg.glowAlpha).toFixed(2));
+    root.setProperty("--glass-radius", `${Number(cfg.radius)}px`);
+  }
+
+  // ===== LAYOUT MODE =====
+  function getLayoutMode() {
+    return document.body.classList.contains("layout-horizontal") ? "horizontal" : "vertical";
+  }
+
+  function setLayoutMode(mode) {
+    const isHoriz = mode === "horizontal";
+    document.body.classList.toggle("layout-horizontal", isHoriz);
+    document.body.classList.toggle("layout-vertical", !isHoriz);
+    document.getElementById("layoutToggleBtn").textContent = isHoriz ? "📱 Vertikal" : "🖥️ Horizontal";
+    localStorage.setItem("gt_layout_mode", mode);
+    applyCenterPos();
+  }
+
+  function initLayoutMode() {
+    const saved = localStorage.getItem("gt_layout_mode");
+    if (saved === "horizontal" || saved === "vertical") {
+      setLayoutMode(saved);
+    } else {
+      setLayoutMode(window.innerWidth > window.innerHeight ? "horizontal" : "vertical");
+    }
+  }
+
+  // ===== RENDER VISUAL & POSISI =====
+  function applyCenterPos(customPos) {
+    const mode = getLayoutMode();
+    const p = customPos || state.centerPos[mode] || DEFAULT_POS[mode];
+    const img = document.getElementById("centerImage");
+    img.style.transform = `translate(${p.x}px, ${p.y}px) scale(${p.scale / 100})`;
+  }
+
+  function renderVisuals() {
+    const bgImg = document.getElementById("bg-img");
+    if (state.bgImage) {
+      bgImg.src = state.bgImage;
+      bgImg.style.display = "block";
+    } else {
+      bgImg.style.display = "none";
+    }
+
+    const cImg = document.getElementById("centerImage");
+    if (state.centerImage) {
+      cImg.src = state.centerImage;
+      cImg.style.display = "block";
+    } else {
+      cImg.style.display = "none";
+    }
+    applyCenterPos();
+  }
+
+  function renderTabs() {
+    const nav = document.getElementById("tabs");
+    nav.innerHTML = "";
+    if (!state.categories.includes(activeCat) && state.categories.length > 0) {
+      activeCat = state.categories[0];
+    }
+    state.categories.forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.className = "tab" + (cat === activeCat ? " active" : "");
+      btn.textContent = cat;
+      btn.onclick = () => {
+        activeCat = cat;
+        renderTabs();
+        renderCards();
+      };
+      nav.appendChild(btn);
+    });
+  }
+
+  function renderCards() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const container = document.getElementById("cardsContainer");
+    container.innerHTML = "";
+
+    const filtered = state.items.filter((item) => {
+      const matchCat = item.cat === activeCat;
+      if (!matchCat) return false;
+      if (!q) return true;
+      return (
+        (item.title || "").toLowerCase().includes(q) ||
+        (item.sub || "").toLowerCase().includes(q) ||
+        (item.identitas || item.desc || "").toLowerCase().includes(q) ||
+        (item.skill || "").toLowerCase().includes(q) ||
+        (item.party || item.team || "").toLowerCase().includes(q)
+      );
+    });
+
+    document.getElementById("listTitle").textContent = activeCat;
+    document.getElementById("itemCount").textContent = `${filtered.length} item`;
+
+    filtered.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+      card.innerHTML = `
+        <div class="item-thumb"><img src="${item.img || KNIGHT_SVG}" alt="${item.title}"></div>
+        <div class="item-info">
+          <h4>${item.title}</h4>
+          <small>${item.sub || item.cat}</small>
+        </div>
+      `;
+      card.onclick = () => openDetailModal(item);
+      container.appendChild(card);
+    });
+
+    if (isAdmin) {
+      const addBtn = document.createElement("div");
+      addBtn.className = "add-card-btn";
+      addBtn.innerHTML = `<span>＋</span>Tambah ${activeCat}`;
+      addBtn.onclick = () => openItemModal(null);
+      container.appendChild(addBtn);
+    }
+  }
+
   function renderAll() {
-    applyGlassSettings(state.glassSettings);
+    applyGlassSettings(state.glass);
     renderVisuals();
     renderTabs();
     renderCards();
   }
-<!-- ... existing code ... -->
-  async function saveMetaToCloud() {
-    setCloudStatus('', '⏳ Menyimpan...');
-    const res = await saveDocCloud('meta', {
-      categories: state.categories,
-      itemOrder: state.items.map(i => i.id),
-      glassSettings: state.glassSettings || DEFAULT_GLASS,
-      updatedAt: Date.now()
-    });
-    if (res.ok) setCloudStatus('ok', '☁️ Sinkron');
-    return res.ok;
+
+  // ===== MODAL DETAIL 3 BAGIAN + SLIDE =====
+  function goToSlide(idx) {
+    const track = document.getElementById("slidesTrack");
+    track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" });
+    updateSlideIndicators(idx);
   }
-<!-- ... existing code ... -->
-    if (docs.meta && Array.isArray(docs.meta.categories) && docs.meta.categories.length > 0) {
-      state.categories = docs.meta.categories;
+
+  function updateSlideIndicators(idx) {
+    document.querySelectorAll(".slide-pill").forEach((p, i) => p.classList.toggle("active", i === idx));
+    document.querySelectorAll(".slide-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+  }
+
+  function openDetailModal(item) {
+    currentDetailItem = item;
+    document.getElementById("dImg").src = item.img || KNIGHT_SVG;
+    document.getElementById("dCat").textContent = item.cat;
+    document.getElementById("dTitle").textContent = item.title;
+    document.getElementById("dIdentitas").textContent = item.identitas || item.desc || item.story || "Belum ada data identitas.";
+    document.getElementById("dSkill").textContent = item.skill || "Belum ada data skill.";
+    document.getElementById("dParty").textContent = item.party || item.team || "Belum ada data party.";
+
+    const gal = document.getElementById("dGallery");
+    gal.innerHTML = "";
+    if (Array.isArray(item.gallery) && item.gallery.length > 0) {
+      document.getElementById("secGallery").style.display = "block";
+      item.gallery.forEach((src) => {
+        const im = document.createElement("img");
+        im.src = src;
+        im.onclick = () => {
+          document.getElementById("lightboxImg").src = src;
+          openOverlay("lightboxOverlay");
+        };
+        gal.appendChild(im);
+      });
+    } else {
+      document.getElementById("secGallery").style.display = "none";
     }
-    if (docs.meta && docs.meta.glassSettings) {
-      state.glassSettings = { ...DEFAULT_GLASS, ...docs.meta.glassSettings };
-    }
-<!-- ... existing code ... -->
-  document.getElementById('addCatBtn').onclick = async () => {
-    const val = document.getElementById('newCatInput').value.trim().toUpperCase();
-    if (!val || state.categories.includes(val)) return;
-    state.categories.push(val);
-    document.getElementById('newCatInput').value = '';
-    saveLocal();
-    renderTabs();
-    renderCatModalList();
-    await saveMetaToCloud();
+
+    openOverlay("detailOverlay");
+    setTimeout(() => goToSlide(0), 30);
+  }
+
+  document.querySelectorAll(".slide-pill").forEach((btn) => {
+    btn.onclick = () => goToSlide(parseInt(btn.dataset.slide, 10));
+  });
+  document.getElementById("slidePrevBtn").onclick = () => {
+    const track = document.getElementById("slidesTrack");
+    const idx = Math.max(0, Math.round(track.scrollLeft / Math.max(1, track.clientWidth)) - 1);
+    goToSlide(idx);
   };
+  document.getElementById("slideNextBtn").onclick = () => {
+    const track = document.getElementById("slidesTrack");
+    const idx = Math.min(2, Math.round(track.scrollLeft / Math.max(1, track.clientWidth)) + 1);
+    goToSlide(idx);
+  };
+  document.getElementById("slidesTrack").addEventListener("scroll", (e) => {
+    const t = e.target;
+    if (t.clientWidth > 0) {
+      updateSlideIndicators(Math.round(t.scrollLeft / t.clientWidth));
+    }
+  });
+
+  // ===== KOMPRESI GAMBAR OTOMATIS (<650KB) =====
+  function compressImage(file, maxDim = 1280, isPng = false) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          let q = 0.85;
+          let out = c.toDataURL(isPng ? "image/png" : "image/jpeg", q);
+          while (!isPng && out.length > 650000 && q > 0.35) {
+            q -= 0.12;
+            out = c.toDataURL("image/jpeg", q);
+          }
+          resolve(out);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
 
   // ===== PENGATURAN LIQUID GLASS =====
-  const GLASS_PRESETS = {
-    super: { blur: 0, alpha: 18, borderAlpha: 20, cardBlur: false },
-    ringan: { blur: 8, alpha: 14, borderAlpha: 22, cardBlur: false },
-    bening: { blur: 16, alpha: 10, borderAlpha: 32, cardBlur: false }
-  };
-
-  function syncGlassModalUI() {
+  function syncGlassUI() {
     if (!glassDraft) return;
-    document.getElementById('glassBlurRange').value = glassDraft.blur;
-    document.getElementById('glassBlurVal').textContent = `${glassDraft.blur}px`;
-    document.getElementById('glassAlphaRange').value = glassDraft.alpha;
-    document.getElementById('glassAlphaVal').textContent = `${glassDraft.alpha}%`;
-    document.getElementById('glassBorderRange').value = glassDraft.borderAlpha;
-    document.getElementById('glassBorderVal').textContent = `${glassDraft.borderAlpha}%`;
-    document.getElementById('glassCardBlurCheck').checked = !!glassDraft.cardBlur;
+    document.getElementById("gBgAlpha").value = Math.round(glassDraft.bgAlpha * 100);
+    document.getElementById("gBgAlphaVal").textContent = `${Math.round(glassDraft.bgAlpha * 100)}%`;
 
-    document.querySelectorAll('.glass-preset-btn').forEach((btn) => {
-      const p = GLASS_PRESETS[btn.getAttribute('data-preset')];
-      const match = p && p.blur === glassDraft.blur && p.alpha === glassDraft.alpha && p.borderAlpha === glassDraft.borderAlpha && p.cardBlur === !!glassDraft.cardBlur;
-      btn.classList.toggle('active', !!match);
+    document.getElementById("gBlur").value = glassDraft.blur;
+    document.getElementById("gBlurVal").textContent = `${glassDraft.blur}px`;
+
+    document.getElementById("gSat").value = glassDraft.sat;
+    document.getElementById("gSatVal").textContent = `${glassDraft.sat}%`;
+
+    document.getElementById("gBorderW").value = glassDraft.borderWidth;
+    document.getElementById("gBorderWVal").textContent = `${glassDraft.borderWidth}px`;
+
+    document.getElementById("gBorderA").value = Math.round(glassDraft.borderAlpha * 100);
+    document.getElementById("gBorderAVal").textContent = `${Math.round(glassDraft.borderAlpha * 100)}%`;
+
+    document.getElementById("gGlow").value = Math.round(glassDraft.glowAlpha * 100);
+    document.getElementById("gGlowVal").textContent = `${Math.round(glassDraft.glowAlpha * 100)}%`;
+
+    document.getElementById("gRadius").value = glassDraft.radius;
+    document.getElementById("gRadiusVal").textContent = `${glassDraft.radius}px`;
+
+    document.querySelectorAll(".color-chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.rgb === glassDraft.borderRgb);
     });
     applyGlassSettings(glassDraft);
   }
 
-  document.getElementById('glassBtn').onclick = () => {
-    glassBackup = { ...DEFAULT_GLASS, ...(state.glassSettings || {}) };
+  document.getElementById("glassBtn").onclick = () => {
+    document.getElementById("posPanel").classList.remove("show");
+    document.body.classList.remove("pos-editing");
+    glassBackup = { ...DEFAULT_GLASS, ...state.glass };
     glassDraft = { ...glassBackup };
-    syncGlassModalUI();
-    openOverlay('glassModal');
+    syncGlassUI();
+    document.getElementById("glassPanel").classList.add("show");
   };
 
-  document.querySelectorAll('.glass-preset-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.getAttribute('data-preset');
-      if (GLASS_PRESETS[key]) {
-        glassDraft = { ...GLASS_PRESETS[key] };
-        syncGlassModalUI();
-      }
-    });
+  document.querySelectorAll("[data-gpreset]").forEach((btn) => {
+    btn.onclick = () => {
+      glassDraft = { ...GLASS_PRESETS[btn.dataset.gpreset] };
+      syncGlassUI();
+    };
   });
 
-  document.getElementById('glassBlurRange').oninput = (e) => {
-    glassDraft.blur = parseInt(e.target.value, 10);
-    syncGlassModalUI();
-  };
-  document.getElementById('glassAlphaRange').oninput = (e) => {
-    glassDraft.alpha = parseInt(e.target.value, 10);
-    syncGlassModalUI();
-  };
-  document.getElementById('glassBorderRange').oninput = (e) => {
-    glassDraft.borderAlpha = parseInt(e.target.value, 10);
-    syncGlassModalUI();
-  };
-  document.getElementById('glassCardBlurCheck').onchange = (e) => {
-    glassDraft.cardBlur = e.target.checked;
-    syncGlassModalUI();
+  document.getElementById("gBgAlpha").oninput = (e) => { glassDraft.bgAlpha = e.target.value / 100; syncGlassUI(); };
+  document.getElementById("gBlur").oninput = (e) => { glassDraft.blur = Number(e.target.value); syncGlassUI(); };
+  document.getElementById("gSat").oninput = (e) => { glassDraft.sat = Number(e.target.value); syncGlassUI(); };
+  document.getElementById("gBorderW").oninput = (e) => { glassDraft.borderWidth = Number(e.target.value); syncGlassUI(); };
+  document.getElementById("gBorderA").oninput = (e) => { glassDraft.borderAlpha = e.target.value / 100; syncGlassUI(); };
+  document.getElementById("gGlow").oninput = (e) => { glassDraft.glowAlpha = e.target.value / 100; syncGlassUI(); };
+  document.getElementById("gRadius").oninput = (e) => { glassDraft.radius = Number(e.target.value); syncGlassUI(); };
+
+  document.querySelectorAll(".color-chip").forEach((c) => {
+    c.onclick = () => { glassDraft.borderRgb = c.dataset.rgb; syncGlassUI(); };
+  });
+  document.getElementById("glassCustomColor").oninput = (e) => {
+    const hex = e.target.value;
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    glassDraft.borderRgb = `${r},${g},${b}`;
+    syncGlassUI();
   };
 
-  document.getElementById('resetGlassBtn').onclick = () => {
+  document.getElementById("resetGlassBtn").onclick = () => {
     glassDraft = { ...DEFAULT_GLASS };
-    syncGlassModalUI();
+    syncGlassUI();
   };
-
-  document.getElementById('cancelGlassBtn').onclick = () => {
-    applyGlassSettings(glassBackup || state.glassSettings);
-    closeOverlay('glassModal');
+  document.getElementById("cancelGlassBtn").onclick = () => {
+    applyGlassSettings(glassBackup || state.glass);
+    document.getElementById("glassPanel").classList.remove("show");
   };
-
-  document.getElementById('saveGlassBtn').onclick = async () => {
-    state.glassSettings = { ...glassDraft };
-    applyGlassSettings(state.glassSettings);
+  document.getElementById("saveGlassBtn").onclick = async () => {
+    state.glass = { ...glassDraft };
+    applyGlassSettings(state.glass);
     saveLocal();
-    closeOverlay('glassModal');
-    await saveMetaToCloud();
+    document.getElementById("glassPanel").classList.remove("show");
+    setCloudStatus("", "⏳ Menyimpan...");
+    const res = await window.cloudAPI.saveDoc("glass", { ...state.glass, updatedAt: Date.now() });
+    if (res.ok) setCloudStatus("ok", "☁️ Sinkron");
+    else handleCloudErr(res.code);
   };
-<!-- ... existing code ... -->
+
+  // ===== POSISI KARAKTER =====
+  function syncPosUI() {
+    if (!posDraft) return;
+    document.getElementById("posXRange").value = posDraft.x;
+    document.getElementById("posXVal").textContent = `${posDraft.x}px`;
+    document.getElementById("posYRange").value = posDraft.y;
+    document.getElementById("posYRangeVal").textContent = `${posDraft.y}px`;
+    document.getElementById("posScaleRange").value = posDraft.scale;
+    document.getElementById("posScaleVal").textContent = `${posDraft.scale}%`;
+    applyCenterPos(posDraft);
+  }
+
+  document.getElementById("posCharBtn").onclick = () => {
+    document.getElementById("glassPanel").classList.remove("show");
+    const mode = getLayoutMode();
+    document.getElementById("posModeLabel").textContent = mode === "horizontal" ? "Horizontal" : "Vertikal";
+    posBackup = { ...state.centerPos[mode] };
+    posDraft = { ...posBackup };
+    syncPosUI();
+    document.body.classList.add("pos-editing");
+    document.getElementById("posPanel").classList.add("show");
+  };
+
+  document.getElementById("posXRange").oninput = (e) => { posDraft.x = Number(e.target.value); syncPosUI(); };
+  document.getElementById("posYRange").oninput = (e) => { posDraft.y = Number(e.target.value); syncPosUI(); };
+  document.getElementById("posScaleRange").oninput = (e) => { posDraft.scale = Number(e.target.value); syncPosUI(); };
+
+  document.getElementById("resetPosBtn").onclick = () => {
+    posDraft = { x: 0, y: 0, scale: 100 };
+    syncPosUI();
+  };
+  document.getElementById("cancelPosBtn").onclick = () => {
+    applyCenterPos(posBackup);
+    document.body.classList.remove("pos-editing");
+    document.getElementById("posPanel").classList.remove("show");
+  };
+  document.getElementById("savePosBtn").onclick = async () => {
+    const mode = getLayoutMode();
+    state.centerPos[mode] = { ...posDraft };
+    saveLocal();
+    document.body.classList.remove("pos-editing");
+    document.getElementById("posPanel").classList.remove("show");
+    setCloudStatus("", "⏳ Menyimpan...");
+    const res = await window.cloudAPI.saveDoc("char", {
+      centerImage: state.centerImage,
+      centerPos: state.centerPos,
+      updatedAt: Date.now()
+    });
+    if (res.ok) setCloudStatus("ok", "☁️ Sinkron");
+    else handleCloudErr(res.code);
+  };
+
+  // Drag sentuh & mouse untuk karakter
+  let dragStart = null;
+  const charStage = document.getElementById("center-image-container");
+  const startDrag = (cx, cy) => {
+    if (!document.body.classList.contains("pos-editing") || !posDraft) return;
+    dragStart = { cx, cy, ox: posDraft.x, oy: posDraft.y };
+  };
+  const moveDrag = (cx, cy) => {
+    if (!dragStart || !posDraft) return;
+    posDraft.x = Math.max(-250, Math.min(250, Math.round(dragStart.ox + (cx - dragStart.cx))));
+    posDraft.y = Math.max(-200, Math.min(200, Math.round(dragStart.oy + (cy - dragStart.cy))));
+    syncPosUI();
+  };
+  const endDrag = () => { dragStart = null; };
+
+  charStage.addEventListener("mousedown", (e) => startDrag(e.clientX, e.clientY));
+  window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY));
+  window.addEventListener("mouseup", endDrag);
+  charStage.addEventListener("touchstart", (e) => { if (e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  window.addEventListener("touchmove", (e) => { if (dragStart && e.touches[0]) moveDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  window.addEventListener("touchend", endDrag);
+
+  // ===== ADMIN LOGIN & LOGOUT =====
+  document.getElementById("adminBtn").onclick = () => {
+    if (isAdmin) {
+      isAdmin = false;
+      document.body.classList.remove("admin", "pos-editing");
+      document.getElementById("glassPanel").classList.remove("show");
+      document.getElementById("posPanel").classList.remove("show");
+      document.getElementById("adminBtn").textContent = "🔒 Admin";
+      renderCards();
+    } else {
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("loginErr").style.display = "none";
+      openOverlay("loginOverlay");
+    }
+  };
+  document.getElementById("logoutBtn").onclick = () => document.getElementById("adminBtn").click();
+
+  document.getElementById("togglePassBtn").onclick = () => {
+    const inp = document.getElementById("adminPassInput");
+    const isPwd = inp.type === "password";
+    inp.type = isPwd ? "text" : "password";
+    document.getElementById("togglePassBtn").textContent = isPwd ? "🙈" : "👁️";
+  };
+
+  function doLogin() {
+    const val = document.getElementById("adminPassInput").value;
+    if (verifyAdminCode(val)) {
+      isAdmin = true;
+      document.body.classList.add("admin");
+      document.getElementById("adminBtn").textContent = "🔓 Keluar Admin";
+      closeOverlay("loginOverlay");
+      renderCards();
+    } else {
+      document.getElementById("loginErr").style.display = "block";
+    }
+  }
+  document.getElementById("submitLoginBtn").onclick = doLogin;
+  document.getElementById("adminPassInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") doLogin();
+  });
+
+  // ===== BACKGROUND =====
+  document.getElementById("changeBgBtn").onclick = () => {
+    tempBgImg = state.bgImage || "";
+    document.getElementById("bgUrlInput").value = tempBgImg.startsWith("data:") ? "" : tempBgImg;
+    document.getElementById("bgPreview").innerHTML = tempBgImg ? `<img src="${tempBgImg}">` : "Kosong";
+    openOverlay("bgOverlay");
+  };
+  document.getElementById("bgFileInput").onchange = async (e) => {
+    if (e.target.files[0]) {
+      tempBgImg = await compressImage(e.target.files[0], 1400, false);
+      document.getElementById("bgPreview").innerHTML = `<img src="${tempBgImg}">`;
+    }
+  };
+  document.getElementById("bgUrlInput").oninput = (e) => {
+    tempBgImg = e.target.value.trim();
+    document.getElementById("bgPreview").innerHTML = tempBgImg ? `<img src="${tempBgImg}">` : "Kosong";
+  };
+  document.getElementById("resetBgBtn").onclick = () => {
+    tempBgImg = "";
+    document.getElementById("bgUrlInput").value = "";
+    document.getElementById("bgPreview").innerHTML = "Kosong";
+  };
+  document.getElementById("saveBgBtn").onclick = async () => {
+    state.bgImage = tempBgImg;
+    saveLocal();
+    renderVisuals();
+    closeOverlay("bgOverlay");
+    setCloudStatus("", "⏳ Menyimpan...");
+    const res = await window.cloudAPI.saveDoc("bg", { bgImage: state.bgImage, updatedAt: Date.now() });
+    if (res.ok) setCloudStatus("ok", "☁️ Sinkron");
+    else handleCloudErr(res.code);
+  };
+
+  // ===== KARAKTER TENGAH & CHROMA KEY =====
+  function processChroma() {
+    if (!chromaRawImg) return;
+    const c = document.getElementById("chromaCanvas");
+    const maxW = 540;
+    let w = chromaRawImg.width, h = chromaRawImg.height;
+    if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+    c.width = w; c.height = h;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(chromaRawImg, 0, 0, w, h);
+
+    const tol = Number(document.getElementById("tolRange").value);
+    const soft = Number(document.getElementById("softRange").value);
+    document.getElementById("tolVal").textContent = tol;
+    document.getElementById("softVal").textContent = soft;
+
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      const greenness = g - Math.max(r, b);
+      if (greenness > tol) {
+        d[i + 3] = 0;
+      } else if (soft > 0 && greenness > tol - soft) {
+        d[i + 3] = Math.round(255 * (1 - (greenness - (tol - soft)) / soft));
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+    chromaResultData = c.toDataURL("image/png");
+  }
+
+  document.getElementById("changeCharBtn").onclick = () => {
+    chromaRawImg = null;
+    chromaResultData = state.centerImage || DEFAULT_CHAR_SVG;
+    const c = document.getElementById("chromaCanvas");
+    const ctx = c.getContext("2d");
+    const im = new Image();
+    im.onload = () => {
+      c.width = 300; c.height = 200;
+      ctx.clearRect(0, 0, 300, 200);
+      ctx.drawImage(im, 0, 0, 300, 200);
+    };
+    im.src = chromaResultData;
+    openOverlay("charOverlay");
+  };
+  document.getElementById("charFileInput").onchange = (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const im = new Image();
+      im.onload = () => { chromaRawImg = im; processChroma(); };
+      im.src = ev.target.result;
+    };
+    reader.readAsDataURL(f);
+  };
+  document.getElementById("tolRange").oninput = processChroma;
+  document.getElementById("softRange").oninput = processChroma;
+  document.getElementById("resetCharBtn").onclick = () => {
+    chromaRawImg = null;
+    chromaResultData = DEFAULT_CHAR_SVG;
+    document.getElementById("saveCharBtn").click();
+  };
+  document.getElementById("saveCharBtn").onclick = async () => {
+    state.centerImage = chromaResultData || DEFAULT_CHAR_SVG;
+    saveLocal();
+    renderVisuals();
+    closeOverlay("charOverlay");
+    setCloudStatus("", "⏳ Menyimpan...");
+    const res = await window.cloudAPI.saveDoc("char", {
+      centerImage: state.centerImage,
+      centerPos: state.centerPos,
+      updatedAt: Date.now()
+    });
+    if (res.ok) setCloudStatus("ok", "☁️ Sinkron");
+    else handleCloudErr(res.code);
+  };
+
+  // ===== TAMBAH / EDIT / HAPUS ITEM =====
+  function renderItemGalleryAdmin() {
+    const box = document.getElementById("fGalleryList");
+    box.innerHTML = "";
+    tempItemGallery.forEach((src, idx) => {
+      const div = document.createElement("div");
+      div.className = "admin-gallery-item";
+      div.innerHTML = `<img src="${src}"><button type="button">×</button>`;
+      div.querySelector("button").onclick = () => {
+        tempItemGallery.splice(idx, 1);
+        renderItemGalleryAdmin();
+      };
+      box.appendChild(div);
+    });
+  }
+
+  function openItemModal(item) {
+    editingId = item ? item.id : null;
+    document.getElementById("itemModalTitle").textContent = item ? "✏️ Edit Item" : "➕ Tambah Item Baru";
+
+    const sel = document.getElementById("fCat");
+    sel.innerHTML = "";
+    state.categories.forEach((c) => {
+      const opt = document.createElement("option");
+      opt.value = c; opt.textContent = c;
+      sel.appendChild(opt);
+    });
+    sel.value = item ? item.cat : activeCat;
+
+    document.getElementById("fTitle").value = item ? item.title : "";
+    document.getElementById("fSub").value = item ? (item.sub || "") : "";
+    tempItemImg = item ? (item.img || "") : "";
+    document.getElementById("fImgUrl").value = tempItemImg.startsWith("data:") ? "" : tempItemImg;
+    document.getElementById("fImgPreview").innerHTML = tempItemImg ? `<img src="${tempItemImg}">` : "Kosong";
+    document.getElementById("fIdentitas").value = item ? (item.identitas || item.desc || "") : "";
+    document.getElementById("fSkill").value = item ? (item.skill || "") : "";
+    document.getElementById("fParty").value = item ? (item.party || item.team || "") : "";
+    tempItemGallery = item && Array.isArray(item.gallery) ? [...item.gallery] : [];
+    renderItemGalleryAdmin();
+    openOverlay("itemOverlay");
+  }
+
+  document.getElementById("fImgFile").onchange = async (e) => {
+    if (e.target.files[0]) {
+      tempItemImg = await compressImage(e.target.files[0], 720, false);
+      document.getElementById("fImgPreview").innerHTML = `<img src="${tempItemImg}">`;
+    }
+  };
+  document.getElementById("fImgUrl").oninput = (e) => {
+    tempItemImg = e.target.value.trim();
+    document.getElementById("fImgPreview").innerHTML = tempItemImg ? `<img src="${tempItemImg}">` : "Kosong";
+  };
+  document.getElementById("fGalleryFile").onchange = async (e) => {
+    for (const f of e.target.files) {
+      tempItemGallery.push(await compressImage(f, 720, false));
+    }
+    renderItemGalleryAdmin();
+  };
+
+  document.getElementById("saveItemBtn").onclick = async () => {
+    const title = document.getElementById("fTitle").value.trim();
+    if (!title) return showMsg("Peringatan", "Nama / Judul tidak boleh kosong!");
+
+    const itemObj = {
+      id: editingId || ("id_" + Date.now()),
+      cat: document.getElementById("fCat").value,
+      title,
+      sub: document.getElementById("fSub").value.trim(),
+      img: tempItemImg || KNIGHT_SVG,
+      identitas: document.getElementById("fIdentitas").value.trim(),
+      skill: document.getElementById("fSkill").value.trim(),
+      party: document.getElementById("fParty").value.trim(),
+      gallery: tempItemGallery,
+      updatedAt: Date.now()
+    };
+
+    const idx = state.items.findIndex((i) => i.id === itemObj.id);
+    if (idx >= 0) state.items[idx] = itemObj;
+    else state.items.unshift(itemObj);
+
+    activeCat = itemObj.cat;
+    saveLocal();
+    renderAll();
+    closeOverlay("itemOverlay");
+
+    setCloudStatus("", "⏳ Menyimpan...");
+    const res = await window.cloudAPI.saveDoc("item_" + itemObj.id, itemObj);
+    await window.cloudAPI.saveDoc("meta", { categories: state.categories, updatedAt: Date.now() });
+    if (res.ok) setCloudStatus("ok", "☁️ Sinkron");
+    else handleCloudErr(res.code);
+  };
+
+  document.getElementById("detailEditBtn").onclick = () => {
+    if (!currentDetailItem) return;
+    closeOverlay("detailOverlay");
+    openItemModal(currentDetailItem);
+  };
+  document.getElementById("detailDeleteBtn").onclick = async () => {
+    if (!currentDetailItem) return;
+    const id = currentDetailItem.id;
+    state.items = state.items.filter((i) => i.id !== id);
+    saveLocal();
+    closeOverlay("detailOverlay");
+    renderAll();
+    setCloudStatus("", "⏳ Menghapus...");
+    await window.cloudAPI.deleteDoc("item_" + id);
+    setCloudStatus("ok", "☁️ Sinkron");
+  };
+
+  // ===== KATEGORI =====
+  function renderCatModal() {
+    const box = document.getElementById("catList");
+    box.innerHTML = "";
+    state.categories.forEach((cat) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:rgba(0,0,0,0.35); border-radius:8px;";
+      row.innerHTML = `<span style="font-size:12px; font-weight:600;">${cat}</span>`;
+      if (state.categories.length > 1) {
+        const del = document.createElement("button");
+        del.className = "ghost";
+        del.textContent = "🗑️";
+        del.style.padding = "4px 8px";
+        del.onclick = async () => {
+          state.categories = state.categories.filter((c) => c !== cat);
+          saveLocal();
+          renderCatModal();
+          renderTabs();
+          renderCards();
+          await window.cloudAPI.saveDoc("meta", { categories: state.categories, updatedAt: Date.now() });
+        };
+        row.appendChild(del);
+      }
+      box.appendChild(row);
+    });
+  }
+  document.getElementById("manageCatBtn").onclick = () => { renderCatModal(); openOverlay("catOverlay"); };
+  document.getElementById("addCatBtn").onclick = async () => {
+    const val = document.getElementById("newCatInput").value.trim().toUpperCase();
+    if (!val || state.categories.includes(val)) return;
+    state.categories.push(val);
+    document.getElementById("newCatInput").value = "";
+    saveLocal();
+    renderCatModal();
+    renderTabs();
+    await window.cloudAPI.saveDoc("meta", { categories: state.categories, updatedAt: Date.now() });
+  };
+
+  // ===== SINKRONISASI CLOUD REAL-TIME =====
+  function handleCloudErr(code) {
+    if (String(code).includes("permission")) {
+      setCloudStatus("err", "🔒 Izin DB Terkunci");
+      showMsg("Izin Firestore Terkunci", "Buka Firebase Console > Firestore Database > Rules, lalu izinkan baca/tulis pada koleksi gtdata agar sinkron ke semua HP.");
+    } else {
+      setCloudStatus("err", "⚠️ Mode Lokal");
+    }
+  }
+
+  function startCloudSync() {
+    if (!window.cloudAPI) return;
+    let settled = false;
+    const timeoutId = setTimeout(() => {
+      if (!settled) setCloudStatus("err", "⚠️ Mode Lokal");
+    }, 6000);
+
+    window.cloudAPI.listenAll((docs) => {
+      settled = true;
+      clearTimeout(timeoutId);
+      setCloudStatus("ok", "☁️ Sinkron");
+
+      if (docs.bg && typeof docs.bg.bgImage === "string") state.bgImage = docs.bg.bgImage;
+      if (docs.char) {
+        if (typeof docs.char.centerImage === "string") state.centerImage = docs.char.centerImage;
+        if (docs.char.centerPos) {
+          state.centerPos = {
+            horizontal: { ...DEFAULT_POS.horizontal, ...(docs.char.centerPos.horizontal || {}) },
+            vertical: { ...DEFAULT_POS.vertical, ...(docs.char.centerPos.vertical || {}) }
+          };
+        }
+      }
+      if (docs.glass) {
+        state.glass = { ...DEFAULT_GLASS, ...docs.glass };
+      }
+      if (docs.meta && Array.isArray(docs.meta.categories) && docs.meta.categories.length > 0) {
+        state.categories = docs.meta.categories;
+      }
+
+      const cloudItems = Object.keys(docs)
+        .filter((k) => k.startsWith("item_"))
+        .map((k) => docs[k]);
+      if (cloudItems.length > 0) {
+        cloudItems.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        state.items = cloudItems;
+      }
+
+      saveLocal();
+      renderAll();
+    }, (err) => {
+      settled = true;
+      clearTimeout(timeoutId);
+      handleCloudErr(err?.code || err?.message);
+    });
+  }
+
+  document.getElementById("syncCloudBtn").onclick = () => {
+    setCloudStatus("", "⏳ Menghubungkan...");
+    startCloudSync();
+  };
+
+  document.getElementById("layoutToggleBtn").onclick = () => {
+    setLayoutMode(getLayoutMode() === "horizontal" ? "vertical" : "horizontal");
+  };
+  document.getElementById("searchInput").oninput = renderCards;
+
+  // ===== INISIALISASI INSTAN =====
+  loadLocal();
+  initLayoutMode();
+  renderAll();
+
+  if (window.cloudAPI) startCloudSync();
+  else window.addEventListener("cloudReady", startCloudSync);
+</script>
+</body>
+</html>
 ```
