@@ -1,15 +1,5 @@
 ```html
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>⚔️ Guardian Tales · INFO GTDV</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+<!-- ... existing code ... -->
   :root {
     --gold: #ffd700;
     --gold-dark: #b8860b;
@@ -17,196 +7,26 @@
     --text: #f0f3ff;
     --muted: #aab2d6;
     --danger: #ff5f7e;
+    --glass-blur: 8px;
+    --glass-alpha: 0.14;
+    --glass-alpha-low: 0.04;
+    --glass-border-alpha: 0.22;
+    --card-blur: 0px;
   }
-
-  html {
-    min-height: 100%;
-    background: #0b0e20;
-  }
-
-  body {
-    min-height: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
-    font-family: 'Poppins', sans-serif;
-    background: transparent;
-    color: var(--text);
-  }
-
-  h1, h2, h3, h4, .brand span, .modal-title, .cat-title {
-    font-family: 'Cinzel', serif;
-    letter-spacing: 1px;
-  }
-
-  .fantasy-glow-text {
-    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.3);
-  }
-
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: rgba(255, 215, 0, 0.5); border-radius: 10px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
-
-  /* ===== ANIMASI LIQUID GLASS ===== */
-  @keyframes liquidMove {
-    0% { transform: translate(0%, 0%) scale(1); }
-    50% { transform: translate(20%, 10%) scale(1.2); }
-    100% { transform: translate(0%, 0%) scale(1); }
-  }
-
+<!-- ... existing code ... -->
+  /* ===== LIQUID GLASS BENING RINGAN (60 FPS) ===== */
   .glass-panel {
-    background: rgba(10, 15, 30, 0.25);
-    backdrop-filter: blur(12px) saturate(150%);
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    background: linear-gradient(135deg, rgba(255, 255, 255, var(--glass-alpha)) 0%, rgba(255, 255, 255, var(--glass-alpha-low)) 100%);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     position: relative;
     overflow: hidden;
-    border-radius: 14px;
+    border-radius: 16px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   }
-
-  .glass-panel::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle at center, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
-    animation: liquidMove 8s infinite alternate ease-in-out;
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  /* ===== LAYER BACKGROUND ===== */
-  #bg-layer {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    background: radial-gradient(circle at 50% 20%, #1c254a 0%, #0b0e20 75%);
-    pointer-events: none;
-  }
-  #bg-layer img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: none;
-  }
-  #bg-vignette {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to right, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.08) 50%, rgba(0, 0, 0, 0.55) 100%);
-    pointer-events: none;
-  }
-
-  /* ===== SISTEM DUA TATA LETAK (VERTIKAL & HORIZONTAL) ===== */
-  #vertical-shell {
-    position: relative;
-    z-index: 10;
-    width: 100%;
-    max-width: 540px;
-    margin: 0 auto;
-    padding: 12px 16px 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  body.layout-vertical {
-    overflow-y: auto;
-  }
-  body.layout-vertical.admin #vertical-shell {
-    padding-bottom: 105px;
-  }
-
-  html:has(body.layout-horizontal),
-  body.layout-horizontal {
-    height: 100vh;
-    overflow: hidden;
-  }
-  body.layout-horizontal #vertical-shell {
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    display: block;
-  }
-
-  /* ===== STAGE KARAKTER TENGAH ===== */
-  #center-image-container {
-    position: relative;
-    width: 100%;
-    height: 360px;
-    z-index: 5;
-    background: transparent;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    pointer-events: none;
-  }
-  body.layout-horizontal #center-image-container {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 75vw;
-    height: 88vh;
-    z-index: 5;
-  }
-  #center-image-container img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    display: none;
-    filter: drop-shadow(0px 0px 30px rgba(0, 0, 0, 0.95));
-    transform-origin: bottom center;
-  }
-  #center-default-svg {
-    max-width: 100%;
-    max-height: 95%;
-    filter: drop-shadow(0px 0px 30px rgba(0, 0, 0, 0.95));
-    transform-origin: bottom center;
-  }
-  body.pos-edit-mode #center-image-container {
-    pointer-events: auto;
-    z-index: 45;
-  }
-  body.pos-edit-mode #centerImage,
-  body.pos-edit-mode #center-default-svg {
-    pointer-events: auto;
-    touch-action: none;
-    cursor: grab;
-    outline: 2px dashed rgba(255, 215, 0, 0.75);
-    outline-offset: 4px;
-    border-radius: 12px;
-  }
-  body.pos-edit-mode #centerImage:active,
-  body.pos-edit-mode #center-default-svg:active {
-    cursor: grabbing;
-  }
-  .drag-hint-badge {
-    display: none;
-    position: absolute;
-    top: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(10, 15, 30, 0.85);
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-    z-index: 46;
-    pointer-events: none;
-    white-space: nowrap;
-  }
-  body.pos-edit-mode .drag-hint-badge {
-    display: block;
-  }
-  body.pos-edit-mode .adminbar {
-    display: none !important;
-  }
-
+<!-- ... existing code ... -->
   /* ===== PANEL POSISI KARAKTER MENGAMBANG ===== */
   #posPanel {
     display: none;
@@ -217,87 +37,15 @@
     width: min(94vw, 420px);
     z-index: 95;
     padding: 14px 16px;
-    background: rgba(12, 18, 38, 0.9);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 215, 0, 0.45);
+    background: linear-gradient(135deg, rgba(255, 255, 255, var(--glass-alpha)) 0%, rgba(255, 255, 255, var(--glass-alpha-low)) 100%);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
     border-radius: 16px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
   }
-  #posPanel.show {
-    display: block;
-    animation: popIn 0.25s ease;
-  }
-  .pos-panel-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .pos-panel-title {
-    font-family: 'Cinzel', serif;
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--gold);
-  }
-  .pos-mode-pills {
-    display: flex;
-    gap: 6px;
-  }
-  .pos-pill {
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(0, 0, 0, 0.4);
-    color: var(--muted);
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .pos-pill.active {
-    background: rgba(0, 229, 255, 0.2);
-    border-color: var(--cyan);
-    color: var(--cyan);
-  }
-  .pos-slider-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 7px;
-    font-size: 11px;
-  }
-  .pos-slider-row span.lbl {
-    width: 92px;
-    color: var(--text);
-    font-weight: 600;
-  }
-  .pos-slider-row input[type="range"] {
-    flex: 1;
-    accent-color: var(--gold);
-  }
-  .pos-slider-row span.val {
-    width: 44px;
-    text-align: right;
-    color: var(--gold);
-    font-weight: 700;
-  }
-  .pos-actions {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .pos-actions button {
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    border: none;
-    cursor: pointer;
-  }
-
+<!-- ... existing code ... -->
   /* ===== HEADER ===== */
   header {
     height: 65px;
@@ -305,602 +53,52 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 18px;
-    background: rgba(5, 8, 15, 0.55);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(135deg, rgba(255, 255, 255, var(--glass-alpha)) 0%, rgba(255, 255, 255, var(--glass-alpha-low)) 100%);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border-bottom: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.18);
     position: sticky;
     top: 0;
     z-index: 60;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   }
-  body.layout-horizontal header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 800;
-  }
-  .brand span {
-    background: linear-gradient(180deg, #fff, var(--gold), var(--gold-dark));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-size: 18px;
-  }
-  .brand small {
-    display: block;
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--gold);
-    letter-spacing: 3px;
-    font-family: 'Poppins', sans-serif;
-    margin-top: 2px;
-  }
-
-  .hbtns {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  #cloudStatus {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  #cloudStatus.ok { color: #6ee7b7; border-color: rgba(110, 231, 183, 0.4); }
-  #cloudStatus.err { color: #fda4af; border-color: rgba(253, 164, 175, 0.45); }
-
-  .layout-btn {
-    padding: 7px 12px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: var(--text);
-    cursor: pointer;
-    transition: 0.2s;
-    white-space: nowrap;
-    font-family: 'Poppins', sans-serif;
-  }
-  .layout-btn:hover {
-    background: rgba(0, 229, 255, 0.18);
-    border-color: var(--cyan);
-    color: var(--cyan);
-  }
-
-  .btn-liquid {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(45deg, var(--gold), var(--gold-dark), #fff4b3, var(--gold));
-    background-size: 300% 300%;
-    animation: liquidGradient 4s ease infinite;
-    color: #1a1005;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.6);
-    font-weight: 800;
-    transition: all 0.3s ease;
-    cursor: pointer;
-    font-family: 'Poppins', sans-serif;
-  }
-  .btn-liquid::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0) 100%);
-    transform: skewX(-25deg);
-    transition: 0.5s;
-  }
-  .btn-liquid:hover::before { left: 150%; }
-  .btn-liquid:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6); }
-  @keyframes liquidGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-
-  #adminBtn { padding: 8px 14px; border-radius: 8px; font-size: 12px; white-space: nowrap; }
-  body.admin #adminBtn {
-    background: linear-gradient(45deg, #ff5f7e, #d42040, #ff8fa3, #ff5f7e);
-    background-size: 300% 300%;
-    border-color: #ff8fa3;
-    color: #fff;
-    box-shadow: 0 0 15px rgba(255, 95, 126, 0.6);
-  }
-
-  /* ===== PANEL KONTROL ===== */
-  #left-panel {
-    position: relative;
-    width: 100%;
-    z-index: 20;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 15px;
-  }
-  body.layout-horizontal #left-panel {
-    position: fixed;
-    top: 78px;
-    left: 20px;
-    width: clamp(180px, 24vw, 280px);
-    z-index: 20;
-    gap: 10px;
-    padding: 12px;
-  }
-  .panel-header {
-    font-size: 15px;
-    color: var(--gold);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 800;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
-    font-family: 'Cinzel', serif;
-  }
-  nav#tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .tab {
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: var(--muted);
-    padding: 8px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 11.5px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    transition: 0.3s;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
-  }
-  .tab:hover { background: rgba(255, 215, 0, 0.15); color: #fff; border-color: rgba(255, 215, 0, 0.3); }
-  .tab.active {
-    background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 215, 0, 0.1));
-    color: var(--gold);
-    border-color: var(--gold);
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
-  }
-  .search-wrap input {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #fff;
-    font-family: inherit;
-    outline: none;
-    transition: 0.3s;
-    font-size: 12px;
-  }
-  .search-wrap input:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 10px rgba(255, 215, 0, 0.25);
-    background: rgba(0, 0, 0, 0.65);
-  }
-
-  /* ===== PANEL KARTU (VERTIKAL & HORIZONTAL) ===== */
-  #bottom-panel {
-    position: relative;
-    width: 100%;
-    z-index: 20;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  body.layout-horizontal #bottom-panel {
-    position: fixed;
-    bottom: 26px;
-    right: 20px;
-    width: calc(100% - clamp(220px, 28vw, 330px));
-    z-index: 20;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    pointer-events: none;
-  }
-  body.layout-horizontal.admin #bottom-panel {
-    bottom: 78px;
-  }
-  .list-header {
-    color: var(--gold);
-    font-size: 14px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    text-shadow: 0 2px 5px #000;
-    font-family: 'Cinzel', serif;
-  }
-  body.layout-horizontal .list-header {
-    justify-content: flex-end;
-  }
-  .list-header span {
-    background: rgba(0, 0, 0, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 2px 10px;
-    border-radius: 8px;
-    font-size: 10px;
-    font-family: 'Poppins', sans-serif;
-    color: var(--text);
-  }
-
-  .cards-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    width: 100%;
-  }
-  body.layout-horizontal .cards-container {
-    display: flex;
-    flex-direction: row;
-    gap: 12px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding-bottom: 6px;
-    pointer-events: auto;
-    scroll-behavior: smooth;
-    justify-content: flex-end;
-    width: 100%;
-  }
-  body.layout-horizontal .item-card {
-    flex: 0 0 clamp(95px, 12vw, 120px);
-    width: auto;
-  }
-  body.layout-horizontal .add-card-btn {
-    flex: 0 0 clamp(95px, 12vw, 120px);
-    width: auto;
-    min-height: 135px;
-  }
-
+<!-- ... existing code ... -->
   .item-card {
-    background: rgba(10, 15, 30, 0.35);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, var(--glass-alpha)) 0%, rgba(255, 255, 255, var(--glass-alpha-low)) 100%);
+    backdrop-filter: blur(var(--card-blur));
+    -webkit-backdrop-filter: blur(var(--card-blur));
+    border: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
+    border-radius: 14px;
     overflow: hidden;
     cursor: pointer;
-    transition: 0.3s;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     display: flex;
     flex-direction: column;
     position: relative;
   }
-  .item-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(255, 215, 0, 0.65);
-    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
-  }
-  .item-thumb {
-    width: 100%;
-    aspect-ratio: 1;
-    background: #131a3d;
-    overflow: hidden;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .item-info {
-    padding: 8px;
-    text-align: center;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.45);
-  }
-  .item-info h4 {
-    font-size: 12px;
-    color: var(--gold);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-bottom: 2px;
-  }
-  .item-sub {
-    font-size: 10px;
-    color: var(--cyan);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .card-admin-actions {
-    display: none;
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    gap: 4px;
-    z-index: 4;
-  }
-  body.admin .card-admin-actions { display: flex; }
-  .card-admin-actions button {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    background: rgba(0, 0, 0, 0.78);
-    color: #fff;
-    font-size: 11px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .card-admin-actions button.del-btn { background: rgba(212, 32, 64, 0.85); }
-
-  .add-card-btn {
-    min-height: 150px;
-    border: 2px dashed rgba(255, 215, 0, 0.45);
-    background: rgba(10, 15, 30, 0.3);
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold);
-    cursor: pointer;
-    transition: 0.3s;
-    font-weight: bold;
-    font-size: 12px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-  .add-card-btn:hover { background: rgba(255, 215, 0, 0.15); border-color: var(--gold); }
-  .add-card-btn span { font-size: 28px; line-height: 1.1; }
-
-  /* ===== MODALS ===== */
-  .overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(8px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-  }
-  .overlay.show { display: flex; animation: fadeIn 0.25s ease; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
+<!-- ... existing code ... -->
   .modal {
     width: 100%;
     max-width: 480px;
     max-height: 90vh;
     overflow-y: auto;
-    background: rgba(15, 22, 45, 0.92);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, var(--glass-alpha)) 0%, rgba(255, 255, 255, var(--glass-alpha-low)) 100%);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
+    border-radius: 18px;
     padding: 20px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
-    animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
   }
-  @keyframes popIn {
-    from { transform: translateY(25px) scale(0.95); opacity: 0; }
-    to { transform: translateY(0) scale(1); opacity: 1; }
-  }
-
-  .modal h3 {
-    font-size: 18px;
-    margin-bottom: 14px;
-    color: var(--gold);
-    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
-    padding-bottom: 10px;
-  }
-  .modal label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--gold);
-    margin: 12px 0 6px;
-  }
-  .modal input[type="text"],
-  .modal input[type="password"],
-  .modal input[type="url"],
-  .modal textarea,
-  .modal select {
-    width: 100%;
-    padding: 10px;
-    border-radius: 8px;
-    background: rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
-    font-family: inherit;
-    outline: none;
-    transition: 0.3s;
-    font-size: 13px;
-  }
-  .modal input:focus, .modal textarea:focus, .modal select:focus { border-color: var(--gold); }
-
-  .pw-wrap { position: relative; display: flex; align-items: center; }
-  .pw-wrap input { padding-right: 42px; }
-  .pw-toggle {
-    position: absolute;
-    right: 8px;
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 16px;
-    padding: 4px 6px;
-  }
-  .pw-toggle:hover { color: var(--gold); }
-
-  .imgrow { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 12px; }
-  .preview {
-    width: 105px;
-    height: 75px;
-    border-radius: 8px;
-    background: rgba(0, 0, 0, 0.6);
-    border: 1px dashed rgba(255, 255, 255, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    color: var(--muted);
-    overflow: hidden;
-    text-align: center;
-  }
-  .preview img { width: 100%; height: 100%; object-fit: cover; }
-
-  .chroma-preview-box {
-    width: 100%;
-    height: 190px;
-    border-radius: 10px;
-    background-image: linear-gradient(45deg, #1b2240 25%, transparent 25%),
-      linear-gradient(-45deg, #1b2240 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, #1b2240 75%),
-      linear-gradient(-45deg, transparent 75%, #1b2240 75%);
-    background-size: 20px 20px;
-    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
-    background-color: #10152b;
-    border: 1px dashed rgba(255, 255, 255, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    margin-bottom: 10px;
-  }
-  .chroma-preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
-
-  .range-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
-  .range-row input[type="range"] { flex: 1; accent-color: var(--gold); }
-
-  .imgbtns { display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .imgbtns button {
-    padding: 8px 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 11px;
-    font-weight: 600;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #fff;
-    transition: 0.2s;
-  }
-  .imgbtns button:hover { background: rgba(255, 255, 255, 0.16); }
-
-  .admin-gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
-    gap: 6px;
-    margin-top: 10px;
-  }
-  .admin-gallery-item {
-    position: relative;
-    aspect-ratio: 1;
-    border-radius: 6px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-  }
-  .admin-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
-  .admin-gallery-item button {
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    width: 18px;
-    height: 18px;
-    background: #d42040;
-    color: #fff;
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 10px;
-  }
-
-  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
-  .modal-actions button {
-    padding: 10px 16px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 700;
-    border: none;
-    transition: 0.2s;
-  }
-  .ghost { background: rgba(255, 255, 255, 0.12); color: #fff; }
-  .ghost:hover { background: rgba(255, 255, 255, 0.22); }
-
-  /* ===== MODAL DETAIL ===== */
-  .detail-modal { max-width: 600px; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-  .detail-header-img { width: 100%; height: 210px; background: #000; position: relative; }
-  .detail-header-img img { width: 100%; height: 100%; object-fit: cover; }
-  .detail-header-img::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(15, 22, 45, 1), transparent);
-  }
-  .detail-header-text { position: absolute; bottom: 15px; left: 20px; z-index: 2; }
-  .detail-header-text h2 { font-size: 22px; color: #fff; text-shadow: 0 3px 10px #000; margin-bottom: 4px; }
-  .detail-badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: rgba(0, 229, 255, 0.18);
-    border: 1px solid var(--cyan);
-    color: var(--cyan);
-  }
-  .detail-body { padding: 20px; overflow-y: auto; max-height: 55vh; }
-  .section-title { font-size: 12px; color: var(--cyan); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-weight: 700; }
-  .section-text {
-    font-size: 13px;
-    line-height: 1.6;
-    background: rgba(0, 0, 0, 0.35);
-    padding: 12px;
-    border-radius: 8px;
-    border-left: 3px solid var(--gold);
-    margin-bottom: 15px;
-    white-space: pre-wrap;
-  }
-  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 8px; }
-  .gallery-grid img {
-    width: 100%;
-    height: 82px;
-    object-fit: cover;
-    border-radius: 8px;
-    cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    transition: 0.2s;
-  }
-  .gallery-grid img:hover { border-color: var(--gold); transform: scale(1.04); }
-
-  /* ===== ADMIN BAR ===== */
-  .adminbar {
-    display: none;
-    position: fixed;
-    bottom: 15px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 50;
-    width: 92%;
-    max-width: 820px;
-  }
-  body.admin .adminbar { display: block; }
+<!-- ... existing code ... -->
   .adminbar > div {
-    background: rgba(255, 95, 126, 0.22);
-    border: 1px solid rgba(255, 95, 126, 0.65);
+    background: linear-gradient(135deg, rgba(255, 255, 255, var(--glass-alpha)) 0%, rgba(255, 95, 126, 0.14) 100%);
+    border: 1px solid rgba(255, 255, 255, var(--glass-border-alpha));
     color: #fff;
     padding: 10px 15px;
     border-radius: 50px;
@@ -909,52 +107,12 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    backdrop-filter: blur(15px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
   }
-  .adminbar span { font-size: 13px; font-weight: bold; }
-  .adminbar button {
-    background: rgba(0, 0, 0, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #fff;
-    padding: 6px 12px;
-    border-radius: 15px;
-    cursor: pointer;
-    font-size: 11px;
-    font-weight: 700;
-    transition: 0.2s;
-  }
-  .adminbar button:hover { background: #fff; color: #000; }
-
-  .cat-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 8px 10px;
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 8px;
-    margin-bottom: 8px;
-  }
-  .cat-row button {
-    background: #d42040;
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    padding: 4px 9px;
-    font-size: 11px;
-    cursor: pointer;
-  }
-
-  .msg-box-text {
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--text);
-    white-space: pre-wrap;
-    margin-bottom: 12px;
-  }
-
+<!-- ... existing code ... -->
   #lightboxOverlay img {
     max-width: 92vw;
     max-height: 85vh;
@@ -963,1401 +121,169 @@
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
   }
 
-  @media (max-width: 480px) {
-    header { padding: 0 10px; gap: 6px; }
-    .brand span { font-size: 15px; }
-    .brand small { display: none; }
-    #cloudStatus { font-size: 10px; padding: 4px 8px; }
-    .layout-btn { padding: 6px 9px; font-size: 11px; }
-    #adminBtn { padding: 6px 10px; font-size: 11px; }
-    body.layout-vertical #center-image-container { height: 300px; }
-    .adminbar {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      max-width: 100%;
-    }
-    .adminbar > div {
-      border-radius: 0;
-      justify-content: center;
-    }
+  .glass-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
   }
-</style>
-</head>
-<body class="layout-vertical">
-
-<!-- LAYER BACKGROUND -->
-<div id="bg-layer">
-  <img id="bg-img" src="" alt="Latar Belakang">
-  <div id="bg-vignette"></div>
-</div>
-
-<!-- HEADER -->
-<header>
-  <div class="brand">
-    <span class="fantasy-glow-text">⚔️ GUARDIAN TALES</span>
-    <div>
-      <span>INFO GTDV</span>
-      <small>HERO · SENJATA · EVENT · ART</small>
-    </div>
-  </div>
-  <div class="hbtns">
-    <span id="cloudStatus">⏳ Menghubungkan...</span>
-    <button id="layoutToggleBtn" class="layout-btn" type="button">🖥️ Horizontal</button>
-    <button id="adminBtn" class="btn-liquid">🔒 Admin</button>
-  </div>
-</header>
-
-<!-- WADAH UTAMA -->
-<main id="vertical-shell">
-  <!-- STAGE KARAKTER TENGAH -->
-  <div id="center-image-container">
-    <div id="dragHintBadge" class="drag-hint-badge">✋ Geser karakter langsung</div>
-    <img id="centerImage" src="" alt="Karakter Tengah">
-    <svg id="center-default-svg" viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="armorGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#ffd700"/>
-          <stop offset="100%" stop-color="#b8860b"/>
-        </linearGradient>
-        <linearGradient id="capeGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#2563eb"/>
-          <stop offset="100%" stop-color="#0f172a"/>
-        </linearGradient>
-      </defs>
-      <path d="M55 125 L165 125 L195 315 L25 315 Z" fill="url(#capeGrad)" opacity="0.92"/>
-      <rect x="75" y="120" width="70" height="95" rx="14" fill="#1e293b" stroke="url(#armorGrad)" stroke-width="4"/>
-      <polygon points="110,136 123,155 110,174 97,155" fill="#00e5ff"/>
-      <circle cx="110" cy="82" r="34" fill="#1e293b" stroke="url(#armorGrad)" stroke-width="4"/>
-      <path d="M84 78 Q110 64 136 78 L130 96 Q110 104 90 96 Z" fill="#00e5ff" opacity="0.85"/>
-      <polygon points="110,25 119,50 101,50" fill="#ffd700"/>
-      <rect x="166" y="70" width="10" height="165" rx="4" fill="#e2e8f0" stroke="#00e5ff" stroke-width="2"/>
-      <rect x="153" y="215" width="36" height="8" rx="3" fill="#ffd700"/>
-      <rect x="167" y="223" width="8" height="24" rx="3" fill="#b8860b"/>
-    </svg>
-  </div>
-
-  <!-- PANEL KONTROL -->
-  <div id="left-panel" class="glass-panel">
-    <div class="panel-header fantasy-glow-text">⚙️ PILIHAN</div>
-    <nav id="tabs"></nav>
-    <div class="search-wrap">
-      <input id="searchInput" type="text" placeholder="🔍 Cari nama atau deskripsi...">
-    </div>
-  </div>
-
-  <!-- PANEL KARTU -->
-  <div id="bottom-panel">
-    <div class="list-header" id="listTitle">HERO <span id="itemCount">0 item</span></div>
-    <div class="cards-container" id="cardsContainer"></div>
-  </div>
-</main>
-
-<!-- ADMIN BAR -->
-<div class="adminbar">
-  <div>
-    <span>🛠️ Mode Admin Aktif</span>
-    <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
+  .glass-preset-btn {
+    padding: 8px 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    text-align: center;
+  }
+  .glass-preset-btn:hover,
+  .glass-preset-btn.active {
+    background: rgba(255, 215, 0, 0.22);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .glass-check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .glass-check-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+<!-- ... existing code ... -->
       <button id="changeBgBtn">🖼️ Background</button>
       <button id="changeCharBtn" style="background: rgba(0, 229, 255, 0.2); border-color: #00e5ff; color: #00e5ff;">🧍 Karakter Tengah</button>
       <button id="posCharBtn" style="background: rgba(255, 215, 0, 0.2); border-color: #ffd700; color: #ffd700;">✋ Posisi Karakter</button>
+      <button id="glassBtn" style="background: rgba(167, 139, 250, 0.2); border-color: #a78bfa; color: #ddd6fe;">✨ Efek Kaca</button>
       <button id="manageCatBtn">📁 Kategori</button>
       <button id="syncCloudBtn" style="background: rgba(110, 231, 183, 0.2); border-color: #6ee7b7; color: #6ee7b7;">🔄 Sinkron Ulang</button>
       <button id="logoutBtn" style="background: #ff5f7e;">Keluar</button>
-    </div>
-  </div>
-</div>
-
-<!-- PANEL MENGAMBANG POSISI KARAKTER -->
-<div id="posPanel">
-  <div class="pos-panel-head">
-    <span class="pos-panel-title">✋ Posisi & Ukuran</span>
-    <div class="pos-mode-pills">
-      <button type="button" class="pos-pill" id="posPillHorizontal">🖥️ Horizontal</button>
-      <button type="button" class="pos-pill" id="posPillVertical">📱 Vertikal</button>
-    </div>
-  </div>
-  <div class="pos-slider-row">
-    <span class="lbl">Kiri / Kanan (X)</span>
-    <input id="posRangeX" type="range" min="-80" max="80" value="0">
-    <span class="val" id="posValX">0%</span>
-  </div>
-  <div class="pos-slider-row">
-    <span class="lbl">Atas / Bawah (Y)</span>
-    <input id="posRangeY" type="range" min="-80" max="80" value="0">
-    <span class="val" id="posValY">0%</span>
-  </div>
-  <div class="pos-slider-row">
-    <span class="lbl">Ukuran / Skala</span>
-    <input id="posRangeScale" type="range" min="40" max="220" value="100">
-    <span class="val" id="posValScale">100%</span>
-  </div>
-  <div class="pos-actions">
-    <button type="button" class="ghost" id="posResetBtn">🔄 Reset</button>
-    <div style="display:flex; gap:8px;">
-      <button type="button" class="ghost" id="posCancelBtn">Batal</button>
-      <button type="button" class="btn-liquid" id="posSaveBtn">💾 Simpan Posisi</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL DETAIL ITEM -->
-<div class="overlay" id="detailOverlay">
-  <div class="modal detail-modal">
-    <div class="detail-header-img">
-      <img id="dImg" src="" alt="Gambar Item">
-      <div class="detail-header-text">
-        <h2 id="dTitle">Judul</h2>
-        <span id="dElement" class="detail-badge" style="display:none;"></span>
-      </div>
-    </div>
-    <div class="detail-body">
-      <div class="section-title">📝 Deskripsi</div>
-      <div class="section-text" id="dDesc"></div>
-
-      <div id="secTeam" style="display:none;">
-        <div class="section-title">🤝 Rekomendasi Tim</div>
-        <div class="section-text" id="dTeam"></div>
-      </div>
-
-      <div id="secStory" style="display:none;">
-        <div class="section-title">📖 Cerita / Lore</div>
-        <div class="section-text" id="dStory"></div>
-      </div>
-
-      <div id="secGallery" style="display:none;">
-        <div class="section-title">🖼️ Galeri Foto (Klik untuk perbesar)</div>
-        <div class="gallery-grid" id="dGallery"></div>
-      </div>
-    </div>
-    <div style="padding: 12px 20px; text-align: right; border-top: 1px solid rgba(255,255,255,0.1);">
-      <button class="btn-liquid" id="closeDetailBtn" style="padding:8px 16px; border-radius:8px;">Tutup</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL LOGIN ADMIN -->
-<div class="overlay" id="loginOverlay">
-  <div class="modal" style="max-width: 380px;">
-    <h3 class="fantasy-glow-text">🔒 Masuk Mode Admin</h3>
-    <label>Masukkan Kode Admin</label>
-    <div class="pw-wrap">
-      <input id="adminPassInput" type="password" placeholder="Masukkan kode admin..." autocomplete="off">
-      <button type="button" id="togglePwBtn" class="pw-toggle" title="Lihat/Sembunyikan">👁️</button>
-    </div>
-    <div class="modal-actions">
-      <button class="ghost" id="cancelLoginBtn">Batal</button>
-      <button class="btn-liquid" id="confirmLoginBtn">Masuk</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL PENGATURAN BACKGROUND -->
-<div class="overlay" id="bgOverlay">
-  <div class="modal">
-    <h3 class="fantasy-glow-text">🖼️ Pengaturan Background</h3>
-    <label>Pratinjau Background</label>
-    <div class="imgrow">
-      <div class="preview" style="width:140px; height:90px;">
-        <img id="bgPreviewImg" src="" alt="Preview" style="display:none;">
-        <span id="bgPreviewEmpty">Bawaan</span>
-      </div>
-      <div class="imgbtns">
-        <input id="bgFileInput" type="file" accept="image/*" hidden>
-        <button type="button" id="pickBgFileBtn">📁 Pilih Gambar dari HP</button>
-        <button type="button" id="resetBgBtn" style="border-color: var(--danger); color: #ffb3c1;">🗑️ Reset ke Bawaan</button>
-      </div>
-    </div>
-    <label>Atau Tempel URL Gambar</label>
-    <input id="bgUrlInput" type="url" placeholder="https://contoh.com/gambar.jpg">
-    <div class="modal-actions">
-      <button class="ghost" id="cancelBgBtn">Batal</button>
-      <button class="btn-liquid" id="saveBgBtn">Simpan Background</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL KARAKTER TENGAH (GREEN SCREEN REMOVER) -->
-<div class="overlay" id="charOverlay">
-  <div class="modal">
-    <h3 class="fantasy-glow-text">🧍 Karakter Tengah (Green Screen)</h3>
-    <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-      Unggah foto berlatar hijau (green screen) dari HP. Latar hijau akan dihapus otomatis agar transparan.
-    </p>
-    <div class="chroma-preview-box">
-      <img id="charPreviewImg" src="" alt="Preview Karakter" style="display:none;">
-      <span id="charPreviewEmpty" style="font-size:12px; color:var(--muted);">Belum ada gambar dipilih</span>
-    </div>
-    <label>Toleransi Hijau (<span id="tolVal">65</span>)</label>
-    <div class="range-row">
-      <input id="chromaTol" type="range" min="20" max="140" value="65">
-    </div>
-    <label>Kehalusan Tepi (<span id="softVal">25</span>)</label>
-    <div class="range-row">
-      <input id="chromaSoft" type="range" min="0" max="60" value="25">
-    </div>
-    <div class="imgbtns" style="flex-direction:row; flex-wrap:wrap; margin-top:8px;">
-      <input id="charFileInput" type="file" accept="image/*" hidden>
-      <button type="button" id="pickCharFileBtn" style="flex:1;">📁 Pilih Foto Green Screen</button>
-      <button type="button" id="openPosFromCharBtn" style="border-color: var(--cyan); color: var(--cyan);">✋ Atur Posisi di Layar</button>
-      <button type="button" id="resetCharBtn" style="border-color: var(--danger); color: #ffb3c1;">🗑️ Reset Bawaan</button>
-    </div>
-    <div id="charPosSummary" style="margin-top:10px; font-size:11px; color:var(--muted); background:rgba(0,0,0,0.35); padding:8px 10px; border-radius:8px;"></div>
-    <div class="modal-actions">
-      <button class="ghost" id="cancelCharBtn">Batal</button>
-      <button class="btn-liquid" id="saveCharBtn">Simpan Karakter</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL TAMBAH / EDIT ITEM -->
-<div class="overlay" id="overlay">
-  <div class="modal">
-    <h3 id="modalTitle" class="fantasy-glow-text">Edit Item</h3>
-    <label>Judul</label>
-    <input id="fTitle" type="text" placeholder="Nama item...">
-
-    <div id="heroFields" style="display:none;">
-      <label>Elemen Hero</label>
-      <select id="fElement">
-        <option value="Basic">Basic (Normal)</option>
-        <option value="Fire">Fire (Api)</option>
-        <option value="Water">Water (Air)</option>
-        <option value="Earth">Earth (Tanah)</option>
-        <option value="Light">Light (Cahaya)</option>
-        <option value="Dark">Dark (Gelap)</option>
-      </select>
-    </div>
-
-    <label>Deskripsi</label>
-    <textarea id="fDesc" rows="3" placeholder="Tulis deskripsi lengkap..."></textarea>
-
-    <div id="heroTeamField" style="display:none;">
-      <label>Rekomendasi Tim</label>
-      <textarea id="fTeam" rows="2" placeholder="Contoh: Future Princess, Gabriel, Eleanor, Mk.99"></textarea>
-    </div>
-
-    <label>Cerita / Lore</label>
-    <textarea id="fStory" rows="2" placeholder="Kisah atau catatan tambahan (opsional)..."></textarea>
-
-    <label>Foto Utama</label>
-    <div class="imgrow">
-      <div class="preview"><img id="fImgPrev" src="" alt="Preview" style="display:none;"><span id="fImgEmpty">Kosong</span></div>
-      <div class="imgbtns">
-        <input id="fImgFile" type="file" accept="image/*" hidden>
-        <button type="button" id="pickItemImgBtn">📁 Pilih Foto dari HP</button>
-      </div>
-    </div>
-
-    <label>Galeri Foto Tambahan</label>
-    <div class="imgbtns">
-      <input id="fGalFile" type="file" accept="image/*" multiple hidden>
-      <button type="button" id="pickItemGalBtn">🖼️ Tambah Foto ke Galeri</button>
-    </div>
-    <div class="admin-gallery-grid" id="fGalGrid"></div>
-
-    <div class="modal-actions">
-      <button class="ghost" id="cancelItemBtn">Batal</button>
-      <button class="btn-liquid" id="saveItemBtn">Simpan Item</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL MANAJEMEN KATEGORI -->
-<div class="overlay" id="catOverlay">
-  <div class="modal">
-    <h3 class="fantasy-glow-text">📁 Kelola Kategori</h3>
-    <div id="catList"></div>
-    <label>Tambah Kategori Baru</label>
-    <div style="display:flex; gap:8px;">
-      <input id="newCatInput" type="text" placeholder="Contoh: GUIDE, TIER LIST...">
-      <button class="btn-liquid" id="addCatBtn" style="padding:0 16px; border-radius:8px;">Tambah</button>
-    </div>
-    <div class="modal-actions">
-      <button class="ghost" id="closeCatBtn">Tutup</button>
-    </div>
-  </div>
-</div>
-
+<!-- ... existing code ... -->
 <!-- MODAL PESAN -->
 <div class="overlay" id="msgOverlay">
-  <div class="modal" style="max-width: 400px;">
-    <h3 id="msgTitle" class="fantasy-glow-text">Informasi</h3>
-    <div id="msgBody" class="msg-box-text"></div>
-    <div class="modal-actions" id="msgActions">
-      <button class="btn-liquid" id="msgOkBtn">Oke</button>
+<!-- ... existing code ... -->
+</div>
+
+<!-- MODAL PENGATURAN LIQUID GLASS -->
+<div class="overlay" id="glassModal">
+  <div class="modal" style="max-width: 440px;">
+    <h3 class="fantasy-glow-text">✨ Pengaturan Liquid Glass</h3>
+    <label>Preset Cepat</label>
+    <div class="glass-presets">
+      <button type="button" class="glass-preset-btn" data-preset="super">⚡ Super Ringan</button>
+      <button type="button" class="glass-preset-btn" data-preset="ringan">⚖️ Ringan</button>
+      <button type="button" class="glass-preset-btn" data-preset="bening">💎 Bening Maksimal</button>
+    </div>
+
+    <label>Tingkat Blur Kaca (<span id="glassBlurVal">8px</span>)</label>
+    <div class="range-row">
+      <input id="glassBlurRange" type="range" min="0" max="20" value="8">
+    </div>
+
+    <label>Kebeningan / Transparansi (<span id="glassAlphaVal">14%</span>)</label>
+    <div class="range-row">
+      <input id="glassAlphaRange" type="range" min="3" max="45" value="14">
+    </div>
+
+    <label>Ketebalan Kilau Garis Tepi (<span id="glassBorderVal">22%</span>)</label>
+    <div class="range-row">
+      <input id="glassBorderRange" type="range" min="5" max="40" value="22">
+    </div>
+
+    <label class="glass-check-row">
+      <input id="glassCardBlurCheck" type="checkbox">
+      <span>Aktifkan Blur di Kartu Item (matikan agar scroll lebih ringan)</span>
+    </label>
+
+    <div class="modal-actions" style="justify-content: space-between;">
+      <button type="button" class="ghost" id="resetGlassBtn">🔄 Reset Ringan</button>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="ghost" id="cancelGlassBtn">Batal</button>
+        <button type="button" class="btn-liquid" id="saveGlassBtn">Simpan</button>
+      </div>
     </div>
   </div>
 </div>
 
 <!-- LIGHTBOX GALERI -->
-<div class="overlay" id="lightboxOverlay">
-  <img id="lightboxImg" src="" alt="Perbesar">
-</div>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import {
-    getFirestore,
-    doc,
-    setDoc,
-    deleteDoc,
-    collection,
-    getDocs,
-    onSnapshot
-  } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-  const STORAGE_KEY = 'gtdv_info_data_v3';
-  const LAYOUT_KEY = 'gt_layout_mode';
-
+<!-- ... existing code ... -->
   const DEFAULT_POS = {
     horizontal: { x: 0, y: 0, scale: 100 },
     vertical: { x: 0, y: 0, scale: 100 }
   };
 
-  function makeSvgThumb(title, color1, color2, icon) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${color1}"/>
-          <stop offset="100%" stop-color="${color2}"/>
-        </linearGradient>
-      </defs>
-      <rect width="320" height="320" fill="url(#g)"/>
-      <circle cx="160" cy="128" r="64" fill="rgba(255,255,255,0.12)" stroke="#ffd700" stroke-width="3"/>
-      <text x="160" y="148" font-size="60" text-anchor="middle">${icon}</text>
-      <text x="160" y="248" font-size="22" font-weight="bold" fill="#ffd700" font-family="sans-serif" text-anchor="middle">${title}</text>
-    </svg>`;
-    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-  }
-
+  const DEFAULT_GLASS = {
+    blur: 8,
+    alpha: 14,
+    borderAlpha: 22,
+    cardBlur: false
+  };
+<!-- ... existing code ... -->
   const DEFAULT_DATA = {
     bgImage: "",
     centerImage: "",
     centerPos: JSON.parse(JSON.stringify(DEFAULT_POS)),
+    glassSettings: { ...DEFAULT_GLASS },
     categories: ["HERO", "SENJATA", "EVENT", "ART"],
-    items: [
-      {
-        id: "hero_fp",
-        category: "HERO",
-        title: "Future Princess",
-        element: "Light",
-        desc: "Tanker sekaligus Support elemen Light paling serbaguna. Skill senjatanya mampu memicu Chain Skill dalam satu kali tembakan dan memberikan perisai kebal.",
-        team: "Future Princess, Gabriel, Eleanor, Mk.99",
-        story: "Putri kerajaan Kanterbury dari masa depan kelam yang bertahan memimpin perlawanan demi menyelamatkan dunia.",
-        image: makeSvgThumb("Future Princess", "#1e3a8a", "#0f172a", "🛡️"),
-        gallery: []
-      },
-      {
-        id: "hero_kamael",
-        category: "HERO",
-        title: "Kamael",
-        element: "Earth",
-        desc: "Dewa Panen elemen Earth dengan serangan laser menembus dinding, penyembuhan tim otomatis, dan pengurangan pertahanan jarak jauh musuh.",
-        team: "Kamael, Mayreel, Ameris, Tinia",
-        story: "Pemimpin tertinggi di dunia para dewa yang sangat perhitungan namun diam-diam menyayangi Mayreel.",
-        image: makeSvgThumb("Kamael", "#14532d", "#052e16", "🌿"),
-        gallery: []
-      },
-      {
-        id: "wp_liberator",
-        category: "SENJATA",
-        title: "Liberator",
-        element: "",
-        desc: "Senjata eksklusif Future Princess. Meningkatkan HP, memberikan efek heal saat menyerang, serta mempercepat pengisian skill.",
-        team: "",
-        story: "Tongkat suci yang ditempa dari sisa-sisa harapan rakyat Kanterbury.",
-        image: makeSvgThumb("Liberator", "#78350f", "#1e1b4b", "⚔️"),
-        gallery: []
-      },
-      {
-        id: "ev_raid",
-        category: "EVENT",
-        title: "Guild Raid Musim Ini",
-        element: "",
-        desc: "Kumpulkan anggota guild dan kalahkan 4 bos raksasa untuk meraih hadiah Permata (Gems) dan Medali Pertempuran.",
-        team: "",
-        story: "Jadwal serangan harian: 3 kali kesempatan per hari.",
-        image: makeSvgThumb("Guild Raid", "#7f1d1d", "#0f172a", "🔥"),
-        gallery: []
-      },
-      {
-        id: "art_kanterbury",
-        category: "ART",
-        title: "Kastil Kanterbury",
-        element: "",
-        desc: "Ilustrasi resmi kastil utama kerajaan Kanterbury sebelum serangan Invader.",
-        team: "",
-        story: "Tempat dimulainya petualangan sang Ksatria bersama Putri Kecil.",
-        image: makeSvgThumb("Kanterbury", "#312e81", "#090d16", "🏰"),
-        gallery: []
-      }
-    ]
-  };
+<!-- ... existing code ... -->
+  let currentDetailItem = null;
+  let currentSlideIdx = 0;
+  let glassDraft = null;
+  let glassBackup = null;
 
-  let state = JSON.parse(JSON.stringify(DEFAULT_DATA));
-  let activeCat = "HERO";
-  let isAdmin = false;
-  let editingId = null;
-  let tempItemImg = "";
-  let tempGallery = [];
-  let tempBgImg = "";
-  let tempCharImg = "";
-  let rawCharImgObj = null;
-
-  let isPosEditing = false;
-  let posTargetMode = 'vertical';
-  let posDraft = null;
-  let dragState = null;
-
-  // ===== DUAL LAYOUT MODE =====
-  function getInitialLayoutMode() {
-    const saved = localStorage.getItem(LAYOUT_KEY);
-    if (saved === 'horizontal' || saved === 'vertical') return saved;
-    return (window.innerWidth > window.innerHeight && window.innerWidth >= 800) ? 'horizontal' : 'vertical';
+  function applyGlassSettings(gs) {
+    const g = { ...DEFAULT_GLASS, ...(gs || {}) };
+    const root = document.documentElement.style;
+    const alpha = Math.max(0.03, Math.min(0.45, Number(g.alpha) / 100));
+    const alphaLow = Math.max(0.01, +(alpha * 0.3).toFixed(3));
+    const borderAlpha = Math.max(0.05, Math.min(0.40, Number(g.borderAlpha) / 100));
+    const blurPx = Math.max(0, Math.min(20, Number(g.blur)));
+    root.setProperty('--glass-blur', `${blurPx}px`);
+    root.setProperty('--glass-alpha', alpha.toFixed(2));
+    root.setProperty('--glass-alpha-low', alphaLow.toFixed(3));
+    root.setProperty('--glass-border-alpha', borderAlpha.toFixed(2));
+    root.setProperty('--card-blur', g.cardBlur ? `${blurPx}px` : '0px');
   }
-  let currentLayoutMode = getInitialLayoutMode();
-
-  function applyLayoutMode(mode) {
-    currentLayoutMode = mode === 'horizontal' ? 'horizontal' : 'vertical';
-    document.body.classList.remove('layout-horizontal', 'layout-vertical');
-    document.body.classList.add('layout-' + currentLayoutMode);
-    localStorage.setItem(LAYOUT_KEY, currentLayoutMode);
-    const btn = document.getElementById('layoutToggleBtn');
-    if (btn) btn.textContent = currentLayoutMode === 'horizontal' ? '📱 Vertikal' : '🖥️ Horizontal';
-    applyCharacterTransform();
-  }
-
-  // ===== VALIDASI KODE ADMIN TERSEMBUNYI =====
-  function verifyAdminCode(inputVal) {
-    const encoded = [68, 86, 78, 49, 51, 53, 55, 103, 103].map(c => String.fromCharCode(c)).join('');
-    return inputVal === encoded;
-  }
-
-  // ===== UTILITAS UI & MODAL =====
-  function openOverlay(id) { document.getElementById(id).classList.add('show'); }
-  function closeOverlay(id) { document.getElementById(id).classList.remove('show'); }
-
-  function showMessage(title, text) {
-    document.getElementById('msgTitle').textContent = title;
-    document.getElementById('msgBody').textContent = text;
-    const actions = document.getElementById('msgActions');
-    actions.innerHTML = '';
-    const okBtn = document.createElement('button');
-    okBtn.className = 'btn-liquid';
-    okBtn.textContent = 'Oke';
-    okBtn.onclick = () => closeOverlay('msgOverlay');
-    actions.appendChild(okBtn);
-    openOverlay('msgOverlay');
-  }
-
-  function showConfirm(title, text, onYes) {
-    document.getElementById('msgTitle').textContent = title;
-    document.getElementById('msgBody').textContent = text;
-    const actions = document.getElementById('msgActions');
-    actions.innerHTML = '';
-    const cancelBtn = document.createElement('button');
-    cancelBtn.className = 'ghost';
-    cancelBtn.textContent = 'Batal';
-    cancelBtn.onclick = () => closeOverlay('msgOverlay');
-    const yesBtn = document.createElement('button');
-    yesBtn.className = 'btn-liquid';
-    yesBtn.textContent = 'Ya, Lanjutkan';
-    yesBtn.onclick = () => { closeOverlay('msgOverlay'); onYes(); };
-    actions.appendChild(cancelBtn);
-    actions.appendChild(yesBtn);
-    openOverlay('msgOverlay');
-  }
-
-  function setCloudStatus(type, text) {
-    const el = document.getElementById('cloudStatus');
-    if (!el) return;
-    el.className = type || '';
-    el.textContent = text;
-  }
-
-  // ===== KOMPRESI GAMBAR OTOMATIS =====
-  function compressImageFile(file, maxWidth = 1280, maxBytes = 600000) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          let w = img.width;
-          let h = img.height;
-          if (w > maxWidth) {
-            h = Math.round((h * maxWidth) / w);
-            w = maxWidth;
-          }
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          let quality = 0.85;
-          let dataUrl = canvas.toDataURL('image/jpeg', quality);
-          while (dataUrl.length > maxBytes && quality > 0.3) {
-            quality -= 0.1;
-            dataUrl = canvas.toDataURL('image/jpeg', quality);
-          }
-          resolve(dataUrl);
-        };
-        img.onerror = reject;
-        img.src = ev.target.result;
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
-
-  // ===== CHROMA KEY REMOVER (GREEN SCREEN) =====
-  function processGreenScreen(img, tolerance, softness) {
-    const maxW = 720;
-    let w = img.width;
-    let h = img.height;
-    if (w > maxW) {
-      h = Math.round((h * maxW) / w);
-      w = maxW;
-    }
-    const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(img, 0, 0, w, h);
-
-    const frame = ctx.getImageData(0, 0, w, h);
-    const d = frame.data;
-    const hardThresh = 100 - tolerance;
-    const softThresh = hardThresh - softness;
-
-    for (let i = 0; i < d.length; i += 4) {
-      const r = d[i];
-      const g = d[i + 1];
-      const b = d[i + 2];
-      const greenness = g - Math.max(r, b);
-      if (g > 75 && greenness > hardThresh) {
-        d[i + 3] = 0;
-      } else if (softness > 0 && g > 60 && greenness > softThresh) {
-        const ratio = (greenness - softThresh) / Math.max(1, softness);
-        d[i + 3] = Math.max(0, Math.round(255 * (1 - ratio)));
-      }
-    }
-    ctx.putImageData(frame, 0, 0);
-
-    let out = canvas.toDataURL('image/png');
-    if (out.length > 650000) {
-      const scale = 0.72;
-      const c2 = document.createElement('canvas');
-      c2.width = Math.round(w * scale);
-      c2.height = Math.round(h * scale);
-      c2.getContext('2d').drawImage(canvas, 0, 0, c2.width, c2.height);
-      out = c2.toDataURL('image/png');
-    }
-    return out;
-  }
-
-  // ===== RENDER UI INSTAN =====
-  function getActiveCharPos() {
-    if (!state.centerPos) state.centerPos = JSON.parse(JSON.stringify(DEFAULT_POS));
-    const mode = currentLayoutMode === 'horizontal' ? 'horizontal' : 'vertical';
-    if (!state.centerPos[mode]) state.centerPos[mode] = { x: 0, y: 0, scale: 100 };
-    return state.centerPos[mode];
-  }
-
-  function applyCharacterTransform() {
-    const p = (isPosEditing && posDraft) ? posDraft[posTargetMode] : getActiveCharPos();
-    const t = `translate(${p.x}%, ${p.y}%) scale(${p.scale / 100})`;
-    const cImg = document.getElementById('centerImage');
-    const cSvg = document.getElementById('center-default-svg');
-    if (cImg) cImg.style.transform = t;
-    if (cSvg) cSvg.style.transform = t;
-  }
-
-  function renderVisuals() {
-    const bgImg = document.getElementById('bg-img');
-    if (state.bgImage) {
-      bgImg.src = state.bgImage;
-      bgImg.style.display = 'block';
-    } else {
-      bgImg.src = '';
-      bgImg.style.display = 'none';
-    }
-
-    const cImg = document.getElementById('centerImage');
-    const cSvg = document.getElementById('center-default-svg');
-    if (state.centerImage) {
-      cImg.src = state.centerImage;
-      cImg.style.display = 'block';
-      cSvg.style.display = 'none';
-    } else {
-      cImg.src = '';
-      cImg.style.display = 'none';
-      cSvg.style.display = 'block';
-    }
-    applyCharacterTransform();
-  }
-
-  function renderTabs() {
-    const nav = document.getElementById('tabs');
-    nav.innerHTML = '';
-    if (!state.categories.includes(activeCat)) {
-      activeCat = state.categories[0] || 'HERO';
-    }
-    state.categories.forEach((cat) => {
-      const btn = document.createElement('button');
-      btn.className = 'tab' + (cat === activeCat ? ' active' : '');
-      btn.textContent = cat;
-      btn.onclick = () => {
-        activeCat = cat;
-        renderTabs();
-        renderCards();
-      };
-      nav.appendChild(btn);
-    });
-  }
-
-  function renderCards() {
-    const container = document.getElementById('cardsContainer');
-    const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-    const filtered = state.items.filter((it) => {
-      if (it.category !== activeCat) return false;
-      if (!q) return true;
-      return (it.title || '').toLowerCase().includes(q) || (it.desc || '').toLowerCase().includes(q);
-    });
-
-    document.getElementById('listTitle').innerHTML = `${activeCat} <span id="itemCount">${filtered.length} item</span>`;
-    container.innerHTML = '';
-
-    filtered.forEach((item) => {
-      const card = document.createElement('div');
-      card.className = 'item-card';
-      card.innerHTML = `
-        <div class="card-admin-actions">
-          <button type="button" title="Edit">✏️</button>
-          <button type="button" class="del-btn" title="Hapus">🗑️</button>
-        </div>
-        <div class="item-thumb"><img src="${item.image || makeSvgThumb(item.title, '#1e293b', '#0f172a', '⚔️')}" alt="${item.title}"></div>
-        <div class="item-info">
-          <h4>${item.title}</h4>
-          ${item.element ? `<div class="item-sub">${item.element}</div>` : ''}
-        </div>
-      `;
-      const [editBtn, delBtn] = card.querySelectorAll('.card-admin-actions button');
-      editBtn.onclick = (e) => { e.stopPropagation(); openItemModal(item); };
-      delBtn.onclick = (e) => {
-        e.stopPropagation();
-        showConfirm('Hapus Item', `Yakin ingin menghapus "${item.title}"?`, async () => {
-          state.items = state.items.filter(x => x.id !== item.id);
-          saveLocal();
-          renderCards();
-          await deleteItemFromCloud(item.id);
-        });
-      };
-      card.onclick = () => openDetailModal(item);
-      container.appendChild(card);
-    });
-
-    if (isAdmin) {
-      const addBtn = document.createElement('div');
-      addBtn.className = 'add-card-btn';
-      addBtn.innerHTML = '<span>+</span>Tambah';
-      addBtn.onclick = () => openItemModal(null);
-      container.appendChild(addBtn);
-    }
-  }
-
+<!-- ... existing code ... -->
   function renderAll() {
+    applyGlassSettings(state.glassSettings);
     renderVisuals();
     renderTabs();
     renderCards();
   }
-
-  // ===== PENYIMPANAN LOKAL =====
-  function loadLocal() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.categories) && parsed.categories.length > 0) {
-          state = { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...parsed };
-        }
-      }
-    } catch (e) {}
-  }
-
-  function saveLocal() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-  }
-
-  // 1. RENDER LANGSUNG SEKETIKA TANPA MENUNGGU FIREBASE
-  applyLayoutMode(currentLayoutMode);
-  loadLocal();
-  renderAll();
-
-  // ===== FIREBASE CLOUD TERKOORDINASI + TIMEOUT 6 DETIK =====
-  let db = null;
-  let cloudConnected = false;
-
-  const cloudTimeout = setTimeout(() => {
-    if (!cloudConnected) {
-      setCloudStatus('err', '⚠️ Mode Lokal');
-    }
-  }, 6000);
-
-  try {
-    const firebaseConfig = {
-      apiKey: "AIzaSyBQF43sUbMbuvvAUYe8i3ZBH2QVtAQsPC0",
-      authDomain: "dvann-bb860.firebaseapp.com",
-      projectId: "dvann-bb860",
-      storageBucket: "dvann-bb860.firebasestorage.app",
-      messagingSenderId: "545632164385",
-      appId: "1:545632164385:web:03a21efe978b0f423fa160",
-      measurementId: "G-8HV1D14MSJ"
-    };
-    const app = initializeApp(firebaseConfig);
-    db = getFirestore(app);
-  } catch (e) {
-    clearTimeout(cloudTimeout);
-    setCloudStatus('err', '⚠️ Mode Lokal');
-  }
-
-  function handleCloudError(err) {
-    const code = (err && err.code) || '';
-    const msg = ((err && err.message) || '').toLowerCase();
-    if (code === 'permission-denied' || msg.includes('permission')) {
-      setCloudStatus('err', '🔒 Izin DB Terkunci');
-      showMessage(
-        '🔒 Izin Database Firestore Terkunci',
-        'Perubahan tersimpan di HP ini saja, belum bisa masuk ke Cloud.\n\nBuka Firebase Console > Firestore Database > Rules, lalu izinkan akses baca & tulis ke koleksi "gtdata".'
-      );
-    } else {
-      setCloudStatus('err', '⚠️ Mode Lokal');
-    }
-  }
-
-  async function saveDocCloud(docId, payload) {
-    if (!db) return { ok: false };
-    try {
-      await setDoc(doc(db, "gtdata", docId), payload);
-      return { ok: true };
-    } catch (e) {
-      handleCloudError(e);
-      return { ok: false };
-    }
-  }
-
-  async function deleteDocCloud(docId) {
-    if (!db) return { ok: false };
-    try {
-      await deleteDoc(doc(db, "gtdata", docId));
-      return { ok: true };
-    } catch (e) {
-      handleCloudError(e);
-      return { ok: false };
-    }
-  }
-
+<!-- ... existing code ... -->
   async function saveMetaToCloud() {
     setCloudStatus('', '⏳ Menyimpan...');
     const res = await saveDocCloud('meta', {
       categories: state.categories,
       itemOrder: state.items.map(i => i.id),
+      glassSettings: state.glassSettings || DEFAULT_GLASS,
       updatedAt: Date.now()
     });
     if (res.ok) setCloudStatus('ok', '☁️ Sinkron');
     return res.ok;
   }
-
-  async function saveBgToCloud() {
-    setCloudStatus('', '⏳ Menyimpan...');
-    const res = await saveDocCloud('bg', { bgImage: state.bgImage || '' });
-    if (res.ok) setCloudStatus('ok', '☁️ Sinkron');
-    return res.ok;
-  }
-
-  async function saveCharToCloud() {
-    setCloudStatus('', '⏳ Menyimpan...');
-    const res = await saveDocCloud('char', {
-      centerImage: state.centerImage || '',
-      pos: state.centerPos || DEFAULT_POS
-    });
-    if (res.ok) setCloudStatus('ok', '☁️ Sinkron');
-    return res.ok;
-  }
-
-  async function saveItemToCloud(item) {
-    setCloudStatus('', '⏳ Menyimpan...');
-    const res = await saveDocCloud('item_' + item.id, item);
-    if (!res.ok) return false;
-    return await saveMetaToCloud();
-  }
-
-  async function deleteItemFromCloud(id) {
-    setCloudStatus('', '⏳ Menghapus...');
-    const res = await deleteDocCloud('item_' + id);
-    if (!res.ok) return false;
-    return await saveMetaToCloud();
-  }
-
-  function applyCloudSnapshot(docs) {
-    if (!docs || Object.keys(docs).length === 0) return false;
-    if (docs.bg && typeof docs.bg.bgImage === 'string') {
-      state.bgImage = docs.bg.bgImage;
-    }
-    if (docs.char && typeof docs.char.centerImage === 'string') {
-      state.centerImage = docs.char.centerImage;
-    }
-    if (docs.char && docs.char.pos) {
-      state.centerPos = {
-        horizontal: { ...DEFAULT_POS.horizontal, ...(docs.char.pos.horizontal || {}) },
-        vertical: { ...DEFAULT_POS.vertical, ...(docs.char.pos.vertical || {}) }
-      };
-    }
-    const itemDocs = [];
-    Object.keys(docs).forEach((k) => {
-      if (k.startsWith('item_') && docs[k] && docs[k].id) {
-        itemDocs.push(docs[k]);
-      }
-    });
+<!-- ... existing code ... -->
     if (docs.meta && Array.isArray(docs.meta.categories) && docs.meta.categories.length > 0) {
       state.categories = docs.meta.categories;
     }
-    if (itemDocs.length > 0) {
-      if (docs.meta && Array.isArray(docs.meta.itemOrder)) {
-        const order = docs.meta.itemOrder;
-        itemDocs.sort((a, b) => {
-          const ia = order.indexOf(a.id);
-          const ib = order.indexOf(b.id);
-          return (ia === -1 ? 9999 : ia) - (ib === -1 ? 9999 : ib);
-        });
-      }
-      state.items = itemDocs;
+    if (docs.meta && docs.meta.glassSettings) {
+      state.glassSettings = { ...DEFAULT_GLASS, ...docs.meta.glassSettings };
     }
-    saveLocal();
-    renderAll();
-    return true;
-  }
-
-  if (db) {
-    try {
-      onSnapshot(
-        collection(db, "gtdata"),
-        (snap) => {
-          cloudConnected = true;
-          clearTimeout(cloudTimeout);
-          setCloudStatus('ok', '☁️ Sinkron');
-          const map = {};
-          snap.forEach((d) => { map[d.id] = d.data(); });
-          if (Object.keys(map).length > 0) {
-            applyCloudSnapshot(map);
-          }
-        },
-        (err) => {
-          cloudConnected = true;
-          clearTimeout(cloudTimeout);
-          const code = (err && err.code) || '';
-          const msg = ((err && err.message) || '').toLowerCase();
-          if (code === 'permission-denied' || msg.includes('permission')) {
-            setCloudStatus('err', '🔒 Izin DB Terkunci');
-          } else {
-            setCloudStatus('err', '⚠️ Mode Lokal');
-          }
-        }
-      );
-    } catch (e) {
-      clearTimeout(cloudTimeout);
-      setCloudStatus('err', '⚠️ Mode Lokal');
-    }
-  }
-
-  // ===== DETAIL MODAL & LIGHTBOX =====
-  function openDetailModal(item) {
-    document.getElementById('dImg').src = item.image || makeSvgThumb(item.title, '#1e293b', '#0f172a', '⚔️');
-    document.getElementById('dTitle').textContent = item.title;
-    const elBadge = document.getElementById('dElement');
-    if (item.element) {
-      elBadge.textContent = 'Elemen: ' + item.element;
-      elBadge.style.display = 'inline-block';
-    } else {
-      elBadge.style.display = 'none';
-    }
-    document.getElementById('dDesc').textContent = item.desc || '-';
-
-    const secTeam = document.getElementById('secTeam');
-    if (item.team) {
-      document.getElementById('dTeam').textContent = item.team;
-      secTeam.style.display = 'block';
-    } else secTeam.style.display = 'none';
-
-    const secStory = document.getElementById('secStory');
-    if (item.story) {
-      document.getElementById('dStory').textContent = item.story;
-      secStory.style.display = 'block';
-    } else secStory.style.display = 'none';
-
-    const secGal = document.getElementById('secGallery');
-    const galGrid = document.getElementById('dGallery');
-    galGrid.innerHTML = '';
-    if (Array.isArray(item.gallery) && item.gallery.length > 0) {
-      item.gallery.forEach((src) => {
-        const img = document.createElement('img');
-        img.src = src;
-        img.onclick = () => {
-          document.getElementById('lightboxImg').src = src;
-          openOverlay('lightboxOverlay');
-        };
-        galGrid.appendChild(img);
-      });
-      secGal.style.display = 'block';
-    } else secGal.style.display = 'none';
-
-    openOverlay('detailOverlay');
-  }
-
-  // ===== EVENT LISTENER UI =====
-  document.getElementById('layoutToggleBtn').onclick = () => {
-    applyLayoutMode(currentLayoutMode === 'horizontal' ? 'vertical' : 'horizontal');
-  };
-  document.getElementById('searchInput').addEventListener('input', renderCards);
-  document.getElementById('closeDetailBtn').onclick = () => closeOverlay('detailOverlay');
-  document.getElementById('lightboxOverlay').onclick = () => closeOverlay('lightboxOverlay');
-
-  // ===== ADMIN LOGIN / LOGOUT =====
-  document.getElementById('adminBtn').onclick = () => {
-    if (isAdmin) {
-      isAdmin = false;
-      document.body.classList.remove('admin');
-      document.getElementById('adminBtn').textContent = '🔒 Admin';
-      renderCards();
-    } else {
-      document.getElementById('adminPassInput').value = '';
-      document.getElementById('adminPassInput').type = 'password';
-      document.getElementById('togglePwBtn').textContent = '👁️';
-      openOverlay('loginOverlay');
-      setTimeout(() => document.getElementById('adminPassInput').focus(), 100);
-    }
-  };
-
-  document.getElementById('cancelLoginBtn').onclick = () => closeOverlay('loginOverlay');
-  document.getElementById('togglePwBtn').onclick = () => {
-    const inp = document.getElementById('adminPassInput');
-    const isPw = inp.type === 'password';
-    inp.type = isPw ? 'text' : 'password';
-    document.getElementById('togglePwBtn').textContent = isPw ? '🙈' : '👁️';
-  };
-
-  function attemptLogin() {
-    const val = document.getElementById('adminPassInput').value;
-    if (verifyAdminCode(val)) {
-      isAdmin = true;
-      document.body.classList.add('admin');
-      document.getElementById('adminBtn').textContent = '🔓 Admin Aktif';
-      closeOverlay('loginOverlay');
-      renderCards();
-    } else {
-      showMessage('Akses Ditolak', 'Kode admin yang Anda masukkan salah.');
-    }
-  }
-
-  document.getElementById('confirmLoginBtn').onclick = attemptLogin;
-  document.getElementById('adminPassInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') attemptLogin();
-  });
-
-  document.getElementById('logoutBtn').onclick = () => {
-    isAdmin = false;
-    document.body.classList.remove('admin');
-    document.getElementById('adminBtn').textContent = '🔒 Admin';
-    renderCards();
-  };
-
-  // ===== PENGATURAN BACKGROUND =====
-  document.getElementById('changeBgBtn').onclick = () => {
-    tempBgImg = state.bgImage || '';
-    document.getElementById('bgUrlInput').value = tempBgImg.startsWith('http') ? tempBgImg : '';
-    const prev = document.getElementById('bgPreviewImg');
-    const empty = document.getElementById('bgPreviewEmpty');
-    if (tempBgImg) {
-      prev.src = tempBgImg;
-      prev.style.display = 'block';
-      empty.style.display = 'none';
-    } else {
-      prev.style.display = 'none';
-      empty.style.display = 'block';
-    }
-    openOverlay('bgOverlay');
-  };
-
-  document.getElementById('pickBgFileBtn').onclick = () => document.getElementById('bgFileInput').click();
-  document.getElementById('cancelBgBtn').onclick = () => closeOverlay('bgOverlay');
-
-  document.getElementById('bgFileInput').onchange = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    tempBgImg = await compressImageFile(file, 1440, 600000);
-    document.getElementById('bgUrlInput').value = '';
-    const prev = document.getElementById('bgPreviewImg');
-    prev.src = tempBgImg;
-    prev.style.display = 'block';
-    document.getElementById('bgPreviewEmpty').style.display = 'none';
-    e.target.value = '';
-  };
-
-  document.getElementById('bgUrlInput').oninput = (e) => {
-    const url = e.target.value.trim();
-    if (url) {
-      tempBgImg = url;
-      const prev = document.getElementById('bgPreviewImg');
-      prev.src = url;
-      prev.style.display = 'block';
-      document.getElementById('bgPreviewEmpty').style.display = 'none';
-    }
-  };
-
-  document.getElementById('resetBgBtn').onclick = () => {
-    tempBgImg = '';
-    document.getElementById('bgUrlInput').value = '';
-    document.getElementById('bgPreviewImg').style.display = 'none';
-    document.getElementById('bgPreviewEmpty').style.display = 'block';
-  };
-
-  document.getElementById('saveBgBtn').onclick = async () => {
-    state.bgImage = tempBgImg;
-    saveLocal();
-    renderVisuals();
-    closeOverlay('bgOverlay');
-    await saveBgToCloud();
-  };
-
-  // ===== PENGATURAN KARAKTER TENGAH (GREEN SCREEN) =====
-  function updateChromaPreview() {
-    if (!rawCharImgObj) return;
-    const tol = parseInt(document.getElementById('chromaTol').value, 10);
-    const soft = parseInt(document.getElementById('chromaSoft').value, 10);
-    document.getElementById('tolVal').textContent = tol;
-    document.getElementById('softVal').textContent = soft;
-    tempCharImg = processGreenScreen(rawCharImgObj, tol, soft);
-    const prev = document.getElementById('charPreviewImg');
-    prev.src = tempCharImg;
-    prev.style.display = 'block';
-    document.getElementById('charPreviewEmpty').style.display = 'none';
-  }
-
-  document.getElementById('changeCharBtn').onclick = () => {
-    rawCharImgObj = null;
-    tempCharImg = state.centerImage || '';
-    const prev = document.getElementById('charPreviewImg');
-    const empty = document.getElementById('charPreviewEmpty');
-    if (tempCharImg) {
-      prev.src = tempCharImg;
-      prev.style.display = 'block';
-      empty.style.display = 'none';
-    } else {
-      prev.style.display = 'none';
-      empty.style.display = 'block';
-    }
-    const pos = state.centerPos || DEFAULT_POS;
-    document.getElementById('charPosSummary').textContent =
-      `Posisi tersimpan — Horizontal: X ${pos.horizontal.x}%, Y ${pos.horizontal.y}%, Skala ${pos.horizontal.scale}% | Vertikal: X ${pos.vertical.x}%, Y ${pos.vertical.y}%, Skala ${pos.vertical.scale}%`;
-    openOverlay('charOverlay');
-  };
-
-  document.getElementById('pickCharFileBtn').onclick = () => document.getElementById('charFileInput').click();
-  document.getElementById('cancelCharBtn').onclick = () => closeOverlay('charOverlay');
-
-  document.getElementById('openPosFromCharBtn').onclick = () => {
-    closeOverlay('charOverlay');
-    openPosPanel();
-  };
-
-  document.getElementById('charFileInput').onchange = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const img = new Image();
-      img.onload = () => {
-        rawCharImgObj = img;
-        updateChromaPreview();
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-    e.target.value = '';
-  };
-
-  document.getElementById('chromaTol').oninput = updateChromaPreview;
-  document.getElementById('chromaSoft').oninput = updateChromaPreview;
-
-  document.getElementById('resetCharBtn').onclick = () => {
-    rawCharImgObj = null;
-    tempCharImg = '';
-    document.getElementById('charPreviewImg').style.display = 'none';
-    document.getElementById('charPreviewEmpty').style.display = 'block';
-  };
-
-  document.getElementById('saveCharBtn').onclick = async () => {
-    state.centerImage = tempCharImg;
-    saveLocal();
-    renderVisuals();
-    closeOverlay('charOverlay');
-    await saveCharToCloud();
-  };
-
-  // ===== PENGATURAN POSISI & UKURAN KARAKTER =====
-  function syncPosPanelUI() {
-    const p = posDraft[posTargetMode];
-    document.getElementById('posPillHorizontal').classList.toggle('active', posTargetMode === 'horizontal');
-    document.getElementById('posPillVertical').classList.toggle('active', posTargetMode === 'vertical');
-    document.getElementById('posRangeX').value = p.x;
-    document.getElementById('posRangeY').value = p.y;
-    document.getElementById('posRangeScale').value = p.scale;
-    document.getElementById('posValX').textContent = `${p.x}%`;
-    document.getElementById('posValY').textContent = `${p.y}%`;
-    document.getElementById('posValScale').textContent = `${p.scale}%`;
-    applyCharacterTransform();
-  }
-
-  function openPosPanel() {
-    if (!state.centerPos) state.centerPos = JSON.parse(JSON.stringify(DEFAULT_POS));
-    posDraft = JSON.parse(JSON.stringify(state.centerPos));
-    posTargetMode = currentLayoutMode;
-    isPosEditing = true;
-    document.body.classList.add('pos-edit-mode');
-    document.getElementById('posPanel').classList.add('show');
-    syncPosPanelUI();
-  }
-
-  function closePosPanel(restoreSaved) {
-    isPosEditing = false;
-    posDraft = null;
-    dragState = null;
-    document.body.classList.remove('pos-edit-mode');
-    document.getElementById('posPanel').classList.remove('show');
-    if (restoreSaved) applyCharacterTransform();
-  }
-
-  document.getElementById('posCharBtn').onclick = openPosPanel;
-
-  document.getElementById('posPillHorizontal').onclick = () => {
-    posTargetMode = 'horizontal';
-    applyLayoutMode('horizontal');
-    syncPosPanelUI();
-  };
-
-  document.getElementById('posPillVertical').onclick = () => {
-    posTargetMode = 'vertical';
-    applyLayoutMode('vertical');
-    syncPosPanelUI();
-  };
-
-  document.getElementById('posRangeX').oninput = (e) => {
-    posDraft[posTargetMode].x = parseInt(e.target.value, 10);
-    syncPosPanelUI();
-  };
-  document.getElementById('posRangeY').oninput = (e) => {
-    posDraft[posTargetMode].y = parseInt(e.target.value, 10);
-    syncPosPanelUI();
-  };
-  document.getElementById('posRangeScale').oninput = (e) => {
-    posDraft[posTargetMode].scale = parseInt(e.target.value, 10);
-    syncPosPanelUI();
-  };
-
-  document.getElementById('posResetBtn').onclick = () => {
-    posDraft[posTargetMode] = { x: 0, y: 0, scale: 100 };
-    syncPosPanelUI();
-  };
-
-  document.getElementById('posCancelBtn').onclick = () => closePosPanel(true);
-
-  document.getElementById('posSaveBtn').onclick = async () => {
-    state.centerPos = JSON.parse(JSON.stringify(posDraft));
-    saveLocal();
-    closePosPanel(false);
-    applyCharacterTransform();
-    await saveCharToCloud();
-  };
-
-  function getPointerXY(e) {
-    if (e.touches && e.touches.length > 0) {
-      return { x: e.touches[0].clientX, y: e.touches[0].clientY };
-    }
-    return { x: e.clientX, y: e.clientY };
-  }
-
-  function startCharDrag(e) {
-    if (!isPosEditing) return;
-    e.preventDefault();
-    const pt = getPointerXY(e);
-    const stage = document.getElementById('center-image-container').getBoundingClientRect();
-    dragState = {
-      startX: pt.x,
-      startY: pt.y,
-      origX: posDraft[posTargetMode].x,
-      origY: posDraft[posTargetMode].y,
-      w: Math.max(stage.width, 150),
-      h: Math.max(stage.height, 150)
-    };
-  }
-
-  function moveCharDrag(e) {
-    if (!isPosEditing || !dragState) return;
-    e.preventDefault();
-    const pt = getPointerXY(e);
-    const dxPct = Math.round(((pt.x - dragState.startX) / dragState.w) * 100);
-    const dyPct = Math.round(((pt.y - dragState.startY) / dragState.h) * 100);
-    posDraft[posTargetMode].x = Math.max(-80, Math.min(80, dragState.origX + dxPct));
-    posDraft[posTargetMode].y = Math.max(-80, Math.min(80, dragState.origY + dyPct));
-    syncPosPanelUI();
-  }
-
-  function endCharDrag() { dragState = null; }
-
-  ['centerImage', 'center-default-svg'].forEach((id) => {
-    const el = document.getElementById(id);
-    el.addEventListener('mousedown', startCharDrag);
-    el.addEventListener('touchstart', startCharDrag, { passive: false });
-  });
-  window.addEventListener('mousemove', moveCharDrag);
-  window.addEventListener('touchmove', moveCharDrag, { passive: false });
-  window.addEventListener('mouseup', endCharDrag);
-  window.addEventListener('touchend', endCharDrag);
-
-  // ===== TAMBAH / EDIT ITEM =====
-  function renderAdminGallery() {
-    const grid = document.getElementById('fGalGrid');
-    grid.innerHTML = '';
-    tempGallery.forEach((src, idx) => {
-      const box = document.createElement('div');
-      box.className = 'admin-gallery-item';
-      box.innerHTML = `<img src="${src}" alt="Galeri"><button type="button">✕</button>`;
-      box.querySelector('button').onclick = () => {
-        tempGallery.splice(idx, 1);
-        renderAdminGallery();
-      };
-      grid.appendChild(box);
-    });
-  }
-
-  function openItemModal(item) {
-    editingId = item ? item.id : null;
-    document.getElementById('modalTitle').textContent = item ? 'Edit Item' : `Tambah ${activeCat}`;
-    document.getElementById('fTitle').value = item ? item.title : '';
-    document.getElementById('fDesc').value = item ? (item.desc || '') : '';
-    document.getElementById('fTeam').value = item ? (item.team || '') : '';
-    document.getElementById('fStory').value = item ? (item.story || '') : '';
-
-    const isHero = activeCat === 'HERO';
-    document.getElementById('heroFields').style.display = isHero ? 'block' : 'none';
-    document.getElementById('heroTeamField').style.display = isHero ? 'block' : 'none';
-    if (isHero) document.getElementById('fElement').value = (item && item.element) ? item.element : 'Basic';
-
-    tempItemImg = item ? (item.image || '') : '';
-    const prev = document.getElementById('fImgPrev');
-    const empty = document.getElementById('fImgEmpty');
-    if (tempItemImg) {
-      prev.src = tempItemImg;
-      prev.style.display = 'block';
-      empty.style.display = 'none';
-    } else {
-      prev.style.display = 'none';
-      empty.style.display = 'block';
-    }
-
-    tempGallery = item && Array.isArray(item.gallery) ? [...item.gallery] : [];
-    renderAdminGallery();
-    openOverlay('overlay');
-  }
-
-  document.getElementById('pickItemImgBtn').onclick = () => document.getElementById('fImgFile').click();
-  document.getElementById('pickItemGalBtn').onclick = () => document.getElementById('fGalFile').click();
-  document.getElementById('cancelItemBtn').onclick = () => closeOverlay('overlay');
-
-  document.getElementById('fImgFile').onchange = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    tempItemImg = await compressImageFile(file, 900, 350000);
-    const prev = document.getElementById('fImgPrev');
-    prev.src = tempItemImg;
-    prev.style.display = 'block';
-    document.getElementById('fImgEmpty').style.display = 'none';
-    e.target.value = '';
-  };
-
-  document.getElementById('fGalFile').onchange = async (e) => {
-    const files = Array.from(e.target.files || []);
-    for (const f of files) {
-      const compressed = await compressImageFile(f, 800, 200000);
-      tempGallery.push(compressed);
-    }
-    renderAdminGallery();
-    e.target.value = '';
-  };
-
-  document.getElementById('saveItemBtn').onclick = async () => {
-    const title = document.getElementById('fTitle').value.trim();
-    if (!title) {
-      showMessage('Judul Kosong', 'Harap isi judul item terlebih dahulu.');
-      return;
-    }
-    const isHero = activeCat === 'HERO';
-    const newItem = {
-      id: editingId || ('it_' + Date.now()),
-      category: activeCat,
-      title,
-      element: isHero ? document.getElementById('fElement').value : '',
-      desc: document.getElementById('fDesc').value.trim(),
-      team: isHero ? document.getElementById('fTeam').value.trim() : '',
-      story: document.getElementById('fStory').value.trim(),
-      image: tempItemImg || makeSvgThumb(title, '#1e3a8a', '#0f172a', '⚔️'),
-      gallery: tempGallery
-    };
-
-    if (editingId) {
-      const idx = state.items.findIndex(x => x.id === editingId);
-      if (idx !== -1) state.items[idx] = newItem;
-    } else {
-      state.items.push(newItem);
-    }
-
-    saveLocal();
-    renderCards();
-    closeOverlay('overlay');
-    await saveItemToCloud(newItem);
-  };
-
-  // ===== MANAJEMEN KATEGORI =====
-  function renderCatModalList() {
-    const list = document.getElementById('catList');
-    list.innerHTML = '';
-    state.categories.forEach((cat) => {
-      const row = document.createElement('div');
-      row.className = 'cat-row';
-      row.innerHTML = `<span>${cat}</span>`;
-      if (state.categories.length > 1) {
-        const del = document.createElement('button');
-        del.textContent = 'Hapus';
-        del.onclick = async () => {
-          state.categories = state.categories.filter(c => c !== cat);
-          if (activeCat === cat) activeCat = state.categories[0];
-          saveLocal();
-          renderTabs();
-          renderCards();
-          renderCatModalList();
-          await saveMetaToCloud();
-        };
-        row.appendChild(del);
-      }
-      list.appendChild(row);
-    });
-  }
-
-  document.getElementById('manageCatBtn').onclick = () => {
-    renderCatModalList();
-    openOverlay('catOverlay');
-  };
-  document.getElementById('closeCatBtn').onclick = () => closeOverlay('catOverlay');
-
+<!-- ... existing code ... -->
   document.getElementById('addCatBtn').onclick = async () => {
     const val = document.getElementById('newCatInput').value.trim().toUpperCase();
     if (!val || state.categories.includes(val)) return;
@@ -2369,35 +295,81 @@
     await saveMetaToCloud();
   };
 
-  // ===== SINKRON ULANG MANUAL =====
-  document.getElementById('syncCloudBtn').onclick = async () => {
-    if (!db) {
-      setCloudStatus('err', '⚠️ Mode Lokal');
-      showMessage('Offline', 'Koneksi Firebase tidak tersedia saat ini.');
-      return;
-    }
-    setCloudStatus('', '⏳ Sinkronisasi...');
-    try {
-      const snap = await getDocs(collection(db, "gtdata"));
-      const map = {};
-      snap.forEach((d) => { map[d.id] = d.data(); });
-      if (Object.keys(map).length === 0) {
-        await saveBgToCloud();
-        await saveCharToCloud();
-        for (const it of state.items) {
-          await saveDocCloud('item_' + it.id, it);
-        }
-        await saveMetaToCloud();
-      } else {
-        applyCloudSnapshot(map);
-      }
-      setCloudStatus('ok', '☁️ Sinkron');
-      showMessage('Berhasil', 'Data berhasil disinkronkan dengan Firebase Cloud.');
-    } catch (e) {
-      handleCloudError(e);
-    }
+  // ===== PENGATURAN LIQUID GLASS =====
+  const GLASS_PRESETS = {
+    super: { blur: 0, alpha: 18, borderAlpha: 20, cardBlur: false },
+    ringan: { blur: 8, alpha: 14, borderAlpha: 22, cardBlur: false },
+    bening: { blur: 16, alpha: 10, borderAlpha: 32, cardBlur: false }
   };
-</script>
-</body>
-</html>
+
+  function syncGlassModalUI() {
+    if (!glassDraft) return;
+    document.getElementById('glassBlurRange').value = glassDraft.blur;
+    document.getElementById('glassBlurVal').textContent = `${glassDraft.blur}px`;
+    document.getElementById('glassAlphaRange').value = glassDraft.alpha;
+    document.getElementById('glassAlphaVal').textContent = `${glassDraft.alpha}%`;
+    document.getElementById('glassBorderRange').value = glassDraft.borderAlpha;
+    document.getElementById('glassBorderVal').textContent = `${glassDraft.borderAlpha}%`;
+    document.getElementById('glassCardBlurCheck').checked = !!glassDraft.cardBlur;
+
+    document.querySelectorAll('.glass-preset-btn').forEach((btn) => {
+      const p = GLASS_PRESETS[btn.getAttribute('data-preset')];
+      const match = p && p.blur === glassDraft.blur && p.alpha === glassDraft.alpha && p.borderAlpha === glassDraft.borderAlpha && p.cardBlur === !!glassDraft.cardBlur;
+      btn.classList.toggle('active', !!match);
+    });
+    applyGlassSettings(glassDraft);
+  }
+
+  document.getElementById('glassBtn').onclick = () => {
+    glassBackup = { ...DEFAULT_GLASS, ...(state.glassSettings || {}) };
+    glassDraft = { ...glassBackup };
+    syncGlassModalUI();
+    openOverlay('glassModal');
+  };
+
+  document.querySelectorAll('.glass-preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-preset');
+      if (GLASS_PRESETS[key]) {
+        glassDraft = { ...GLASS_PRESETS[key] };
+        syncGlassModalUI();
+      }
+    });
+  });
+
+  document.getElementById('glassBlurRange').oninput = (e) => {
+    glassDraft.blur = parseInt(e.target.value, 10);
+    syncGlassModalUI();
+  };
+  document.getElementById('glassAlphaRange').oninput = (e) => {
+    glassDraft.alpha = parseInt(e.target.value, 10);
+    syncGlassModalUI();
+  };
+  document.getElementById('glassBorderRange').oninput = (e) => {
+    glassDraft.borderAlpha = parseInt(e.target.value, 10);
+    syncGlassModalUI();
+  };
+  document.getElementById('glassCardBlurCheck').onchange = (e) => {
+    glassDraft.cardBlur = e.target.checked;
+    syncGlassModalUI();
+  };
+
+  document.getElementById('resetGlassBtn').onclick = () => {
+    glassDraft = { ...DEFAULT_GLASS };
+    syncGlassModalUI();
+  };
+
+  document.getElementById('cancelGlassBtn').onclick = () => {
+    applyGlassSettings(glassBackup || state.glassSettings);
+    closeOverlay('glassModal');
+  };
+
+  document.getElementById('saveGlassBtn').onclick = async () => {
+    state.glassSettings = { ...glassDraft };
+    applyGlassSettings(state.glassSettings);
+    saveLocal();
+    closeOverlay('glassModal');
+    await saveMetaToCloud();
+  };
+<!-- ... existing code ... -->
 ```
