@@ -158,11 +158,144 @@
     object-fit: contain;
     display: none;
     filter: drop-shadow(0px 0px 30px rgba(0, 0, 0, 0.95));
+    transform-origin: bottom center;
   }
   #center-default-svg {
     max-width: 100%;
     max-height: 95%;
     filter: drop-shadow(0px 0px 30px rgba(0, 0, 0, 0.95));
+    transform-origin: bottom center;
+  }
+  body.pos-edit-mode #center-image-container {
+    pointer-events: auto;
+    z-index: 45;
+  }
+  body.pos-edit-mode #centerImage,
+  body.pos-edit-mode #center-default-svg {
+    pointer-events: auto;
+    touch-action: none;
+    cursor: grab;
+    outline: 2px dashed rgba(255, 215, 0, 0.75);
+    outline-offset: 4px;
+    border-radius: 12px;
+  }
+  body.pos-edit-mode #centerImage:active,
+  body.pos-edit-mode #center-default-svg:active {
+    cursor: grabbing;
+  }
+  .drag-hint-badge {
+    display: none;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 15, 30, 0.85);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    z-index: 46;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  body.pos-edit-mode .drag-hint-badge {
+    display: block;
+  }
+  body.pos-edit-mode .adminbar {
+    display: none !important;
+  }
+
+  /* ===== PANEL POSISI KARAKTER MENGAMBANG ===== */
+  #posPanel {
+    display: none;
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(94vw, 420px);
+    z-index: 95;
+    padding: 14px 16px;
+    background: rgba(12, 18, 38, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+  }
+  #posPanel.show {
+    display: block;
+    animation: popIn 0.25s ease;
+  }
+  .pos-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .pos-panel-title {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+  .pos-mode-pills {
+    display: flex;
+    gap: 6px;
+  }
+  .pos-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.4);
+    color: var(--muted);
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .pos-pill.active {
+    background: rgba(0, 229, 255, 0.2);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+  .pos-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 11px;
+  }
+  .pos-slider-row span.lbl {
+    width: 92px;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .pos-slider-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--gold);
+  }
+  .pos-slider-row span.val {
+    width: 44px;
+    text-align: right;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .pos-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .pos-actions button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
   }
 
   /* ===== HEADER ===== */
@@ -954,6 +1087,7 @@
 <main id="vertical-shell">
   <!-- STAGE KARAKTER TENGAH -->
   <div id="center-image-container">
+    <div id="dragHintBadge" class="drag-hint-badge">✋ Geser karakter langsung</div>
     <img id="centerImage" src="" alt="Karakter Tengah">
     <svg id="center-default-svg" viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -1001,9 +1135,43 @@
     <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
       <button id="changeBgBtn">🖼️ Background</button>
       <button id="changeCharBtn" style="background: rgba(0, 229, 255, 0.2); border-color: #00e5ff; color: #00e5ff;">🧍 Karakter Tengah</button>
+      <button id="posCharBtn" style="background: rgba(255, 215, 0, 0.2); border-color: #ffd700; color: #ffd700;">✋ Posisi Karakter</button>
       <button id="manageCatBtn">📁 Kategori</button>
       <button id="syncCloudBtn" style="background: rgba(110, 231, 183, 0.2); border-color: #6ee7b7; color: #6ee7b7;">🔄 Sinkron Ulang</button>
       <button id="logoutBtn" style="background: #ff5f7e;">Keluar</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL MENGAMBANG POSISI KARAKTER -->
+<div id="posPanel">
+  <div class="pos-panel-head">
+    <span class="pos-panel-title">✋ Posisi & Ukuran</span>
+    <div class="pos-mode-pills">
+      <button type="button" class="pos-pill" id="posPillHorizontal">🖥️ Horizontal</button>
+      <button type="button" class="pos-pill" id="posPillVertical">📱 Vertikal</button>
+    </div>
+  </div>
+  <div class="pos-slider-row">
+    <span class="lbl">Kiri / Kanan (X)</span>
+    <input id="posRangeX" type="range" min="-80" max="80" value="0">
+    <span class="val" id="posValX">0%</span>
+  </div>
+  <div class="pos-slider-row">
+    <span class="lbl">Atas / Bawah (Y)</span>
+    <input id="posRangeY" type="range" min="-80" max="80" value="0">
+    <span class="val" id="posValY">0%</span>
+  </div>
+  <div class="pos-slider-row">
+    <span class="lbl">Ukuran / Skala</span>
+    <input id="posRangeScale" type="range" min="40" max="220" value="100">
+    <span class="val" id="posValScale">100%</span>
+  </div>
+  <div class="pos-actions">
+    <button type="button" class="ghost" id="posResetBtn">🔄 Reset</button>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="ghost" id="posCancelBtn">Batal</button>
+      <button type="button" class="btn-liquid" id="posSaveBtn">💾 Simpan Posisi</button>
     </div>
   </div>
 </div>
@@ -1097,8 +1265,10 @@
     <div class="imgbtns" style="flex-direction:row; flex-wrap:wrap; margin-top:8px;">
       <input id="charFileInput" type="file" accept="image/*" hidden>
       <button type="button" style="flex:1;" onclick="document.getElementById('charFileInput').click()">📁 Pilih Foto Green Screen</button>
+      <button type="button" id="openPosFromCharBtn" style="border-color: var(--cyan); color: var(--cyan);">✋ Atur Posisi di Layar</button>
       <button type="button" id="resetCharBtn" style="border-color: var(--danger); color: #ffb3c1;">🗑️ Reset Bawaan</button>
     </div>
+    <div id="charPosSummary" style="margin-top:10px; font-size:11px; color:var(--muted); background:rgba(0,0,0,0.35); padding:8px 10px; border-radius:8px;"></div>
     <div class="modal-actions">
       <button class="ghost" onclick="closeOverlay('charOverlay')">Batal</button>
       <button class="btn-liquid" id="saveCharBtn">Simpan Karakter</button>
@@ -1213,6 +1383,7 @@
     if (btn) {
       btn.textContent = currentLayoutMode === 'horizontal' ? '📱 Vertikal' : '🖥️ Horizontal';
     }
+    if (typeof applyCharacterTransform === 'function') applyCharacterTransform();
   }
 
   document.getElementById('layoutToggleBtn').onclick = () => {
@@ -1243,9 +1414,15 @@
   }
 
   // ===== DATA BAWAAN =====
+  const DEFAULT_POS = {
+    horizontal: { x: 0, y: 0, scale: 100 },
+    vertical: { x: 0, y: 0, scale: 100 }
+  };
+
   const DEFAULT_DATA = {
     bgImage: "",
     centerImage: "",
+    centerPos: JSON.parse(JSON.stringify(DEFAULT_POS)),
     categories: ["HERO", "WEAPON", "EVENT", "ART"],
     items: [
       {
@@ -1471,7 +1648,10 @@
 
   async function saveCharToCloud() {
     setCloudStatus('', '⏳ Menyimpan...');
-    const res = await window.saveDocCloud('char', { centerImage: state.centerImage || '' });
+    const res = await window.saveDocCloud('char', {
+      centerImage: state.centerImage || '',
+      pos: state.centerPos || DEFAULT_POS
+    });
     if (res.ok) setCloudStatus('ok', '☁️ Sinkron');
     else handleCloudError(res);
     return res.ok;
@@ -1504,6 +1684,12 @@
     }
     if (docs.char && typeof docs.char.centerImage === 'string') {
       state.centerImage = docs.char.centerImage;
+    }
+    if (docs.char && docs.char.pos) {
+      state.centerPos = {
+        horizontal: { ...DEFAULT_POS.horizontal, ...(docs.char.pos.horizontal || {}) },
+        vertical: { ...DEFAULT_POS.vertical, ...(docs.char.pos.vertical || {}) }
+      };
     }
     const itemDocs = [];
     Object.keys(docs).forEach((k) => {
@@ -1557,6 +1743,22 @@
   }
 
   // ===== RENDER TAMPILAN =====
+  function getActiveCharPos() {
+    if (!state.centerPos) state.centerPos = JSON.parse(JSON.stringify(DEFAULT_POS));
+    const mode = currentLayoutMode === 'horizontal' ? 'horizontal' : 'vertical';
+    if (!state.centerPos[mode]) state.centerPos[mode] = { x: 0, y: 0, scale: 100 };
+    return state.centerPos[mode];
+  }
+
+  function applyCharacterTransform() {
+    const p = (isPosEditing && posDraft) ? posDraft[posTargetMode] : getActiveCharPos();
+    const t = `translate(${p.x}%, ${p.y}%) scale(${p.scale / 100})`;
+    const cImg = document.getElementById('centerImage');
+    const cSvg = document.getElementById('center-default-svg');
+    if (cImg) cImg.style.transform = t;
+    if (cSvg) cSvg.style.transform = t;
+  }
+
   function renderVisuals() {
     const bgImg = document.getElementById('bg-img');
     if (state.bgImage) {
@@ -1566,6 +1768,20 @@
       bgImg.src = '';
       bgImg.style.display = 'none';
     }
+
+    const cImg = document.getElementById('centerImage');
+    const cSvg = document.getElementById('center-default-svg');
+    if (state.centerImage) {
+      cImg.src = state.centerImage;
+      cImg.style.display = 'block';
+      cSvg.style.display = 'none';
+    } else {
+      cImg.src = '';
+      cImg.style.display = 'none';
+      cSvg.style.display = 'block';
+    }
+    applyCharacterTransform();
+  }
 
     const cImg = document.getElementById('centerImage');
     const cSvg = document.getElementById('center-default-svg');
@@ -1813,7 +2029,15 @@
       prev.style.display = 'none';
       empty.style.display = 'block';
     }
+    const pos = state.centerPos || DEFAULT_POS;
+    document.getElementById('charPosSummary').textContent =
+      `Posisi tersimpan — Horizontal: X ${pos.horizontal.x}%, Y ${pos.horizontal.y}%, Skala ${pos.horizontal.scale}% | Vertikal: X ${pos.vertical.x}%, Y ${pos.vertical.y}%, Skala ${pos.vertical.scale}%`;
     openOverlay('charOverlay');
+  };
+
+  document.getElementById('openPosFromCharBtn').onclick = () => {
+    closeOverlay('charOverlay');
+    openPosPanel();
   };
 
   document.getElementById('charFileInput').onchange = (e) => {
@@ -1848,6 +2072,133 @@
     closeOverlay('charOverlay');
     await saveCharToCloud();
   };
+
+  // ===== PENGATURAN POSISI & UKURAN KARAKTER (DRAG + SLIDER) =====
+  let isPosEditing = false;
+  let posTargetMode = 'vertical';
+  let posDraft = null;
+  let dragState = null;
+
+  function syncPosPanelUI() {
+    const p = posDraft[posTargetMode];
+    document.getElementById('posPillHorizontal').classList.toggle('active', posTargetMode === 'horizontal');
+    document.getElementById('posPillVertical').classList.toggle('active', posTargetMode === 'vertical');
+    document.getElementById('posRangeX').value = p.x;
+    document.getElementById('posRangeY').value = p.y;
+    document.getElementById('posRangeScale').value = p.scale;
+    document.getElementById('posValX').textContent = `${p.x}%`;
+    document.getElementById('posValY').textContent = `${p.y}%`;
+    document.getElementById('posValScale').textContent = `${p.scale}%`;
+    applyCharacterTransform();
+  }
+
+  function openPosPanel() {
+    if (!state.centerPos) state.centerPos = JSON.parse(JSON.stringify(DEFAULT_POS));
+    posDraft = JSON.parse(JSON.stringify(state.centerPos));
+    posTargetMode = currentLayoutMode;
+    isPosEditing = true;
+    document.body.classList.add('pos-edit-mode');
+    document.getElementById('posPanel').classList.add('show');
+    syncPosPanelUI();
+  }
+
+  function closePosPanel(restoreSaved) {
+    isPosEditing = false;
+    posDraft = null;
+    dragState = null;
+    document.body.classList.remove('pos-edit-mode');
+    document.getElementById('posPanel').classList.remove('show');
+    if (restoreSaved) applyCharacterTransform();
+  }
+
+  document.getElementById('posCharBtn').onclick = openPosPanel;
+
+  document.getElementById('posPillHorizontal').onclick = () => {
+    posTargetMode = 'horizontal';
+    applyLayoutMode('horizontal');
+    syncPosPanelUI();
+  };
+
+  document.getElementById('posPillVertical').onclick = () => {
+    posTargetMode = 'vertical';
+    applyLayoutMode('vertical');
+    syncPosPanelUI();
+  };
+
+  document.getElementById('posRangeX').oninput = (e) => {
+    posDraft[posTargetMode].x = parseInt(e.target.value, 10);
+    syncPosPanelUI();
+  };
+  document.getElementById('posRangeY').oninput = (e) => {
+    posDraft[posTargetMode].y = parseInt(e.target.value, 10);
+    syncPosPanelUI();
+  };
+  document.getElementById('posRangeScale').oninput = (e) => {
+    posDraft[posTargetMode].scale = parseInt(e.target.value, 10);
+    syncPosPanelUI();
+  };
+
+  document.getElementById('posResetBtn').onclick = () => {
+    posDraft[posTargetMode] = { x: 0, y: 0, scale: 100 };
+    syncPosPanelUI();
+  };
+
+  document.getElementById('posCancelBtn').onclick = () => closePosPanel(true);
+
+  document.getElementById('posSaveBtn').onclick = async () => {
+    state.centerPos = JSON.parse(JSON.stringify(posDraft));
+    saveLocal();
+    closePosPanel(false);
+    applyCharacterTransform();
+    await saveCharToCloud();
+  };
+
+  function getPointerXY(e) {
+    if (e.touches && e.touches.length > 0) {
+      return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }
+    return { x: e.clientX, y: e.clientY };
+  }
+
+  function startCharDrag(e) {
+    if (!isPosEditing) return;
+    e.preventDefault();
+    const pt = getPointerXY(e);
+    const stage = document.getElementById('center-image-container').getBoundingClientRect();
+    dragState = {
+      startX: pt.x,
+      startY: pt.y,
+      origX: posDraft[posTargetMode].x,
+      origY: posDraft[posTargetMode].y,
+      w: Math.max(stage.width, 150),
+      h: Math.max(stage.height, 150)
+    };
+  }
+
+  function moveCharDrag(e) {
+    if (!isPosEditing || !dragState) return;
+    e.preventDefault();
+    const pt = getPointerXY(e);
+    const dxPct = Math.round(((pt.x - dragState.startX) / dragState.w) * 100);
+    const dyPct = Math.round(((pt.y - dragState.startY) / dragState.h) * 100);
+    posDraft[posTargetMode].x = Math.max(-80, Math.min(80, dragState.origX + dxPct));
+    posDraft[posTargetMode].y = Math.max(-80, Math.min(80, dragState.origY + dyPct));
+    syncPosPanelUI();
+  }
+
+  function endCharDrag() {
+    dragState = null;
+  }
+
+  ['centerImage', 'center-default-svg'].forEach((id) => {
+    const el = document.getElementById(id);
+    el.addEventListener('mousedown', startCharDrag);
+    el.addEventListener('touchstart', startCharDrag, { passive: false });
+  });
+  window.addEventListener('mousemove', moveCharDrag);
+  window.addEventListener('touchmove', moveCharDrag, { passive: false });
+  window.addEventListener('mouseup', endCharDrag);
+  window.addEventListener('touchend', endCharDrag);
 
   // ===== TAMBAH / EDIT ITEM =====
   function renderAdminGallery() {
