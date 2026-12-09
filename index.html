@@ -55,7 +55,7 @@
   }
 
   .glass-panel {
-    background: rgba(10, 15, 30, 0.22);
+    background: rgba(10, 15, 30, 0.25);
     backdrop-filter: blur(12px) saturate(150%);
     -webkit-backdrop-filter: blur(12px) saturate(150%);
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -217,7 +217,7 @@
     width: min(94vw, 420px);
     z-index: 95;
     padding: 14px 16px;
-    background: rgba(12, 18, 38, 0.88);
+    background: rgba(12, 18, 38, 0.9);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid rgba(255, 215, 0, 0.45);
@@ -684,7 +684,7 @@
     max-width: 480px;
     max-height: 90vh;
     overflow-y: auto;
-    background: rgba(15, 22, 45, 0.9);
+    background: rgba(15, 22, 45, 0.92);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.22);
@@ -715,6 +715,7 @@
   }
   .modal input[type="text"],
   .modal input[type="password"],
+  .modal input[type="url"],
   .modal textarea,
   .modal select {
     width: 100%;
@@ -781,7 +782,7 @@
   }
   .chroma-preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
-  .range-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .range-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
   .range-row input[type="range"] { flex: 1; accent-color: var(--gold); }
 
   .imgbtns { display: flex; flex-direction: column; gap: 6px; flex: 1; }
@@ -962,7 +963,6 @@
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
   }
 
-  /* ===== RESPONSIF LAYAR KECIL (< 480px) ===== */
   @media (max-width: 480px) {
     header { padding: 0 10px; gap: 6px; }
     .brand span { font-size: 15px; }
@@ -983,81 +983,6 @@
     }
   }
 </style>
-
-<!-- FIREBASE SDK -->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import {
-    getFirestore,
-    doc,
-    getDoc,
-    setDoc,
-    deleteDoc,
-    collection,
-    getDocs,
-    onSnapshot
-  } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBQF43sUbMbuvvAUYe8i3ZBH2QVtAQsPC0",
-    authDomain: "dvann-bb860.firebaseapp.com",
-    projectId: "dvann-bb860",
-    storageBucket: "dvann-bb860.firebasestorage.app",
-    messagingSenderId: "545632164385",
-    appId: "1:545632164385:web:03a21efe978b0f423fa160",
-    measurementId: "G-8HV1D14MSJ"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  window.saveDocCloud = async function(docId, payload) {
-    try {
-      await setDoc(doc(db, "gtdata", docId), payload);
-      return { ok: true };
-    } catch (e) {
-      return { ok: false, code: e.code || "", message: e.message || "Gagal terhubung ke Firebase" };
-    }
-  };
-
-  window.deleteDocCloud = async function(docId) {
-    try {
-      await deleteDoc(doc(db, "gtdata", docId));
-      return { ok: true };
-    } catch (e) {
-      return { ok: false, code: e.code || "", message: e.message || "Gagal menghapus dari Firebase" };
-    }
-  };
-
-  window.loadAllFromCloud = async function() {
-    try {
-      const snap = await getDocs(collection(db, "gtdata"));
-      const map = {};
-      snap.forEach((d) => { map[d.id] = d.data(); });
-      return { ok: true, docs: map };
-    } catch (e) {
-      return { ok: false, code: e.code || "", message: e.message || "Gagal membaca Firebase" };
-    }
-  };
-
-  window.subscribeCloud = function(onUpdate, onErr) {
-    try {
-      return onSnapshot(collection(db, "gtdata"), (snap) => {
-        const map = {};
-        snap.forEach((d) => { map[d.id] = d.data(); });
-        onUpdate(map);
-      }, (err) => {
-        if (onErr) onErr(err);
-      });
-    } catch (e) {
-      if (onErr) onErr(e);
-      return null;
-    }
-  };
-
-  window.firebaseReady = true;
-  window.dispatchEvent(new Event('firebaseLoaded'));
-</script>
 </head>
 <body class="layout-vertical">
 
@@ -1083,7 +1008,7 @@
   </div>
 </header>
 
-<!-- WADAH UTAMA (VERTIKAL SCROLLABLE / HORIZONTAL HUD) -->
+<!-- WADAH UTAMA -->
 <main id="vertical-shell">
   <!-- STAGE KARAKTER TENGAH -->
   <div id="center-image-container">
@@ -1206,7 +1131,7 @@
       </div>
     </div>
     <div style="padding: 12px 20px; text-align: right; border-top: 1px solid rgba(255,255,255,0.1);">
-      <button class="btn-liquid" style="padding:8px 16px; border-radius:8px;" onclick="closeOverlay('detailOverlay')">Tutup</button>
+      <button class="btn-liquid" id="closeDetailBtn" style="padding:8px 16px; border-radius:8px;">Tutup</button>
     </div>
   </div>
 </div>
@@ -1221,7 +1146,7 @@
       <button type="button" id="togglePwBtn" class="pw-toggle" title="Lihat/Sembunyikan">👁️</button>
     </div>
     <div class="modal-actions">
-      <button class="ghost" onclick="closeOverlay('loginOverlay')">Batal</button>
+      <button class="ghost" id="cancelLoginBtn">Batal</button>
       <button class="btn-liquid" id="confirmLoginBtn">Masuk</button>
     </div>
   </div>
@@ -1233,15 +1158,20 @@
     <h3 class="fantasy-glow-text">🖼️ Pengaturan Background</h3>
     <label>Pratinjau Background</label>
     <div class="imgrow">
-      <div class="preview" style="width:140px; height:90px;"><img id="bgPreviewImg" src="" alt="Preview" style="display:none;"><span id="bgPreviewEmpty">Bawaan</span></div>
+      <div class="preview" style="width:140px; height:90px;">
+        <img id="bgPreviewImg" src="" alt="Preview" style="display:none;">
+        <span id="bgPreviewEmpty">Bawaan</span>
+      </div>
       <div class="imgbtns">
         <input id="bgFileInput" type="file" accept="image/*" hidden>
-        <button type="button" onclick="document.getElementById('bgFileInput').click()">📁 Pilih Gambar dari HP</button>
+        <button type="button" id="pickBgFileBtn">📁 Pilih Gambar dari HP</button>
         <button type="button" id="resetBgBtn" style="border-color: var(--danger); color: #ffb3c1;">🗑️ Reset ke Bawaan</button>
       </div>
     </div>
+    <label>Atau Tempel URL Gambar</label>
+    <input id="bgUrlInput" type="url" placeholder="https://contoh.com/gambar.jpg">
     <div class="modal-actions">
-      <button class="ghost" onclick="closeOverlay('bgOverlay')">Batal</button>
+      <button class="ghost" id="cancelBgBtn">Batal</button>
       <button class="btn-liquid" id="saveBgBtn">Simpan Background</button>
     </div>
   </div>
@@ -1252,25 +1182,29 @@
   <div class="modal">
     <h3 class="fantasy-glow-text">🧍 Karakter Tengah (Green Screen)</h3>
     <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-      Unggah foto berlatar hijau (green screen) dari HP. Latar hijau akan dihapus otomatis agar transparan!
+      Unggah foto berlatar hijau (green screen) dari HP. Latar hijau akan dihapus otomatis agar transparan.
     </p>
     <div class="chroma-preview-box">
       <img id="charPreviewImg" src="" alt="Preview Karakter" style="display:none;">
       <span id="charPreviewEmpty" style="font-size:12px; color:var(--muted);">Belum ada gambar dipilih</span>
     </div>
-    <label>Sensitivitas / Toleransi Hijau (<span id="tolVal">65</span>)</label>
+    <label>Toleransi Hijau (<span id="tolVal">65</span>)</label>
     <div class="range-row">
       <input id="chromaTol" type="range" min="20" max="140" value="65">
     </div>
+    <label>Kehalusan Tepi (<span id="softVal">25</span>)</label>
+    <div class="range-row">
+      <input id="chromaSoft" type="range" min="0" max="60" value="25">
+    </div>
     <div class="imgbtns" style="flex-direction:row; flex-wrap:wrap; margin-top:8px;">
       <input id="charFileInput" type="file" accept="image/*" hidden>
-      <button type="button" style="flex:1;" onclick="document.getElementById('charFileInput').click()">📁 Pilih Foto Green Screen</button>
+      <button type="button" id="pickCharFileBtn" style="flex:1;">📁 Pilih Foto Green Screen</button>
       <button type="button" id="openPosFromCharBtn" style="border-color: var(--cyan); color: var(--cyan);">✋ Atur Posisi di Layar</button>
       <button type="button" id="resetCharBtn" style="border-color: var(--danger); color: #ffb3c1;">🗑️ Reset Bawaan</button>
     </div>
     <div id="charPosSummary" style="margin-top:10px; font-size:11px; color:var(--muted); background:rgba(0,0,0,0.35); padding:8px 10px; border-radius:8px;"></div>
     <div class="modal-actions">
-      <button class="ghost" onclick="closeOverlay('charOverlay')">Batal</button>
+      <button class="ghost" id="cancelCharBtn">Batal</button>
       <button class="btn-liquid" id="saveCharBtn">Simpan Karakter</button>
     </div>
   </div>
@@ -1311,19 +1245,19 @@
       <div class="preview"><img id="fImgPrev" src="" alt="Preview" style="display:none;"><span id="fImgEmpty">Kosong</span></div>
       <div class="imgbtns">
         <input id="fImgFile" type="file" accept="image/*" hidden>
-        <button type="button" onclick="document.getElementById('fImgFile').click()">📁 Pilih Foto dari HP</button>
+        <button type="button" id="pickItemImgBtn">📁 Pilih Foto dari HP</button>
       </div>
     </div>
 
     <label>Galeri Foto Tambahan</label>
     <div class="imgbtns">
       <input id="fGalFile" type="file" accept="image/*" multiple hidden>
-      <button type="button" onclick="document.getElementById('fGalFile').click()">🖼️ Tambah Foto ke Galeri</button>
+      <button type="button" id="pickItemGalBtn">🖼️ Tambah Foto ke Galeri</button>
     </div>
     <div class="admin-gallery-grid" id="fGalGrid"></div>
 
     <div class="modal-actions">
-      <button class="ghost" onclick="closeOverlay('overlay')">Batal</button>
+      <button class="ghost" id="cancelItemBtn">Batal</button>
       <button class="btn-liquid" id="saveItemBtn">Simpan Item</button>
     </div>
   </div>
@@ -1340,63 +1274,47 @@
       <button class="btn-liquid" id="addCatBtn" style="padding:0 16px; border-radius:8px;">Tambah</button>
     </div>
     <div class="modal-actions">
-      <button class="ghost" onclick="closeOverlay('catOverlay')">Tutup</button>
+      <button class="ghost" id="closeCatBtn">Tutup</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL PESAN (PENGGANTI ALERT/CONFIRM) -->
+<!-- MODAL PESAN -->
 <div class="overlay" id="msgOverlay">
   <div class="modal" style="max-width: 400px;">
     <h3 id="msgTitle" class="fantasy-glow-text">Informasi</h3>
     <div id="msgBody" class="msg-box-text"></div>
     <div class="modal-actions" id="msgActions">
-      <button class="btn-liquid" onclick="closeOverlay('msgOverlay')">Oke</button>
+      <button class="btn-liquid" id="msgOkBtn">Oke</button>
     </div>
   </div>
 </div>
 
 <!-- LIGHTBOX GALERI -->
-<div class="overlay" id="lightboxOverlay" onclick="closeOverlay('lightboxOverlay')">
+<div class="overlay" id="lightboxOverlay">
   <img id="lightboxImg" src="" alt="Perbesar">
 </div>
 
-<script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    deleteDoc,
+    collection,
+    getDocs,
+    onSnapshot
+  } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
   const STORAGE_KEY = 'gtdv_info_data_v3';
   const LAYOUT_KEY = 'gt_layout_mode';
 
-  // ===== DETEKSI & PENGUBAH TATA LETAK (VERTIKAL & HORIZONTAL) =====
-  function getInitialLayoutMode() {
-    const saved = localStorage.getItem(LAYOUT_KEY);
-    if (saved === 'horizontal' || saved === 'vertical') return saved;
-    return (window.innerWidth > window.innerHeight && window.innerWidth >= 800) ? 'horizontal' : 'vertical';
-  }
-
-  let currentLayoutMode = getInitialLayoutMode();
-
-  function applyLayoutMode(mode) {
-    currentLayoutMode = mode === 'horizontal' ? 'horizontal' : 'vertical';
-    document.body.classList.remove('layout-horizontal', 'layout-vertical');
-    document.body.classList.add('layout-' + currentLayoutMode);
-    localStorage.setItem(LAYOUT_KEY, currentLayoutMode);
-    const btn = document.getElementById('layoutToggleBtn');
-    if (btn) {
-      btn.textContent = currentLayoutMode === 'horizontal' ? '📱 Vertikal' : '🖥️ Horizontal';
-    }
-    if (typeof applyCharacterTransform === 'function') applyCharacterTransform();
-  }
-
-  document.getElementById('layoutToggleBtn').onclick = () => {
-    applyLayoutMode(currentLayoutMode === 'horizontal' ? 'vertical' : 'horizontal');
+  const DEFAULT_POS = {
+    horizontal: { x: 0, y: 0, scale: 100 },
+    vertical: { x: 0, y: 0, scale: 100 }
   };
 
-  // ===== VALIDASI KODE ADMIN TERSEMBUNYI =====
-  function verifyAdminCode(inputVal) {
-    const encoded = [68, 86, 78, 49, 51, 53, 55, 103, 103].map(c => String.fromCharCode(c)).join('');
-    return inputVal === encoded;
-  }
-
-  // ===== ILUSTRASI SVG TERTANAM =====
   function makeSvgThumb(title, color1, color2, icon) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
       <defs>
@@ -1413,17 +1331,11 @@
     return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
   }
 
-  // ===== DATA BAWAAN =====
-  const DEFAULT_POS = {
-    horizontal: { x: 0, y: 0, scale: 100 },
-    vertical: { x: 0, y: 0, scale: 100 }
-  };
-
   const DEFAULT_DATA = {
     bgImage: "",
     centerImage: "",
     centerPos: JSON.parse(JSON.stringify(DEFAULT_POS)),
-    categories: ["HERO", "WEAPON", "EVENT", "ART"],
+    categories: ["HERO", "SENJATA", "EVENT", "ART"],
     items: [
       {
         id: "hero_fp",
@@ -1449,7 +1361,7 @@
       },
       {
         id: "wp_liberator",
-        category: "WEAPON",
+        category: "SENJATA",
         title: "Liberator",
         element: "",
         desc: "Senjata eksklusif Future Princess. Meningkatkan HP, memberikan efek heal saat menyerang, serta mempercepat pengisian skill.",
@@ -1493,14 +1405,49 @@
   let tempCharImg = "";
   let rawCharImgObj = null;
 
-  // ===== UTILITAS UI & PESAN =====
+  let isPosEditing = false;
+  let posTargetMode = 'vertical';
+  let posDraft = null;
+  let dragState = null;
+
+  // ===== DUAL LAYOUT MODE =====
+  function getInitialLayoutMode() {
+    const saved = localStorage.getItem(LAYOUT_KEY);
+    if (saved === 'horizontal' || saved === 'vertical') return saved;
+    return (window.innerWidth > window.innerHeight && window.innerWidth >= 800) ? 'horizontal' : 'vertical';
+  }
+  let currentLayoutMode = getInitialLayoutMode();
+
+  function applyLayoutMode(mode) {
+    currentLayoutMode = mode === 'horizontal' ? 'horizontal' : 'vertical';
+    document.body.classList.remove('layout-horizontal', 'layout-vertical');
+    document.body.classList.add('layout-' + currentLayoutMode);
+    localStorage.setItem(LAYOUT_KEY, currentLayoutMode);
+    const btn = document.getElementById('layoutToggleBtn');
+    if (btn) btn.textContent = currentLayoutMode === 'horizontal' ? '📱 Vertikal' : '🖥️ Horizontal';
+    applyCharacterTransform();
+  }
+
+  // ===== VALIDASI KODE ADMIN TERSEMBUNYI =====
+  function verifyAdminCode(inputVal) {
+    const encoded = [68, 86, 78, 49, 51, 53, 55, 103, 103].map(c => String.fromCharCode(c)).join('');
+    return inputVal === encoded;
+  }
+
+  // ===== UTILITAS UI & MODAL =====
   function openOverlay(id) { document.getElementById(id).classList.add('show'); }
   function closeOverlay(id) { document.getElementById(id).classList.remove('show'); }
 
   function showMessage(title, text) {
     document.getElementById('msgTitle').textContent = title;
     document.getElementById('msgBody').textContent = text;
-    document.getElementById('msgActions').innerHTML = `<button class="btn-liquid" onclick="closeOverlay('msgOverlay')">Oke</button>`;
+    const actions = document.getElementById('msgActions');
+    actions.innerHTML = '';
+    const okBtn = document.createElement('button');
+    okBtn.className = 'btn-liquid';
+    okBtn.textContent = 'Oke';
+    okBtn.onclick = () => closeOverlay('msgOverlay');
+    actions.appendChild(okBtn);
     openOverlay('msgOverlay');
   }
 
@@ -1529,8 +1476,8 @@
     el.textContent = text;
   }
 
-  // ===== KOMPRESI GAMBAR OTOMATIS (< 650 KB) =====
-  function compressImageFile(file, maxWidth = 1280, maxBytes = 650000, keepPng = false) {
+  // ===== KOMPRESI GAMBAR OTOMATIS =====
+  function compressImageFile(file, maxWidth = 1280, maxBytes = 600000) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (ev) => {
@@ -1545,14 +1492,7 @@
           }
           canvas.width = w;
           canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-
-          if (keepPng) {
-            resolve(canvas.toDataURL('image/png'));
-            return;
-          }
-
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
           let quality = 0.85;
           let dataUrl = canvas.toDataURL('image/jpeg', quality);
           while (dataUrl.length > maxBytes && quality > 0.3) {
@@ -1570,7 +1510,7 @@
   }
 
   // ===== CHROMA KEY REMOVER (GREEN SCREEN) =====
-  function processGreenScreen(img, tolerance) {
+  function processGreenScreen(img, tolerance, softness) {
     const maxW = 720;
     let w = img.width;
     let h = img.height;
@@ -1586,15 +1526,19 @@
 
     const frame = ctx.getImageData(0, 0, w, h);
     const d = frame.data;
+    const hardThresh = 100 - tolerance;
+    const softThresh = hardThresh - softness;
+
     for (let i = 0; i < d.length; i += 4) {
       const r = d[i];
       const g = d[i + 1];
       const b = d[i + 2];
       const greenness = g - Math.max(r, b);
-      if (g > 75 && greenness > (100 - tolerance)) {
+      if (g > 75 && greenness > hardThresh) {
         d[i + 3] = 0;
-      } else if (g > 60 && greenness > (70 - tolerance)) {
-        d[i + 3] = Math.max(0, 255 - greenness * 4);
+      } else if (softness > 0 && g > 60 && greenness > softThresh) {
+        const ratio = (greenness - softThresh) / Math.max(1, softness);
+        d[i + 3] = Math.max(0, Math.round(255 * (1 - ratio)));
       }
     }
     ctx.putImageData(frame, 0, 0);
@@ -1611,138 +1555,7 @@
     return out;
   }
 
-  // ===== PENYIMPANAN LOKAL & CLOUD TERPECAH =====
-  function saveLocal() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-  }
-
-  function handleCloudError(res) {
-    setCloudStatus('err', '⚠️ Offline / Gagal Cloud');
-    if (res && (res.code === 'permission-denied' || (res.message && res.message.toLowerCase().includes('permission')))) {
-      showMessage(
-        '⚠️ Izin Database Firestore Terkunci',
-        'Perubahan tersimpan di HP ini saja, belum bisa masuk ke Cloud.\n\nBuka Firebase Console > Firestore Database > Rules, lalu izinkan akses baca & tulis ke koleksi "gtdata".'
-      );
-    }
-  }
-
-  async function saveMetaToCloud() {
-    setCloudStatus('', '⏳ Menyimpan...');
-    const res = await window.saveDocCloud('meta', {
-      categories: state.categories,
-      itemOrder: state.items.map(i => i.id),
-      updatedAt: Date.now()
-    });
-    if (res.ok) setCloudStatus('ok', '☁️ Sinkron');
-    else handleCloudError(res);
-    return res.ok;
-  }
-
-  async function saveBgToCloud() {
-    setCloudStatus('', '⏳ Menyimpan...');
-    const res = await window.saveDocCloud('bg', { bgImage: state.bgImage || '' });
-    if (res.ok) setCloudStatus('ok', '☁️ Sinkron');
-    else handleCloudError(res);
-    return res.ok;
-  }
-
-  async function saveCharToCloud() {
-    setCloudStatus('', '⏳ Menyimpan...');
-    const res = await window.saveDocCloud('char', {
-      centerImage: state.centerImage || '',
-      pos: state.centerPos || DEFAULT_POS
-    });
-    if (res.ok) setCloudStatus('ok', '☁️ Sinkron');
-    else handleCloudError(res);
-    return res.ok;
-  }
-
-  async function saveItemToCloud(item) {
-    setCloudStatus('', '⏳ Menyimpan...');
-    const res = await window.saveDocCloud('item_' + item.id, item);
-    if (!res.ok) {
-      handleCloudError(res);
-      return false;
-    }
-    return await saveMetaToCloud();
-  }
-
-  async function deleteItemFromCloud(id) {
-    setCloudStatus('', '⏳ Menghapus...');
-    const res = await window.deleteDocCloud('item_' + id);
-    if (!res.ok) {
-      handleCloudError(res);
-      return false;
-    }
-    return await saveMetaToCloud();
-  }
-
-  function applyCloudSnapshot(docs) {
-    if (!docs || Object.keys(docs).length === 0) return false;
-    if (docs.bg && typeof docs.bg.bgImage === 'string') {
-      state.bgImage = docs.bg.bgImage;
-    }
-    if (docs.char && typeof docs.char.centerImage === 'string') {
-      state.centerImage = docs.char.centerImage;
-    }
-    if (docs.char && docs.char.pos) {
-      state.centerPos = {
-        horizontal: { ...DEFAULT_POS.horizontal, ...(docs.char.pos.horizontal || {}) },
-        vertical: { ...DEFAULT_POS.vertical, ...(docs.char.pos.vertical || {}) }
-      };
-    }
-    const itemDocs = [];
-    Object.keys(docs).forEach((k) => {
-      if (k.startsWith('item_') && docs[k] && docs[k].id) {
-        itemDocs.push(docs[k]);
-      }
-    });
-    if (docs.meta && Array.isArray(docs.meta.categories)) {
-      state.categories = docs.meta.categories;
-    }
-    if (itemDocs.length > 0) {
-      if (docs.meta && Array.isArray(docs.meta.itemOrder)) {
-        const order = docs.meta.itemOrder;
-        itemDocs.sort((a, b) => {
-          const ia = order.indexOf(a.id);
-          const ib = order.indexOf(b.id);
-          return (ia === -1 ? 9999 : ia) - (ib === -1 ? 9999 : ib);
-        });
-      }
-      state.items = itemDocs;
-    }
-    saveLocal();
-    renderAll();
-    return true;
-  }
-
-  async function initData() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.categories)) state = parsed;
-      }
-    } catch (e) {}
-    renderAll();
-
-    const startSync = () => {
-      window.subscribeCloud(
-        (docs) => {
-          setCloudStatus('ok', '☁️ Sinkron');
-          if (Object.keys(docs).length > 0) {
-            applyCloudSnapshot(docs);
-          }
-        },
-        () => setCloudStatus('err', '⚠️ Offline / Gagal Cloud')
-      );
-    };
-
-    if (window.firebaseReady) startSync();
-    else window.addEventListener('firebaseLoaded', startSync, { once: true });
-  }
-
-  // ===== RENDER TAMPILAN =====
+  // ===== RENDER UI INSTAN =====
   function getActiveCharPos() {
     if (!state.centerPos) state.centerPos = JSON.parse(JSON.stringify(DEFAULT_POS));
     const mode = currentLayoutMode === 'horizontal' ? 'horizontal' : 'vertical';
@@ -1781,19 +1594,6 @@
       cSvg.style.display = 'block';
     }
     applyCharacterTransform();
-  }
-
-    const cImg = document.getElementById('centerImage');
-    const cSvg = document.getElementById('center-default-svg');
-    if (state.centerImage) {
-      cImg.src = state.centerImage;
-      cImg.style.display = 'block';
-      cSvg.style.display = 'none';
-    } else {
-      cImg.src = '';
-      cImg.style.display = 'none';
-      cSvg.style.display = 'block';
-    }
   }
 
   function renderTabs() {
@@ -1871,6 +1671,204 @@
     renderCards();
   }
 
+  // ===== PENYIMPANAN LOKAL =====
+  function loadLocal() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+          state = { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...parsed };
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveLocal() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // 1. RENDER LANGSUNG SEKETIKA TANPA MENUNGGU FIREBASE
+  applyLayoutMode(currentLayoutMode);
+  loadLocal();
+  renderAll();
+
+  // ===== FIREBASE CLOUD TERKOORDINASI + TIMEOUT 6 DETIK =====
+  let db = null;
+  let cloudConnected = false;
+
+  const cloudTimeout = setTimeout(() => {
+    if (!cloudConnected) {
+      setCloudStatus('err', '⚠️ Mode Lokal');
+    }
+  }, 6000);
+
+  try {
+    const firebaseConfig = {
+      apiKey: "AIzaSyBQF43sUbMbuvvAUYe8i3ZBH2QVtAQsPC0",
+      authDomain: "dvann-bb860.firebaseapp.com",
+      projectId: "dvann-bb860",
+      storageBucket: "dvann-bb860.firebasestorage.app",
+      messagingSenderId: "545632164385",
+      appId: "1:545632164385:web:03a21efe978b0f423fa160",
+      measurementId: "G-8HV1D14MSJ"
+    };
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+  } catch (e) {
+    clearTimeout(cloudTimeout);
+    setCloudStatus('err', '⚠️ Mode Lokal');
+  }
+
+  function handleCloudError(err) {
+    const code = (err && err.code) || '';
+    const msg = ((err && err.message) || '').toLowerCase();
+    if (code === 'permission-denied' || msg.includes('permission')) {
+      setCloudStatus('err', '🔒 Izin DB Terkunci');
+      showMessage(
+        '🔒 Izin Database Firestore Terkunci',
+        'Perubahan tersimpan di HP ini saja, belum bisa masuk ke Cloud.\n\nBuka Firebase Console > Firestore Database > Rules, lalu izinkan akses baca & tulis ke koleksi "gtdata".'
+      );
+    } else {
+      setCloudStatus('err', '⚠️ Mode Lokal');
+    }
+  }
+
+  async function saveDocCloud(docId, payload) {
+    if (!db) return { ok: false };
+    try {
+      await setDoc(doc(db, "gtdata", docId), payload);
+      return { ok: true };
+    } catch (e) {
+      handleCloudError(e);
+      return { ok: false };
+    }
+  }
+
+  async function deleteDocCloud(docId) {
+    if (!db) return { ok: false };
+    try {
+      await deleteDoc(doc(db, "gtdata", docId));
+      return { ok: true };
+    } catch (e) {
+      handleCloudError(e);
+      return { ok: false };
+    }
+  }
+
+  async function saveMetaToCloud() {
+    setCloudStatus('', '⏳ Menyimpan...');
+    const res = await saveDocCloud('meta', {
+      categories: state.categories,
+      itemOrder: state.items.map(i => i.id),
+      updatedAt: Date.now()
+    });
+    if (res.ok) setCloudStatus('ok', '☁️ Sinkron');
+    return res.ok;
+  }
+
+  async function saveBgToCloud() {
+    setCloudStatus('', '⏳ Menyimpan...');
+    const res = await saveDocCloud('bg', { bgImage: state.bgImage || '' });
+    if (res.ok) setCloudStatus('ok', '☁️ Sinkron');
+    return res.ok;
+  }
+
+  async function saveCharToCloud() {
+    setCloudStatus('', '⏳ Menyimpan...');
+    const res = await saveDocCloud('char', {
+      centerImage: state.centerImage || '',
+      pos: state.centerPos || DEFAULT_POS
+    });
+    if (res.ok) setCloudStatus('ok', '☁️ Sinkron');
+    return res.ok;
+  }
+
+  async function saveItemToCloud(item) {
+    setCloudStatus('', '⏳ Menyimpan...');
+    const res = await saveDocCloud('item_' + item.id, item);
+    if (!res.ok) return false;
+    return await saveMetaToCloud();
+  }
+
+  async function deleteItemFromCloud(id) {
+    setCloudStatus('', '⏳ Menghapus...');
+    const res = await deleteDocCloud('item_' + id);
+    if (!res.ok) return false;
+    return await saveMetaToCloud();
+  }
+
+  function applyCloudSnapshot(docs) {
+    if (!docs || Object.keys(docs).length === 0) return false;
+    if (docs.bg && typeof docs.bg.bgImage === 'string') {
+      state.bgImage = docs.bg.bgImage;
+    }
+    if (docs.char && typeof docs.char.centerImage === 'string') {
+      state.centerImage = docs.char.centerImage;
+    }
+    if (docs.char && docs.char.pos) {
+      state.centerPos = {
+        horizontal: { ...DEFAULT_POS.horizontal, ...(docs.char.pos.horizontal || {}) },
+        vertical: { ...DEFAULT_POS.vertical, ...(docs.char.pos.vertical || {}) }
+      };
+    }
+    const itemDocs = [];
+    Object.keys(docs).forEach((k) => {
+      if (k.startsWith('item_') && docs[k] && docs[k].id) {
+        itemDocs.push(docs[k]);
+      }
+    });
+    if (docs.meta && Array.isArray(docs.meta.categories) && docs.meta.categories.length > 0) {
+      state.categories = docs.meta.categories;
+    }
+    if (itemDocs.length > 0) {
+      if (docs.meta && Array.isArray(docs.meta.itemOrder)) {
+        const order = docs.meta.itemOrder;
+        itemDocs.sort((a, b) => {
+          const ia = order.indexOf(a.id);
+          const ib = order.indexOf(b.id);
+          return (ia === -1 ? 9999 : ia) - (ib === -1 ? 9999 : ib);
+        });
+      }
+      state.items = itemDocs;
+    }
+    saveLocal();
+    renderAll();
+    return true;
+  }
+
+  if (db) {
+    try {
+      onSnapshot(
+        collection(db, "gtdata"),
+        (snap) => {
+          cloudConnected = true;
+          clearTimeout(cloudTimeout);
+          setCloudStatus('ok', '☁️ Sinkron');
+          const map = {};
+          snap.forEach((d) => { map[d.id] = d.data(); });
+          if (Object.keys(map).length > 0) {
+            applyCloudSnapshot(map);
+          }
+        },
+        (err) => {
+          cloudConnected = true;
+          clearTimeout(cloudTimeout);
+          const code = (err && err.code) || '';
+          const msg = ((err && err.message) || '').toLowerCase();
+          if (code === 'permission-denied' || msg.includes('permission')) {
+            setCloudStatus('err', '🔒 Izin DB Terkunci');
+          } else {
+            setCloudStatus('err', '⚠️ Mode Lokal');
+          }
+        }
+      );
+    } catch (e) {
+      clearTimeout(cloudTimeout);
+      setCloudStatus('err', '⚠️ Mode Lokal');
+    }
+  }
+
   // ===== DETAIL MODAL & LIGHTBOX =====
   function openDetailModal(item) {
     document.getElementById('dImg').src = item.image || makeSvgThumb(item.title, '#1e293b', '#0f172a', '⚔️');
@@ -1915,6 +1913,14 @@
     openOverlay('detailOverlay');
   }
 
+  // ===== EVENT LISTENER UI =====
+  document.getElementById('layoutToggleBtn').onclick = () => {
+    applyLayoutMode(currentLayoutMode === 'horizontal' ? 'vertical' : 'horizontal');
+  };
+  document.getElementById('searchInput').addEventListener('input', renderCards);
+  document.getElementById('closeDetailBtn').onclick = () => closeOverlay('detailOverlay');
+  document.getElementById('lightboxOverlay').onclick = () => closeOverlay('lightboxOverlay');
+
   // ===== ADMIN LOGIN / LOGOUT =====
   document.getElementById('adminBtn').onclick = () => {
     if (isAdmin) {
@@ -1931,6 +1937,7 @@
     }
   };
 
+  document.getElementById('cancelLoginBtn').onclick = () => closeOverlay('loginOverlay');
   document.getElementById('togglePwBtn').onclick = () => {
     const inp = document.getElementById('adminPassInput');
     const isPw = inp.type === 'password';
@@ -1966,6 +1973,7 @@
   // ===== PENGATURAN BACKGROUND =====
   document.getElementById('changeBgBtn').onclick = () => {
     tempBgImg = state.bgImage || '';
+    document.getElementById('bgUrlInput').value = tempBgImg.startsWith('http') ? tempBgImg : '';
     const prev = document.getElementById('bgPreviewImg');
     const empty = document.getElementById('bgPreviewEmpty');
     if (tempBgImg) {
@@ -1979,10 +1987,14 @@
     openOverlay('bgOverlay');
   };
 
+  document.getElementById('pickBgFileBtn').onclick = () => document.getElementById('bgFileInput').click();
+  document.getElementById('cancelBgBtn').onclick = () => closeOverlay('bgOverlay');
+
   document.getElementById('bgFileInput').onchange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    tempBgImg = await compressImageFile(file, 1440, 650000, false);
+    tempBgImg = await compressImageFile(file, 1440, 600000);
+    document.getElementById('bgUrlInput').value = '';
     const prev = document.getElementById('bgPreviewImg');
     prev.src = tempBgImg;
     prev.style.display = 'block';
@@ -1990,8 +2002,20 @@
     e.target.value = '';
   };
 
+  document.getElementById('bgUrlInput').oninput = (e) => {
+    const url = e.target.value.trim();
+    if (url) {
+      tempBgImg = url;
+      const prev = document.getElementById('bgPreviewImg');
+      prev.src = url;
+      prev.style.display = 'block';
+      document.getElementById('bgPreviewEmpty').style.display = 'none';
+    }
+  };
+
   document.getElementById('resetBgBtn').onclick = () => {
     tempBgImg = '';
+    document.getElementById('bgUrlInput').value = '';
     document.getElementById('bgPreviewImg').style.display = 'none';
     document.getElementById('bgPreviewEmpty').style.display = 'block';
   };
@@ -2008,8 +2032,10 @@
   function updateChromaPreview() {
     if (!rawCharImgObj) return;
     const tol = parseInt(document.getElementById('chromaTol').value, 10);
+    const soft = parseInt(document.getElementById('chromaSoft').value, 10);
     document.getElementById('tolVal').textContent = tol;
-    tempCharImg = processGreenScreen(rawCharImgObj, tol);
+    document.getElementById('softVal').textContent = soft;
+    tempCharImg = processGreenScreen(rawCharImgObj, tol, soft);
     const prev = document.getElementById('charPreviewImg');
     prev.src = tempCharImg;
     prev.style.display = 'block';
@@ -2035,6 +2061,9 @@
     openOverlay('charOverlay');
   };
 
+  document.getElementById('pickCharFileBtn').onclick = () => document.getElementById('charFileInput').click();
+  document.getElementById('cancelCharBtn').onclick = () => closeOverlay('charOverlay');
+
   document.getElementById('openPosFromCharBtn').onclick = () => {
     closeOverlay('charOverlay');
     openPosPanel();
@@ -2057,6 +2086,7 @@
   };
 
   document.getElementById('chromaTol').oninput = updateChromaPreview;
+  document.getElementById('chromaSoft').oninput = updateChromaPreview;
 
   document.getElementById('resetCharBtn').onclick = () => {
     rawCharImgObj = null;
@@ -2073,12 +2103,7 @@
     await saveCharToCloud();
   };
 
-  // ===== PENGATURAN POSISI & UKURAN KARAKTER (DRAG + SLIDER) =====
-  let isPosEditing = false;
-  let posTargetMode = 'vertical';
-  let posDraft = null;
-  let dragState = null;
-
+  // ===== PENGATURAN POSISI & UKURAN KARAKTER =====
   function syncPosPanelUI() {
     const p = posDraft[posTargetMode];
     document.getElementById('posPillHorizontal').classList.toggle('active', posTargetMode === 'horizontal');
@@ -2186,9 +2211,7 @@
     syncPosPanelUI();
   }
 
-  function endCharDrag() {
-    dragState = null;
-  }
+  function endCharDrag() { dragState = null; }
 
   ['centerImage', 'center-default-svg'].forEach((id) => {
     const el = document.getElementById(id);
@@ -2246,10 +2269,14 @@
     openOverlay('overlay');
   }
 
+  document.getElementById('pickItemImgBtn').onclick = () => document.getElementById('fImgFile').click();
+  document.getElementById('pickItemGalBtn').onclick = () => document.getElementById('fGalFile').click();
+  document.getElementById('cancelItemBtn').onclick = () => closeOverlay('overlay');
+
   document.getElementById('fImgFile').onchange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    tempItemImg = await compressImageFile(file, 900, 350000, false);
+    tempItemImg = await compressImageFile(file, 900, 350000);
     const prev = document.getElementById('fImgPrev');
     prev.src = tempItemImg;
     prev.style.display = 'block';
@@ -2260,7 +2287,7 @@
   document.getElementById('fGalFile').onchange = async (e) => {
     const files = Array.from(e.target.files || []);
     for (const f of files) {
-      const compressed = await compressImageFile(f, 800, 200000, false);
+      const compressed = await compressImageFile(f, 800, 200000);
       tempGallery.push(compressed);
     }
     renderAdminGallery();
@@ -2329,6 +2356,7 @@
     renderCatModalList();
     openOverlay('catOverlay');
   };
+  document.getElementById('closeCatBtn').onclick = () => closeOverlay('catOverlay');
 
   document.getElementById('addCatBtn').onclick = async () => {
     const val = document.getElementById('newCatInput').value.trim().toUpperCase();
@@ -2343,32 +2371,32 @@
 
   // ===== SINKRON ULANG MANUAL =====
   document.getElementById('syncCloudBtn').onclick = async () => {
+    if (!db) {
+      setCloudStatus('err', '⚠️ Mode Lokal');
+      showMessage('Offline', 'Koneksi Firebase tidak tersedia saat ini.');
+      return;
+    }
     setCloudStatus('', '⏳ Sinkronisasi...');
-    const res = await window.loadAllFromCloud();
-    if (res.ok) {
-      if (Object.keys(res.docs).length === 0) {
+    try {
+      const snap = await getDocs(collection(db, "gtdata"));
+      const map = {};
+      snap.forEach((d) => { map[d.id] = d.data(); });
+      if (Object.keys(map).length === 0) {
         await saveBgToCloud();
         await saveCharToCloud();
         for (const it of state.items) {
-          await window.saveDocCloud('item_' + it.id, it);
+          await saveDocCloud('item_' + it.id, it);
         }
         await saveMetaToCloud();
       } else {
-        applyCloudSnapshot(res.docs);
+        applyCloudSnapshot(map);
       }
       setCloudStatus('ok', '☁️ Sinkron');
       showMessage('Berhasil', 'Data berhasil disinkronkan dengan Firebase Cloud.');
-    } else {
-      handleCloudError(res);
+    } catch (e) {
+      handleCloudError(e);
     }
   };
-
-  // ===== PENCARIAN & INISIALISASI =====
-  document.getElementById('searchInput').addEventListener('input', renderCards);
-  window.addEventListener('DOMContentLoaded', () => {
-    applyLayoutMode(currentLayoutMode);
-    initData();
-  });
 </script>
 </body>
 </html>
